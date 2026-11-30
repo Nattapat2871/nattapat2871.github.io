@@ -115,7 +115,7 @@
                 "name": "Nattapat2871 - Developer Resume & Project Pages",
                 "description": "Official profile, developer resume, and project directory for Nattapat2871, Nattapat Jitsom, Natthaphat Jitsom, ณัฐพัชร์ จิตรสม, Nam, and นัม.",
                 "inLanguage": ["en", "th"],
-                "dateModified": "2026-09-22T10:41:04+07:00",
+                "dateModified": "2026-11-30T13:45:00+07:00",
                 "mainEntity": {
                     "@id": "https://nattapat2871.me/#person"
                 }
@@ -196,16 +196,19 @@
         </header>
 
         <nav class="page-switcher" role="tablist" aria-label="Page switcher" data-i18n-aria-label="nav_page_switcher">
-            <button class="page-tab active" id="tab-resume" type="button" role="tab" aria-selected="true" aria-controls="resume-panel" data-tab-target="resume-panel" data-i18n="tab_resume">
-                Resume
+            <button class="page-tab active" id="tab-repo" type="button" role="tab" aria-selected="true" aria-controls="repo-panel" data-tab-target="repo-panel">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                <span data-i18n="tab_repo">Projects</span>
+                <span class="tab-count" data-project-count></span>
             </button>
-            <button class="page-tab" id="tab-repo" type="button" role="tab" aria-selected="false" aria-controls="repo-panel" data-tab-target="repo-panel" data-i18n="tab_repo">
-                Projects
+            <button class="page-tab" id="tab-resume" type="button" role="tab" aria-selected="false" aria-controls="resume-panel" data-tab-target="resume-panel" tabindex="-1">
+                <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                <span data-i18n="tab_resume">Resume</span>
             </button>
         </nav>
 
         <main class="paper-stage">
-            <section class="tab-panel active" id="resume-panel" role="tabpanel" aria-labelledby="tab-resume">
+            <section class="tab-panel" id="resume-panel" role="tabpanel" aria-labelledby="tab-resume" tabindex="0" hidden>
                 <div class="resume-document">
                     <article class="resume-window resume-header-window">
                         <div class="resume-title-block">
@@ -232,10 +235,6 @@
                             <div>
                                 <span data-i18n="resume_email">อีเมล</span>
                                 <strong><a class="resume-value-link" href="mailto:me@nattapat2871.me">me@nattapat2871.me</a></strong>
-                            </div>
-                            <div>
-                                <span data-i18n="resume_secondary_email">อีเมลสำรอง</span>
-                                <strong><a class="resume-value-link" href="mailto:novice.nattapat2871@gmail.com">novice.nattapat2871@gmail.com</a></strong>
                             </div>
                             <div>
                                 <span data-i18n="resume_discord">Discord</span>
@@ -425,8 +424,53 @@
                 </div>
             </section>
 
-            <section class="tab-panel" id="repo-panel" role="tabpanel" aria-labelledby="tab-repo" hidden>
+            <section class="tab-panel active" id="repo-panel" role="tabpanel" aria-labelledby="tab-repo" tabindex="0">
                 <div class="content-area repo-area">
+                    <a href="https://nampayments.nattapat2871.me/" target="_blank" rel="noopener" class="card card-featured">
+                        <div class="card-image">
+                            <img src="assets/nampayments.svg" alt="NamPayments">
+                        </div>
+                        <div class="card-content">
+                            <span class="featured-badge" data-i18n="badge_featured">Featured Project</span>
+                            <h3>NamPayments</h3>
+                            <p class="highlight" data-i18n="cat_nampayments">Payment Gateway &amp; Auto-matching Platform</p>
+                            <p class="description" data-i18n="desc_nampayments">Receive transfers straight into the shop's own bank account. Every payment is matched to the exact satang and your website is notified instantly, with a merchant dashboard, developer API, and MCP server for AI agents.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://accounts.nattapat2871.me/" target="_blank" rel="noopener" class="card">
+                        <div class="card-image">
+                            <img src="https://accounts.nattapat2871.me/icon.svg" alt="Nam Accounts">
+                        </div>
+                        <div class="card-content">
+                            <h3>Nam Accounts</h3>
+                            <p class="highlight" data-i18n="cat_namaccounts">Single Sign-On Account System</p>
+                            <p class="description" data-i18n="desc_namaccounts">One central account for every website and game in the Nam ecosystem. Secured with Passkeys and two-factor authentication, sign in with Discord, Google, LINE, or GitHub, and control which apps can access your data.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://ai.nattapat2871.me/" target="_blank" rel="noopener" class="card">
+                        <div class="card-image">
+                            <img src="https://ai.nattapat2871.me/icon.svg" alt="NamAI">
+                        </div>
+                        <div class="card-content">
+                            <h3>NamAI + MCP Hub</h3>
+                            <p class="highlight" data-i18n="cat_namai">AI Gateway &amp; MCP Server</p>
+                            <p class="description" data-i18n="desc_namai">One key for Codex, Claude Code, and Gemini, with sign-in through Nam Accounts and real-time quota and usage tracking. Paired with a private MCP Hub that connects AI clients to my services with approvals and an activity log.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://topup.nattapat2871.me/" target="_blank" rel="noopener" class="card">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Nam Topup</h3>
+                            <p class="highlight" data-i18n="cat_namtopup">Game Top-up Store (University Project)</p>
+                            <p class="description" data-i18n="desc_namtopup">A game top-up store built as a university project, with a game catalog, order system, and simulated payment. No real money is accepted.</p>
+                        </div>
+                    </a>
+
                     <a href="https://tdblock.online/" target="_blank" rel="noopener" class="card">
                         <div class="card-image">
                             <img src="https://tdblock.online/server/logo-256.png" alt="TeddyBlock">
@@ -435,6 +479,17 @@
                             <h3>TeddyBlock</h3>
                             <p class="highlight" data-i18n="cat_teddyblock">Minecraft Tycoon + Skyblock Server</p>
                             <p class="description" data-i18n="desc_teddyblock">Designed and developed the complete TeddyBlock web platform, including frontend and backend systems with real-time Minecraft server integration. I also built the in-house payment system from scratch for direct use with the server instead of relying on third-party payment platforms.</p>
+                        </div>
+                    </a>
+
+                    <a href="https://moonlightmc.online/" target="_blank" rel="noopener" class="card">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>MoonLightMC</h3>
+                            <p class="highlight" data-i18n="cat_moonlightmc">Fantasy MMORPG Minecraft Server</p>
+                            <p class="description" data-i18n="desc_moonlightmc">Website and backend for a Java &amp; Bedrock fantasy MMORPG server, with a 2FA-protected admin panel, news with Facebook sharing, an AI guide chatbot, and the MoonlightPayments system that connects the server plugin to payment notifications.</p>
                         </div>
                     </a>
 

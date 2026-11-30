@@ -17,7 +17,6 @@ const translations = {
         resume_nickname: 'ชื่อเล่น',
         resume_public_name: 'ชื่อที่ใช้เผยแพร่',
         resume_email: 'อีเมล',
-        resume_secondary_email: 'อีเมลสำรอง',
         resume_discord: 'Discord',
         resume_location: 'ที่อยู่ / Location',
         resume_website: 'เว็บไซต์',
@@ -179,8 +178,19 @@ const translations = {
         cat_discord_quest: 'Automation Script',
         desc_namlauncher: 'ลันเชอร์ Minecraft รุ่นเบต้าสำหรับ Windows และ Linux รองรับบัญชี Microsoft อินสแตนซ์แยก สกิน และคอนเทนต์จาก Modrinth หรือ CurseForge',
         desc_namcraft: 'เว็บไซต์ทางการของเซิร์ฟเวอร์ Minecraft NamCraft จากองค์กร GitHub NamCraft-MC สำหรับแสดงข้อมูลเซิร์ฟเวอร์ ช่องทางเข้าร่วมคอมมูนิตี้ และบริการ Minecraft ที่เกี่ยวข้อง',
+        badge_featured: 'โปรเจกต์เด่น',
+        cat_nampayments: 'ระบบรับชำระเงินและจับคู่ยอดอัตโนมัติ',
+        desc_nampayments: 'รับเงินโอนเข้าบัญชีร้านโดยตรง ยืนยันยอดตรงทุกสตางค์ แล้วแจ้งเว็บไซต์ของคุณทันที พร้อมแดชบอร์ดร้านค้า API สำหรับนักพัฒนา และ MCP Server สำหรับ AI Agent',
+        cat_namaccounts: 'ระบบบัญชีกลาง (Single Sign-On)',
+        desc_namaccounts: 'บัญชีเดียวสำหรับเข้าสู่ระบบทุกเว็บและเกมในเครือ ปลอดภัยด้วย Passkey และการยืนยันสองขั้นตอน เข้าสู่ระบบด้วย Discord, Google, LINE หรือ GitHub และควบคุมได้เองว่าแอปใดเข้าถึงข้อมูลอะไร',
+        cat_namai: 'AI Gateway และ MCP Server',
+        desc_namai: 'คีย์เดียวสำหรับ Codex, Claude Code และ Gemini ล็อกอินด้วย Nam Accounts ดูโควตาและการใช้งานแบบเรียลไทม์ ทำงานคู่กับ MCP Hub ส่วนตัวที่เชื่อม AI เข้ากับบริการต่าง ๆ ของผม พร้อมระบบอนุมัติและบันทึกกิจกรรม',
+        cat_namtopup: 'เว็บร้านเติมเกม (โปรเจกต์มหาวิทยาลัย)',
+        desc_namtopup: 'ระบบร้านเติมเกมที่พัฒนาเป็นโปรเจกต์มหาวิทยาลัย มีรายการเกม ระบบออเดอร์ และการชำระเงินจำลอง ไม่รับเงินจริง',
         cat_teddyblock: 'เซิร์ฟเวอร์ Minecraft แนว Tycoon + Skyblock',
         desc_teddyblock: 'ผมออกแบบและพัฒนาแพลตฟอร์มเว็บของ TeddyBlock ทั้ง Frontend และ Backend ให้เชื่อมต่อกับเซิร์ฟเวอร์ Minecraft แบบ Real-time รวมถึงพัฒนาระบบ Payment ขึ้นมาเองตั้งแต่ต้นเพื่อใช้งานร่วมกับเซิร์ฟเวอร์โดยตรง โดยไม่พึ่งแพลตฟอร์มรับชำระเงินสำเร็จรูปจากผู้ให้บริการรายอื่น',
+        cat_moonlightmc: 'เซิร์ฟเวอร์ Minecraft แนว Fantasy MMORPG',
+        desc_moonlightmc: 'เว็บไซต์และ Backend ของเซิร์ฟเวอร์ Fantasy MMORPG รองรับ Java และ Bedrock มีระบบหลังบ้านพร้อม 2FA ข่าวสารที่แชร์ขึ้น Facebook แชตบอต AI ช่วยแนะนำผู้เล่น และระบบ MoonlightPayments ที่เชื่อมปลั๊กอินเซิร์ฟเวอร์เข้ากับการแจ้งเตือนการชำระเงิน',
         project_wat_bankhun_name: 'วัดบ้านขุน',
         cat_wat_bankhun: 'เว็บไซต์วัดและชุมชน',
         desc_wat_bankhun: 'เว็บไซต์วัดบ้านขุน อำเภอฮอด จังหวัดเชียงใหม่ สำหรับเผยแพร่ข่าวสารและกิจกรรมของวัด ข้อมูลการปฏิบัติธรรม โรงเรียนพระปริยัติธรรม เจดีย์สวรรค์ และข้อมูลการเดินทางสู่วัดบ้านขุน',
@@ -217,7 +227,6 @@ const translations = {
         resume_nickname: 'Nickname',
         resume_public_name: 'Public Name',
         resume_email: 'Email',
-        resume_secondary_email: 'Secondary Email',
         resume_discord: 'Discord',
         resume_location: 'Location',
         resume_website: 'Website',
@@ -379,8 +388,19 @@ const translations = {
         cat_discord_quest: 'Automation Script',
         desc_namlauncher: 'A lightweight Windows and Linux beta Minecraft launcher with Microsoft login, isolated instances, skins, and Modrinth or CurseForge content.',
         desc_namcraft: 'Official NamCraft Minecraft server website from the NamCraft-MC GitHub organization, focused on server information, community access, and related Minecraft services.',
+        badge_featured: 'Featured Project',
+        cat_nampayments: 'Payment Gateway & Auto-matching Platform',
+        desc_nampayments: "Receive transfers straight into the shop's own bank account. Every payment is matched to the exact satang and your website is notified instantly, with a merchant dashboard, developer API, and MCP server for AI agents.",
+        cat_namaccounts: 'Single Sign-On Account System',
+        desc_namaccounts: 'One central account for every website and game in the Nam ecosystem. Secured with Passkeys and two-factor authentication, sign in with Discord, Google, LINE, or GitHub, and control which apps can access your data.',
+        cat_namai: 'AI Gateway & MCP Server',
+        desc_namai: 'One key for Codex, Claude Code, and Gemini, with sign-in through Nam Accounts and real-time quota and usage tracking. Paired with a private MCP Hub that connects AI clients to my services with approvals and an activity log.',
+        cat_namtopup: 'Game Top-up Store (University Project)',
+        desc_namtopup: 'A game top-up store built as a university project, with a game catalog, order system, and simulated payment. No real money is accepted.',
         cat_teddyblock: 'Minecraft Tycoon + Skyblock Server',
         desc_teddyblock: 'Designed and developed the complete TeddyBlock web platform, including frontend and backend systems with real-time Minecraft server integration. I also built the in-house payment system from scratch for direct use with the server instead of relying on third-party payment platforms.',
+        cat_moonlightmc: 'Fantasy MMORPG Minecraft Server',
+        desc_moonlightmc: 'Website and backend for a Java & Bedrock fantasy MMORPG server, with a 2FA-protected admin panel, news with Facebook sharing, an AI guide chatbot, and the MoonlightPayments system that connects the server plugin to payment notifications.',
         project_wat_bankhun_name: 'Wat Ban Khun',
         cat_wat_bankhun: 'Temple & Community Website',
         desc_wat_bankhun: 'Official website for Wat Ban Khun in Hot District, Chiang Mai, sharing temple news and activities, meditation information, the Buddhist scripture school, Chedi Sawan, and travel information for visitors.',
@@ -473,10 +493,13 @@ function initPageTabs() {
     const panels = Array.from(document.querySelectorAll('.tab-panel'));
     if (!tabs.length || !panels.length) return;
 
-    const targetFromHash = () => window.location.hash === '#repo' ? 'repo-panel' : 'resume-panel';
+    const targetFromHash = () => window.location.hash === '#resume' ? 'resume-panel' : 'repo-panel';
+
+    const projectCount = document.querySelectorAll('#repo-panel .card').length;
+    document.querySelectorAll('[data-project-count]').forEach(el => { el.textContent = projectCount; });
 
     const updateHash = targetId => {
-        const hash = targetId === 'repo-panel' ? '#repo' : '#resume';
+        const hash = targetId === 'repo-panel' ? '#projects' : '#resume';
         history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
     };
 
@@ -502,6 +525,8 @@ function initPageTabs() {
             if (!targetId) return;
             setActiveTab(targetId);
             updateHash(targetId);
+            const stage = document.querySelector('.paper-stage');
+            if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
         tab.addEventListener('keydown', event => {
