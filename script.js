@@ -1023,7 +1023,7 @@ void main(){ vec2 u = (gl_FragCoord.xy - .5 * R) / R.y; vec4 o = vec4(0); float 
     const r = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('button'); r.className = 'ruin'; r.setAttribute('role', 'alert');
     h.textContent = say('เว็บไซต์ถูกทำลายแล้ว', 'The website has been destroyed'); p.className = 'soft'; p.textContent = say('รีเฟรชหน้าเว็บเพื่อให้ทุกอย่างกลับมาเหมือนเดิม', 'Refresh the page to bring everything back.'); b.className = 'pill pill-ink'; b.type = 'button'; b.textContent = say('รีเฟรช', 'Refresh'); b.addEventListener('click', () => location.reload());
     r.append(meme, h, p, b); box.append(r); meme.play().catch(() => {}); r.animate([{ opacity: 0, translate: '0 1.5rem' }, { opacity: 1, translate: 'none' }], { duration: 900, delay: 900, fill: 'both', easing: 'ease-out' }); b.focus({ preventScroll: true });
-    dot.dataset.aura = 'purple'; if (dot.matches(':popover-open')) { dot.hidePopover(); dot.showPopover(); }
+    dot.dataset.aura = 'purple'; if (root.classList.contains('dot')) delete dot.dataset.off; if (dot.matches(':popover-open')) { dot.hidePopover(); dot.showPopover(); }
   };
   next(any(5000, 9000));
 }
