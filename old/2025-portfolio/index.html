@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+
+    <title>Nattapat2871 Portfolio Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="media/icon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo" data-aos="zoom-in" data-aos-duration="1500">
+                <span>Portfolio.Nattapat
+            </span></div>
+            <div class="links">
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100"> <a href="#">Home</a>
+                </div>
+                
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300"> <a href="#skills">Skills</a></div>
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400"> <a href="#services">Services</a></div>
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500"> <a href="#contact">Contact</a></div>
+            </div>
+            <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+        </div>
+        <div class="dropdown">
+            <a href="#">Home</a>
+            
+            <a href="#skills">Skills</a>
+            <a href="#services">Service</a>
+            <a href="#contact">Contact</a>
+            <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+        </div>
+    </nav>
+
+
+    <section>
+        <div class="main-container" id="home" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="1300">
+            <div class="image ellipse-switcher" id="media-ellipse" data-aos="zoom-out" data-aos-duration="900">
+                <img src="media/hutao.jpg" alt="Profile Image" class="media-item active" id="ellipse-image">
+                <video class="media-item" id="ellipse-video" autoplay="" muted="" loop="" playsinline="">
+                    <source src="media/hutao.mp4" type="video/mp4">
+                    เบราว์เซอร์ของคุณไม่รองรับแท็กวิดีโอ.
+                </video>
+            </div>
+
+            <div class="content-and-player-wrapper">
+
+                <div class="content">
+                    <h1 data-aos="fade-left" data-aos-duration="1500" data-aos-delay="700">
+                        Hey I'm
+                        <span>Nam nam</span>
+                    </h1>
+                    <h2 data-aos="fade-left" data-aos-duration="1500" data-aos-delay="850">I'm a <span class="changing-text"></span><span class="fixed-bar"> │</span></h2>
+                    <p data-aos="flip-down" data-aos-duration="1500" data-aos-delay="1100">Hi bro I'm live in Thailand.
+                        I'm software Engineer and Full Stack Developer Student.
+                        Yes, and now I am a student seeking experiences to follow my dreams. I must do it one day. (The
+                        best way to predict the future is to create it)
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/Nattapat2871" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://facebook.com/nattapat2871" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="550">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+                        
+                        <a href="https://discord.com/users/1007237437627572275" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                    </div>
+                    <div class="btn-group" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="1000">
+                        <button class="btn-main" onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });">
+                            Hire me
+                        </button>
+                        <a href="https://github.com/sponsors/Nattapat2871" target="_blank" rel="noopener noreferrer" class="btn-main sponsor-btn">
+                            <i class="fa-regular fa-heart"></i> Sponsor
+                        </a>
+                    </div>
+                </div>
+                <div class="discord-profile-card" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="2000">
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="volume-control"></div>
+    
+
+
+
+    <section class="skills" id="skills">
+        <div class="content">
+            <div class="title" data-aos="fade-up" data-aos-duration="1200"><span>My Skills</span></div>
+            <div class="skills-details">
+                
+
+                <div class="boxes">
+                    
+                    
+                    
+                    
+                    
+                    <div class="box-skills" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400">My
+                        Skills</div>
+                    <div class="box">
+                        <div class="topic" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="500">HTML CSS
+                            JS<br>(Front-End)</div>
+                        <div class="per" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="700">80%</div>
+                    </div>
+                    <div class="box">
+                        <div class="topic" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="600">Python
+                        </div>
+                        <div class="per" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800">80%</div>
+                    </div>
+                    <div class="box">
+                        <div class="topic" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="700">English
+                            communication</div>
+                        <div class="per" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="900">70%</div>
+                    </div>
+                    <div class="box">
+                        <div class="topic" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800"></div>
+                        <div class="per" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1000"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="services" id="services">
+        <div class="content">
+            <div class="title"><span data-aos="fade-up" data-aos-duration="1200">My Services</span></div>
+            <div class="boxes">
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-window-restore"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">Web Devlopment
+                    </div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">is building and maintaining
+                        websites for the internet. It has two main parts that is Front-end and Back-end
+                        <br>website you see here is this one.
+                    </p>
+                    <a href="#" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fas fa-solid fa-star"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="350">Rimuru gives you
+                        the primogem </div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="350">It is a Discord bot that will
+                        automatically log into the hoyolab website every day and will automatically send items into the
+                        game ( Supports Genshin impact Honkai starrail Zenless zone zero )</p>
+                    <a href="https://github.com/Nattapat2871/Rimuru-gives-you-the-primogems" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="450">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fas fa-solid fa-radio"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">Jukebox Slime🎵
+                    </div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">A Discord music bot that uses
+                        play commands and has buttons and thumbnails. Beautiful UI. Sounds great and easy to use</p>
+                    <a href="#" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">more...</a>
+                </div>
+
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-tv"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="650">
+                        <p class="thai-font">อนิเมาะ</p>
+                    </div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="650">A Discord bot that collects new
+                        and trending anime recommended by Gemini's AI, and includes free streaming sources, whether it's
+                        old anime or anime coming out in the next few months, Which will be notified in the anime
+                        message</p>
+                    <a href="#" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="750">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="700">Minecraft Server
+                    </div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="700">General server You can install
+                        mods and plugins to play with your friends using the host server and connect via ip
+                    </p><p class="mc-ip" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="750">
+                        play.nattapat2871.online </p>
+                    <p></p>
+                    <a href="https://nattapat2871.me/mc-webpage" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">Rurina Ame</div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">Discord Bot intelligent AI
+                        assistant created to be more than just an ordinary bot. My core is powered by Google Gemini 1.5
+                        Flash technology, giving me diverse capabilities and making me ready to be both an assistant and
+                        a friend to everyone</p>
+                    <a href="https://nattapat2871.me/" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="950">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">Ame Api</div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">A custom-developed API for
+                        fetching real-time Discord user profile and status data. It provides a comprehensive range of
+                        information, with key capabilities including Profile Info Status &amp; Activity</p>
+                    <a href="https://ame-api.nattapat2871.me" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="950">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">😁</div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">New project coming soon...</p>
+                    <a href="#" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="950">more...</a>
+                </div>
+                <div class="box">
+                    <div class="icon">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <div class="topic" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">😁</div>
+                    <p data-aos="fade-up" data-aos-duration="1500" data-aos-delay="850">New project coming soon...</p>
+                    <a href="#" class="more-button" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="950">more...</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <section class="contact" id="contact">
+        <div class="content">
+            <div class="title" data-aos="fade-up" data-aos-duration="1500">
+                <span>Contact Me</span>
+            </div>
+            <div class="text">
+                
+                <br><br><br>
+                <div class="title" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400">
+                    <span>Connect app</span>
+                </div>
+
+                <div class="contact-links">
+                    
+                    <div class="contact-links-tooltip"><a href="https://github.com/Nattapat2871" data-aos="fade-up" data-aos-duration="500" data-aos-delay="200"> <i class="fa-brands fa-github"></i></a>
+                        <span class="contact-links-tooltip-text">github
+                        </span>
+                    </div>
+                    
+                    
+                    <div class="contact-links-tooltip"><a href="https://facebook.com/nattapat2871" data-aos="fade-up" data-aos-duration="500" data-aos-delay="500"> <i class="fa-brands fa-facebook"></i></a>
+                        <span class="contact-links-tooltip-text">facebook
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://instagram.com/nattapat2871" data-aos="fade-up" data-aos-duration="500" data-aos-delay="600"> <i class="fa-brands fa-instagram"></i></a>
+                        <span class="contact-links-tooltip-text">instagram
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://discord.com/users/1007237437627572275" data-aos="fade-up" data-aos-duration="500" data-aos-delay="700"> <i class="fa-brands fa-discord"></i></a>
+                        <span class="contact-links-tooltip-text">discord
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://steamcommunity.com/id/nattapat2871/" data-aos="fade-up" data-aos-duration="500" data-aos-delay="800"> <i class="fa-brands fa-steam"></i></a>
+                        <span class="contact-links-tooltip-text">steam
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://www.twitch.tv/nattapat2871_" data-aos="fade-up" data-aos-duration="500" data-aos-delay="900"> <i class="fa-brands fa-twitch"></i></a>
+                        <span class="contact-links-tooltip-text">twitch
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://x.com/2871Nattapat" data-aos="fade-up" data-aos-duration="500" data-aos-delay="1000"> <i class="fa-brands fa-x-twitter"></i></a>
+                        <span class="contact-links-tooltip-text">x
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://www.tiktok.com/@nattapat2871" data-aos="fade-up" data-aos-duration="500" data-aos-delay="1100"> <i class="fa-brands fa-tiktok"></i></a>
+                        <span class="contact-links-tooltip-text">tiktok
+                        </span>
+                    </div>
+                    <div class="contact-links-tooltip"><a href="https://namemc.com/profile/_Nattapat2871_" data-aos="fade-up" data-aos-duration="500" data-aos-delay="1200"> <i class="fa-solid fa-cube"></i></a>
+                        <span class="contact-links-tooltip-text">NameMC
+                        </span>
+                    </div>
+                </div>
+            </div>
+    </div></section>
+
+
+
+    <a href="#home" id="backToTopBtn" title="backToTop">
+        <img src="media\backtotop.png" alt="backToTop">
+    </a>
+
+
+
+    <footer>
+        <div class="text">
+            <span>Create By
+                <a href="#">Nattapat2871</a>
+                © 2025 All Right Reserved
+            </span>
+        </div>
+    </footer>
+
+
+    <script src="app.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+
+
+
+</body></html>

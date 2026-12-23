@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900");
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+
+* {
+    cursor: url(https://r2.guns.lol/5e1f2bdb-3a89-4ea8-b05c-0bd5aec1bcfc.cur) 16 16, auto !important;
+  }
+  
+body {
+    display: flex;
+    flex-direction: column;
+    background: #000000;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    text-align: center; /* Center-align all text */
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px; /* Add margin to separate from profile */
+}
+
+.content {
+    position: relative;
+}
+
+.content h2 {
+    color: #fff;
+    font-size: 5em;
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.content h2:nth-child(1) {
+    color: transparent;
+    -webkit-text-stroke: 2px #03a9f4;
+}
+
+.content h2:nth-child(2) {
+    color: #03a9f4;
+    animation: animate 4s ease-in-out infinite;
+}
+
+@keyframes animate {
+    0%, 100% {
+        clip-path: polygon(
+            0% 45%,
+            16% 44%,
+            33% 50%,
+            54% 60%,
+            70% 61%,
+            84% 59%,
+            100% 52%,
+            100% 100%,
+            0% 100%
+        );
+    }
+
+    50% {
+        clip-path: polygon(
+            0% 60%,
+            15% 65%,
+            34% 66%,
+            51% 62%,
+            67% 50%,
+            84% 45%,
+            100% 46%,
+            100% 100%,
+            0% 100%
+        );
+    }
+}
+
+/* โปรไฟล์ Discord */
+.profile-container {
+    max-width: 600px;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    transition: opacity 0.3s ease; /* เพิ่มการเปลี่ยนแปลงความโปร่งใส */
+}
+
+.profile-container.blur {
+    opacity: 0.5; /* ลดความโปร่งใสลง */
+}
+
+/* สไตล์ทั่วไป */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* สไตล์สำหรับอุปกรณ์มือถือ */
+@media screen and (max-width: 768px) {
+    .content h2 {
+        font-size: 24px; /* ปรับขนาดฟอนต์ให้เล็กลง */
+    }
+    
+    #music-toggle {
+        font-size: 20px;
+        padding: 10px;
+    }
+
+    .profile-container {
+        display: flex;
+        flex-direction: column; /* จัดเลย์เอาท์เป็นคอลัมน์ */
+        align-items: center; /* จัดให้อยู่กึ่งกลาง */
+        text-align: center; /* จัดข้อความให้อยู่กึ่งกลาง */
+    }
+
+    .profile-avatar img {
+        width: 150px; /* ปรับขนาดของรูปภาพโปรไฟล์ */
+        height: 150px;
+    }
+
+    .contact-icons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* ให้ไอคอนเรียงกันเป็น 3 คอลัมน์ */
+        gap: 10px; /* เพิ่มระยะห่างระหว่างไอคอน */
+    }
+
+    .contact-icon img {
+        width: 40px; /* ปรับขนาดไอคอน */
+        height: 40px;
+    }
+}
+
+
+.mc {
+    display: flex;
+    flex-direction: row; /* เปลี่ยนให้ปุ่มเรียงในแนวนอน */
+    justify-content: center; /* จัดกลางปุ่มในแนวนอน */
+    gap: 60px; /* ระยะห่างระหว่างปุ่ม */
+    margin-top: 30px; /* ระยะห่างด้านบนเพื่อแยกจากข้อความ */
+}
+
+.mc {
+    background-color: rgba(255, 255, 255, 0.7); /* สีพื้นหลัง */
+    color: #292929; /* สีตัวอักษร */
+    padding: 15px 30px; /* ขนาดของปุ่ม */
+    border-radius: 30px; /* มุมโค้ง */
+    text-decoration: none; /* ไม่ให้มีเส้นใต้ */
+    font-size: 20px; /* ขนาดตัวอักษร */
+    transition: all 0.3s ease; /* เพิ่มความลื่นไหลเมื่อมีการเปลี่ยนแปลง */
+}
+
+.mc:hover {
+    background-color: rgb(137, 137, 137); /* สีพื้นหลังเมื่อชี้ */
+    transform: scale(1.10); /* ซูมเข้าเล็กน้อย */
+}

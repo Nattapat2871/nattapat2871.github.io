@@ -1,0 +1,139 @@
+ <!-- เข้ามาดูได้นะครับไม่หวงๆ แต่ขอโทษที่แยก css กับ js -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nattapat2871 Landing page</title>
+
+    <!-- Meta Tags -->
+    <!-- Open Graph Meta Tags -->
+    <!-- Twitter Meta Tags -->
+    <link rel="icon" href="index/icon.png">
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index/music_style.css">
+    <link rel="stylesheet" href="index/style.css">
+    <link rel="stylesheet" href="index/popup.css">
+    <link rel="stylesheet" href="index/discord.css">
+    <link rel="stylesheet" href="index/contact.css">
+    <link rel="stylesheet" href="index/background.css">
+    
+
+</head>
+
+<body onload="changeTitle()">
+    
+
+    <section>
+        <div class="content">
+            <h2>Nattapat2871</h2>
+            <h2>Nattapat2871</h2>
+        </div>
+    </section>
+
+    <!-- เพลง -->
+    <audio id="background-music" loop>
+        <source src="index/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="music-toggle" onclick="toggleMusic()">🔊</button>
+
+    <!-- popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span id="closePopupBtn" class="close-btn">&times;</span>
+            <h2>Click to Enter</h2>
+
+        </div>
+    </div>
+
+    <!-- discord profiles -->
+    <div class="profile-container">
+        <div class="profile-avatar">
+          
+            <img src="index/ds_profiles.png" alt="Profile Avatar">
+        </div>
+        <div class="profile-info">
+            <h1 class="profile-name">! . ʏᴜʀᴇɪ</h1>
+            
+        
+            <div class="bagde">
+                <h1 class="profile-tag">nattapat2871</h1>
+                
+                
+                <img src="https://cdn3.emoji.gg/emojis/6601-hypesquad-bravery.png" alt="image" class="zoom">
+                <img src="https://cdn3.emoji.gg/emojis/3773-active-developer-badge-animated.gif" alt="dev">
+                <img src="https://cdn3.emoji.gg/emojis/1895-subscriber-nitro-animated.gif" alt="nitro">
+                <img src="https://cdn3.emoji.gg/emojis/3226-boost-12-months.png" alt="boost">
+                <img src="https://cdn3.emoji.gg/emojis/8838-legacyusernamebadge.png" alt="name">
+                <img src="https://cdn3.emoji.gg/emojis/1134-verified-animated.gif" alt="verify">
+            </div>
+            
+            <p class="profile-bio">    Hi bro I'm live in Thailand. I'm software Engineer and Full Stack Developer Student.
+                                    Yes, and now I am a student seeking experiences to follow my dreams.
+                                    I must do it one day. (The best way to predict the future is to create it)  </p>
+        </div>
+        
+    </div>
+
+    <!-- conntact -->
+<section id="contact" class="contact">
+    <div class="contact-container">
+        <h2>About Me</h2>
+        <div class="contact-icons">
+            <a href="https://www.facebook.com/nattapat2871" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/2116-facebook.png" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/nattapat2871" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/9588-instagram.png" alt="Instagram">
+            </a>
+            <a href="https://discord.com/users/1007237437627572275" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/9738-discord-ico.png" alt="Discord">
+            </a>
+            <a href="https://steamcommunity.com/id/nattapat2871/" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/9068-steam.png" alt="Steam">
+            </a>
+            <a href="https://namemc.com/profile/_Nattapat2871_" target="_blank" class="contact-icon">
+                <img src="https://play-lh.googleusercontent.com/pg9PlKqg7FXSiE0GA1H8YPt5GX_2VLf9Wv4rkWq5igUfenG7ZztgmQjHN8FEttvSY6S-=w240-h480-rw" alt="NameMC">
+            </a>
+            <a href="https://www.roblox.com/users/3520621100/profile?friendshipSourceType=PlayerSearch" target="_blank" class="contact-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Roblox_Logo_2022.jpg" alt="Roblox">
+            </a>
+            <a href="https://www.twitch.tv/nattapat2871_" target="_blank" class="contact-icon">
+                <img src="https://cdn3.iconfinder.com/data/icons/social-messaging-ui-color-shapes-2-free/128/social-twitch-circle-512.png" alt="Twitch">
+            </a>
+            <a href="https://www.tiktok.com/@nattapat2871" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/1552-tiktok.png" alt="Tiktok">
+            </a>
+            <a href="https://www.linktr.ee/nattapat2871" target="_blank" class="contact-icon">
+                <img src="https://cdn3.emoji.gg/emojis/6960-linktreelogoicon2.png" alt="Linktree">
+            </a>
+            <a href="https://fortnitetracker.com/profile/all/ʀɪᴍᴜɴᴀᴍɴᴀᴍッ" target="_blank" class="contact-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Fortnite_F_lettermark_logo.png" alt="Fortnite">
+            </a>
+            <a href="https://osu.ppy.sh/users/31373831" target="_blank" class="contact-icon">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Osu%21_Logo_2016.svg/2048px-Osu%21_Logo_2016.svg.png" alt="Osu!">
+            </a>
+        </div>
+    
+
+</section>
+
+     <div class="mc">
+          <a href="mc/" class="button">MC server</a>
+     </div>
+
+   
+    <!-- Js -->
+    <script src="index/music_script.js"></script>
+    <script src="index/popup.js"></script>
+    <script src="index/title_change.js"></script>
+    
+    
+</body>
+</html>

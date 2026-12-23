@@ -1,1053 +1,1030 @@
 // Author: nattapat2871 (https://nattapat2871.me)
-const translations = {
-    th: {
-        page_title: 'Nattapat2871 (ณัฐพัชร์ จิตรสม) - เรซูเม่และโปรเจกต์',
-        page_description: 'โปรไฟล์ทางการ เรซูเม่นักพัฒนา และสารบัญโปรเจกต์ของ Nattapat2871, Nattapat Jitsom, Natthaphat Jitsom, ณัฐพัชร์ จิตรสม, Nam, นัม, นัมนัมนัม และริมูรุนัมนัมนัม',
-        page_og_title: 'Nattapat2871 (ณัฐพัชร์ จิตรสม) - เรซูเม่และโปรเจกต์',
-        page_og_description: 'โปรไฟล์ทางการและสารบัญโปรเจกต์ของ Nattapat2871 หรือ Nattapat Jitsom, Natthaphat Jitsom, ณัฐพัชร์ จิตรสม, Nam และนัม',
-        header_title: 'NATTAPAT2871<br><span class="text-accent">PAGES</span>',
-        about_title: 'เกี่ยวกับหน้านี้',
-        about_desc: 'หน้าเว็บนี้ ถูกสร้างขึ้นเพื่อใช้เป็น "สารบัญ" (Directory) สำหรับรวมลิงก์ไปยังโปรเจกต์ เกม บอท และผลงานโค้ดต่างๆ ของผมไว้ในที่เดียวเพื่อให้ง่ายต่อการเข้าถึง',
-        tab_resume: 'เรซูเม่',
-        tab_repo: 'โปรเจกต์',
-        resume_eyebrow: 'เรซูเม่นักพัฒนา',
-        resume_role: 'นักศึกษาสายพัฒนา / ผู้ดูแลโปรเจกต์',
-        resume_quote: 'สร้างระบบให้ใช้งานได้จริง ดูแลต่อได้ และชัดเจนแม้ในวันที่ระบบผิดพลาด',
-        resume_real_name: 'ชื่อจริง',
-        resume_nickname: 'ชื่อเล่น',
-        resume_public_name: 'ชื่อที่ใช้เผยแพร่',
-        resume_email: 'อีเมล',
-        resume_discord: 'Discord',
-        resume_location: 'ที่อยู่ / Location',
-        resume_website: 'เว็บไซต์',
-        resume_github: 'GitHub',
-        resume_summary_title: 'สรุปโปรไฟล์',
-        resume_ai_title: 'การพัฒนาแบบใช้ AI ช่วย',
-        resume_target_title: 'เป้าหมายสายงาน',
-        resume_desired_role: 'ตำแหน่งที่ต้องการ',
-        resume_current_status: 'สถานะปัจจุบัน',
-        resume_work_type: 'รูปแบบงาน',
-        resume_skills_title: 'ทักษะด้านเทคนิค',
-        resume_experience_title: 'ประสบการณ์จากโปรเจกต์',
-        resume_education_title: 'การศึกษา',
-        resume_education_status: 'สถานะ',
-        resume_institution: 'สถาบัน',
-        resume_degree: 'วุฒิ / สาขา',
-        resume_related_activities: 'ผลงาน/กิจกรรมที่เกี่ยวข้อง',
-        resume_strengths_title: 'จุดแข็งด้านการพัฒนา',
-        resume_certs_title: 'ใบรับรอง / รางวัล',
-        resume_real_name_value: 'นายณัฐพัชร์ จิตรสม',
-        resume_nickname_value: 'นัม',
-        resume_discord_value: 'ติดต่อผ่าน Discord',
-        resume_location_value: 'ประเทศไทย',
-        resume_summary_1: 'นายณัฐพัชร์ จิตรสม (นัม) เป็นนักศึกษาที่พัฒนาและดูแลเว็บ, API, Discord bot, automation, Minecraft tooling และหน้า status/monitoring ภายใต้ ecosystem ของ Nattapat2871 โดยเน้นระบบที่ใช้งานได้จริง ดูแลต่อได้ และมี fallback เมื่อ service ภายนอกมีปัญหา',
-        resume_summary_2: 'เริ่มเขียนโค้ดตั้งแต่ปี 2022 และพัฒนาต่อเนื่องผ่านโปรเจกต์ส่วนตัว, bootcamp, งานฝึกประสบการณ์ที่เชียงใหม่ และ repo ที่ครอบคลุม frontend static site, realtime WebSocket integration, page stats, API-driven widgets, bot/service directory และ tooling สำหรับ community หรือ workflow ส่วนตัว',
-        resume_ai_1: 'โปรเจกต์ส่วนใหญ่เป็นงานที่พัฒนาด้วยการใช้ AI เป็นผู้ช่วยหลัก เช่น Gemini, Codex และ Claude Code สำหรับการเรียนรู้ วางแนวทาง เขียนตัวอย่างโค้ด แก้บั๊ก และตรวจสอบผลลัพธ์',
-        resume_ai_2: 'ผลงานในเว็บนี้จึงเป็นการนำเสนอความสามารถในการกำหนดเป้าหมาย ทดลอง ปรับแก้ รวมระบบ และเรียนรู้จากเครื่องมือ AI มากกว่าการอ้างว่าเขียนหรือออกแบบทุกส่วนด้วยตัวเองทั้งหมด',
-        resume_desired_role_value: 'Intern Developer / Junior Developer / Student Developer / Developer Tooling',
-        resume_current_status_value: 'นักศึกษา',
-        resume_work_type_value: 'Remote / Hybrid',
-        resume_skill_group_languages: 'ภาษาโปรแกรม',
-        resume_skill_group_database: 'ฐานข้อมูล',
-        resume_skill_group_frontend: 'Frontend',
-        resume_skill_group_backend: 'Backend / API',
-        resume_skill_group_discord_auto: 'Discord / Automation',
-        resume_skill_group_game: 'Game / Minecraft',
-        resume_skill_group_ops: 'Operations',
-        resume_skill_group_tools: 'Tools',
-        resume_skill_group_soft: 'Soft Skills',
-        resume_skill_icon_minecraft: 'ปลั๊กอิน Minecraft',
-        resume_skill_icon_discord: 'บอท Discord',
-        resume_skill_icon_api: 'API / Automation',
-        resume_tech_icons_label: 'ทักษะเทคนิคหลัก',
-        resume_skill_frontend: 'HTML/CSS UI, responsive layout, static sites, metadata/SEO, interactive states',
-        resume_skill_backend: 'REST API integration, WebSocket integration, page stats, profile data, system stats',
-        resume_skill_discord_auto: 'Discord bot workflow, music bot flow, quest automation, daily login/redeem automation',
-        resume_skill_game: 'Minecraft launcher workflow, server page, Modrinth/CurseForge content flow, XMPP status sync',
-        resume_skill_ops: 'Status page, uptime visibility, API health fallback, realtime presence, client-side monitoring UI',
-        resume_skill_tools: 'Git, GitHub, browser DevTools, static hosting, repository-based project workflow',
-        resume_skill_soft: 'Ownership, debugging, systems thinking, documentation, iterative improvement',
-        resume_experience_role: 'Student Developer / Independent Project Maintainer',
-        resume_experience_date: '2022 - ปัจจุบัน',
-        resume_experience_meta: 'Nattapat2871 ecosystem - Student projects - Thailand',
-        resume_experience_bullet_1: 'ออกแบบและดูแลหน้าเว็บหลายประเภท เช่น profile, portfolio, donation, status และ project directory ตามงานที่เผยแพร่ใน GitHub/repo ส่วนตัว',
-        resume_experience_bullet_2: 'เชื่อม frontend เข้ากับ API และ WebSocket เพื่อแสดงข้อมูล live เช่น Discord presence, page stats และ system stats',
-        resume_experience_bullet_3: 'ดูแล workflow ของ Discord bot, music bot, automation script และ game-related tooling ในระบบเดียวกัน',
-        resume_experience_bullet_4: 'ทำ fallback และ offline state เพื่อให้ผู้ใช้เข้าใจสถานะของ service เมื่อ API หรือเครื่องปลายทางไม่พร้อมใช้งาน',
-        resume_experience_bullet_6: 'เริ่มเขียนโค้ดตั้งแต่ปี 2022 และพัฒนาทักษะต่อเนื่องผ่านโปรเจกต์จริงใน repo ส่วนตัว',
-        resume_experience_bullet_7: 'สะสมประสบการณ์ฝึกงาน/ทำโปรเจกต์ที่เชียงใหม่ประมาณ 3 ปี รวมถึงลอง bootcamp และทดลองทำโปรเจกต์หลายรูปแบบ',
-        resume_education_status_value: 'กำลังศึกษา',
-        resume_institution_value: 'มหาจุฬาลงกรณ์ (MCU)',
-        resume_degree_value: 'ครุศาสตร์ เอกเทคโนโลยีสารสนเทศ',
-        resume_primary_education: 'ประถมศึกษา',
-        resume_primary_education_value: 'จบ ป.6 จากโรงเรียนศีแก้งคร้อ จังหวัดชัยภูมิ',
-        resume_secondary_education: 'มัธยมศึกษา / พระปริยัติธรรม',
-        resume_secondary_education_value: 'จบ ม.3, ป.ธ.4 และ น.ธ.เอก จากโรงเรียนวัดบ้านขุนเตรียมพุทธศาสตร์ จังหวัดเชียงใหม่',
-        resume_related_activities_value: 'แข่งขันทำ webpage ระดับภูมิภาค ได้อันดับ 2 ตอน ป.6',
-        resume_strength_bullet_1: 'มองระบบแบบ end-to-end ตั้งแต่หน้าเว็บ, API, realtime data, service status ไปจนถึงประสบการณ์ผู้ใช้',
-        resume_strength_bullet_2: 'ให้ความสำคัญกับ ownership: ระบบต้องดูแลต่อได้ ตรวจสอบได้ และมีสถานะเมื่อผิดพลาด',
-        resume_strength_bullet_3: 'สามารถสื่อสารงาน technical ผ่านหน้าเว็บ/เอกสาร/README ให้ผู้ใช้และผู้ร่วมงานเข้าใจง่าย',
-        resume_certification_label: 'ใบรับรอง',
-        resume_certification_value: 'ป.ธ.4, น.ธ.เอก',
-        resume_award_label: 'รางวัล / การยอมรับ',
-        resume_award_value: 'แข่งขันทำ webpage ระดับภูมิภาค ได้อันดับ 2 ตอน ป.6',
-        nav_page_switcher: 'สลับหน้า',
-        tooltip_github: 'GitHub',
-        tooltip_discord_profile: 'โปรไฟล์ Discord',
-        tooltip_webring: 'วงแหวนเว็บ',
-        tooltip_donate: 'สนับสนุน / โดเนท',
-        alt_profile_banner: 'แบนเนอร์โปรไฟล์',
-        alt_webring: 'วงแหวนเว็บ',
-        alt_discord_avatar: 'รูปโปรไฟล์ Discord',
-        alt_activity: 'กิจกรรม',
-        contact_title: 'ติดต่อ',
-        games_title: 'เกม',
-        system_status_title: 'สถานะระบบ',
-        discord_loading: 'กำลังโหลด...',
-        discord_connecting: 'กำลังเชื่อมต่อ...',
-        discord_activity: 'กิจกรรม',
-        discord_details: 'รายละเอียด...',
-        discord_connected: 'เชื่อมต่อแล้ว',
-        discord_currently_offline: 'ออฟไลน์อยู่',
-        discord_online: 'ออนไลน์',
-        discord_reconnecting: 'ออฟไลน์ (กำลังเชื่อมต่อใหม่...)',
-        discord_mins_elapsed: 'นาทีผ่านไป',
-        label_discord_server: 'เซิร์ฟเวอร์ Discord',
-        label_facebook: 'Facebook',
-        label_instagram: 'Instagram',
-        label_tiktok: 'TikTok',
-        label_email: 'อีเมล',
-        label_steam: 'Steam',
-        label_modrinth: 'Modrinth (Minecraft)',
-        label_fortnite: 'Fortnite (Epic Games)',
-        label_osu: 'osu!',
-        label_valorant: 'Valorant',
-        label_hoyolab: 'HoYoLAB',
-        label_arknights: 'Arknights: Endfield',
-        label_roblox: 'Roblox',
-        stats_loading_title: 'กำลังโหลดสถานะเครื่อง...',
-        stats_connecting_api: 'กำลังเชื่อมต่อ Ame API...',
-        stats_my_gear: 'อุปกรณ์ของผม',
-        stats_network: 'เครือข่าย',
-        stats_provider: 'ผู้ให้บริการ',
-        stats_ping_placeholder: 'ping - ms',
-        stats_last_update_placeholder: 'อัปเดตล่าสุด: -',
-        stats_unknown_host: 'ไม่ทราบชื่อเครื่อง',
-        stats_unknown_os: 'ไม่ทราบระบบปฏิบัติการ',
-        stats_system_offline: 'ระบบออฟไลน์',
-        stats_cannot_connect_api: 'ไม่สามารถเชื่อมต่อ Ame API ได้',
-        stats_offline_cannot_connect: 'ออฟไลน์ - ไม่สามารถเชื่อมต่อได้',
-        stats_offline: 'ออฟไลน์',
-        stats_online: 'ออนไลน์',
-        stats_updated: 'อัปเดตเมื่อ',
-        stats_free: 'ว่าง',
-        stats_total: 'ทั้งหมด',
-        stats_disk: 'ดิสก์',
-        time_unknown: 'ไม่ทราบเวลา',
-        time_just_now: 'เมื่อสักครู่',
-        time_seconds_ago: 'วินาทีที่แล้ว',
-        time_one_minute_ago: '1 นาทีที่แล้ว',
-        time_minutes_ago: 'นาทีที่แล้ว',
-        time_one_hour_ago: '1 ชั่วโมงที่แล้ว',
-        time_hours_ago: 'ชั่วโมงที่แล้ว',
-        time_one_day_ago: '1 วันที่แล้ว',
-        time_days_ago: 'วันที่แล้ว',
-        footer_copyright: '&copy; 2026 Nattapat2871. All Rights Reserved.',
-        like_button_label: 'กดถูกใจหน้านี้',
-        visitor_label: 'ผู้เข้าชม : ',
-        system_normal: 'ระบบทำงานปกติ',
-        system_warning: 'มีบริการบางอย่างออฟไลน์',
-        system_critical: 'ไม่สามารถเชื่อมต่อระบบได้',
-        system_loading: 'กำลังโหลดสถานะ...',
-        view_details: 'ดูสถานะบริการแบบละเอียดได้ที่นี่',
-        cat_bot: 'Discord Bot',
-        cat_web: 'Web Development',
-        cat_backend: 'Backend Service',
-        cat_profile: 'Profile Website',
-        cat_monitor: 'System Monitor',
-        cat_source: 'Source Code',
-        cat_namlauncher: 'Minecraft Launcher',
-        cat_focalor: 'Auto daily login HoYoVerse Bot',
-        cat_slimejuke: 'Discord Music Bot',
-        cat_melody: 'Discord Music Bot',
-        cat_mc: 'Minecraft Server',
-        cat_namcraft: 'Minecraft Server Network',
-        cat_bluetooth_receiver: 'Bluetooth PC Tool',
-        cat_self_fortnite: 'Self Game service',
-        'cat_self-fortnite': 'Self Game service',
-        cat_discord_quest: 'Automation Script',
-        desc_namlauncher: 'ลันเชอร์ Minecraft รุ่นเบต้าสำหรับ Windows และ Linux รองรับบัญชี Microsoft อินสแตนซ์แยก สกิน และคอนเทนต์จาก Modrinth หรือ CurseForge',
-        desc_namcraft: 'เว็บไซต์ทางการของเซิร์ฟเวอร์ Minecraft NamCraft จากองค์กร GitHub NamCraft-MC สำหรับแสดงข้อมูลเซิร์ฟเวอร์ ช่องทางเข้าร่วมคอมมูนิตี้ และบริการ Minecraft ที่เกี่ยวข้อง',
-        badge_featured: 'โปรเจกต์เด่น',
-        cat_nampayments: 'ระบบรับชำระเงินและจับคู่ยอดอัตโนมัติ',
-        desc_nampayments: 'รับเงินโอนเข้าบัญชีร้านโดยตรง ยืนยันยอดตรงทุกสตางค์ แล้วแจ้งเว็บไซต์ของคุณทันที พร้อมแดชบอร์ดร้านค้า API สำหรับนักพัฒนา และ MCP Server สำหรับ AI Agent',
-        cat_namaccounts: 'ระบบบัญชีกลาง (Single Sign-On)',
-        desc_namaccounts: 'บัญชีเดียวสำหรับเข้าสู่ระบบทุกเว็บและเกมในเครือ ปลอดภัยด้วย Passkey และการยืนยันสองขั้นตอน เข้าสู่ระบบด้วย Discord, Google, LINE หรือ GitHub และควบคุมได้เองว่าแอปใดเข้าถึงข้อมูลอะไร',
-        cat_namai: 'AI Gateway และ MCP Server',
-        desc_namai: 'คีย์เดียวสำหรับ Codex, Claude Code และ Gemini ล็อกอินด้วย Nam Accounts ดูโควตาและการใช้งานแบบเรียลไทม์ ทำงานคู่กับ MCP Hub ส่วนตัวที่เชื่อม AI เข้ากับบริการต่าง ๆ ของผม พร้อมระบบอนุมัติและบันทึกกิจกรรม',
-        cat_namtopup: 'เว็บร้านเติมเกม (โปรเจกต์มหาวิทยาลัย)',
-        desc_namtopup: 'ระบบร้านเติมเกมที่พัฒนาเป็นโปรเจกต์มหาวิทยาลัย มีรายการเกม ระบบออเดอร์ และการชำระเงินจำลอง ไม่รับเงินจริง',
-        cat_teddyblock: 'เซิร์ฟเวอร์ Minecraft แนว Tycoon + Skyblock',
-        desc_teddyblock: 'ผมออกแบบและพัฒนาแพลตฟอร์มเว็บของ TeddyBlock ทั้ง Frontend และ Backend ให้เชื่อมต่อกับเซิร์ฟเวอร์ Minecraft แบบ Real-time รวมถึงพัฒนาระบบ Payment ขึ้นมาเองตั้งแต่ต้นเพื่อใช้งานร่วมกับเซิร์ฟเวอร์โดยตรง โดยไม่พึ่งแพลตฟอร์มรับชำระเงินสำเร็จรูปจากผู้ให้บริการรายอื่น',
-        cat_moonlightmc: 'เซิร์ฟเวอร์ Minecraft แนว Fantasy MMORPG',
-        desc_moonlightmc: 'เว็บไซต์และ Backend ของเซิร์ฟเวอร์ Fantasy MMORPG รองรับ Java และ Bedrock มีระบบหลังบ้านพร้อม 2FA ข่าวสารที่แชร์ขึ้น Facebook แชตบอต AI ช่วยแนะนำผู้เล่น และระบบ MoonlightPayments ที่เชื่อมปลั๊กอินเซิร์ฟเวอร์เข้ากับการแจ้งเตือนการชำระเงิน',
-        project_wat_bankhun_name: 'วัดบ้านขุน',
-        cat_wat_bankhun: 'เว็บไซต์วัดและชุมชน',
-        desc_wat_bankhun: 'เว็บไซต์วัดบ้านขุน อำเภอฮอด จังหวัดเชียงใหม่ สำหรับเผยแพร่ข่าวสารและกิจกรรมของวัด ข้อมูลการปฏิบัติธรรม โรงเรียนพระปริยัติธรรม เจดีย์สวรรค์ และข้อมูลการเดินทางสู่วัดบ้านขุน',
-        desc_donate: 'เว็บไซต์สำหรับการสนับสนุนและโดเนทเพื่อเป็นกำลังใจในการพัฒนา',
-        desc_port: 'หน้าเว็บแนะนำตัว ประวัติผลงาน และข้อมูลการติดต่ออย่างเป็นทางการ',
-        desc_status: 'หน้าเว็บสำหรับตรวจสอบสถานะการทำงาน (Uptime) ของบอทและเว็บไซต์',
-        desc_github: 'คลังเก็บโค้ด Open Source และโปรเจกต์ต่างๆ ที่เผยแพร่สาธารณะ',
-        desc_focalor: 'บอท Discord สำหรับล็อคอินประจำวันของเกมในค่าย HoYoVerse และรองรับแลกโค้ดอัตโนมัติ',
-        desc_api: 'ระบบ API สำหรับดึงข้อมูลโปรไฟล์ผู้ใช้ใน Discord เพียงแค่ใช้ User ID',
-        desc_ame: 'บอท Discord ที่มีฟังก์ชันการใช้งานหลากหลาย ประจำวัน และแชทบอท AI',
-        desc_slimejuke: 'ยกเลิกการพัฒนาเพราะเปลี่ยนไปใช้ Rurina Melody',
-        desc_melody: 'บอทเพลงคุณภาพสูงสำหรับ Discord รองรับการเล่นเพลงจากหลากหลายแพลตฟอร์ม พร้อมระบบจัดการห้องเพลงที่ทันสมัย และคุณภาพเสียงระดับ Lossless และคุณภาพเสียง 384 Kbps เพื่อให้คุณได้รับประสบการณ์ที่ดีที่สุด 🎶',
-        desc_mc: 'เซิร์ฟเวอร์ Minecraft ที่ผมเปิดให้บริการ พร้อมระบบ Custom Plugin',
-        desc_bluetooth_receiver: 'โปรแกรมเดสก์ท็อปภาษา C# สำหรับรับเสียง Bluetooth จากมือถือมาใช้งานบนคอมพิวเตอร์ เป็นเครื่องมือเชื่อมต่อมือถือกับ PC สำหรับการใช้งานจริง',
-        desc_discord_quest: 'สคริปต์ทำเควสและกดรับของรางวัล Discord อัตโนมัติผ่าน Console ทำงานสะดวกรวดเร็ว พร้อมระบบแสดงความคืบหน้าแบบเรียลไทม์ (Real-time Sync)',
-        desc_self_fortnite: 'ส่งสถานะกิจกรรมที่ Discord และส่งไปที่กิจกรรมในเกม Fortnite โดยเชื่อมต่อ XMPP',
-        'desc_self-fortnite': 'ส่งสถานะกิจกรรมที่ Discord และส่งไปที่กิจกรรมในเกม Fortnite โดยเชื่อมต่อ XMPP',
-        btn_toggle: 'View this page in English'
-    },
-    en: {
-        page_title: 'Nattapat2871 (Nattapat Jitsom) - Developer Resume & Project Pages',
-        page_description: 'Official profile, developer resume, and project directory for Nattapat2871, Nattapat Jitsom, Natthaphat Jitsom, ณัฐพัชร์ จิตรสม, Nam, นัม, นัมนัมนัม, and Rimuru Namnumnum.',
-        page_og_title: 'Nattapat2871 (Nattapat Jitsom) - Developer Resume & Projects',
-        page_og_description: 'Official profile and project directory for Nattapat2871, also known as Nattapat Jitsom, Natthaphat Jitsom, ณัฐพัชร์ จิตรสม, Nam, and นัม.',
-        header_title: 'NATTAPAT2871<br><span class="text-accent">PAGES</span>',
-        about_title: 'ABOUT THIS PAGE',
-        about_desc: 'This webpage is created as a "Directory" to collect links to my projects, games, bots, and various coding works in one place for easy access.',
-        tab_resume: 'Resume',
-        tab_repo: 'Projects',
-        resume_eyebrow: 'Developer Resume',
-        resume_role: 'Student Developer / Project Maintainer',
-        resume_quote: 'Build systems that work in practice, stay maintainable, and remain clear when things fail.',
-        resume_real_name: 'Full Name',
-        resume_nickname: 'Nickname',
-        resume_public_name: 'Public Name',
-        resume_email: 'Email',
-        resume_discord: 'Discord',
-        resume_location: 'Location',
-        resume_website: 'Website',
-        resume_github: 'GitHub',
-        resume_summary_title: 'Professional Summary',
-        resume_ai_title: 'AI-Assisted Development',
-        resume_target_title: 'Career Target',
-        resume_desired_role: 'Target Role',
-        resume_current_status: 'Current Status',
-        resume_work_type: 'Work Type',
-        resume_skills_title: 'Technical Skills',
-        resume_experience_title: 'Project Experience',
-        resume_education_title: 'Education',
-        resume_education_status: 'Status',
-        resume_institution: 'Institution',
-        resume_degree: 'Degree / Major',
-        resume_related_activities: 'Related Activities',
-        resume_strengths_title: 'Developer Strengths',
-        resume_certs_title: 'Certifications / Awards',
-        resume_real_name_value: 'Nattapat Jitsom',
-        resume_nickname_value: 'Nam',
-        resume_discord_value: 'Contact via Discord',
-        resume_location_value: 'Thailand',
-        resume_summary_1: 'Nattapat Jitsom (Nam) is a student developer who builds and maintains web pages, APIs, Discord bots, automation scripts, Minecraft tooling, and status/monitoring pages inside the Nattapat2871 ecosystem, focusing on practical systems that remain maintainable and provide fallback states when external services fail.',
-        resume_summary_2: 'Started coding in 2022 and has continued improving through personal projects, bootcamp learning, practical experience in Chiang Mai, and repositories covering static frontend sites, realtime WebSocket integration, page stats, API-driven widgets, bot/service directories, and tooling for community or personal workflows.',
-        resume_ai_1: 'Most projects are AI-assisted works built with tools such as Gemini, Codex, and Claude Code as primary helpers for learning, planning, generating code examples, debugging, and checking results.',
-        resume_ai_2: 'The work on this site should be read as a presentation of goal-setting, experimentation, iteration, system integration, and learning with AI tools rather than a claim that every part was written or designed independently from scratch.',
-        resume_desired_role_value: 'Intern Developer / Junior Developer / Student Developer / Developer Tooling',
-        resume_current_status_value: 'Student',
-        resume_work_type_value: 'Remote / Hybrid',
-        resume_skill_group_languages: 'Languages',
-        resume_skill_group_database: 'Database',
-        resume_skill_group_frontend: 'Frontend',
-        resume_skill_group_backend: 'Backend / API',
-        resume_skill_group_discord_auto: 'Discord / Automation',
-        resume_skill_group_game: 'Game / Minecraft',
-        resume_skill_group_ops: 'Operations',
-        resume_skill_group_tools: 'Tools',
-        resume_skill_group_soft: 'Soft Skills',
-        resume_skill_icon_minecraft: 'Minecraft Plugin',
-        resume_skill_icon_discord: 'Discord Bot',
-        resume_skill_icon_api: 'API / Automation',
-        resume_tech_icons_label: 'Core technical skills',
-        resume_skill_frontend: 'HTML/CSS UI, responsive layout, static sites, metadata/SEO, interactive states',
-        resume_skill_backend: 'REST API integration, WebSocket integration, page stats, profile data, system stats',
-        resume_skill_discord_auto: 'Discord bot workflows, music bot flow, quest automation, daily login/redeem automation',
-        resume_skill_game: 'Minecraft launcher workflow, server page, Modrinth/CurseForge content flow, XMPP status sync',
-        resume_skill_ops: 'Status page, uptime visibility, API health fallback, realtime presence, client-side monitoring UI',
-        resume_skill_tools: 'Git, GitHub, browser DevTools, static hosting, repository-based project workflow',
-        resume_skill_soft: 'Ownership, debugging, systems thinking, documentation, iterative improvement',
-        resume_experience_role: 'Student Developer / Independent Project Maintainer',
-        resume_experience_date: '2022 - Present',
-        resume_experience_meta: 'Nattapat2871 ecosystem - Student projects - Thailand',
-        resume_experience_bullet_1: 'Designed and maintained multiple web pages including profile, portfolio, donation, status, and project-directory pages based on personal GitHub/repo work.',
-        resume_experience_bullet_2: 'Integrated frontend pages with APIs and WebSocket data to display live Discord presence, page stats, and system stats.',
-        resume_experience_bullet_3: 'Maintained workflows for Discord bots, music bots, automation scripts, and game-related tooling within one project ecosystem.',
-        resume_experience_bullet_4: 'Built fallback and offline states so users can understand service status when APIs or downstream machines are unavailable.',
-        resume_experience_bullet_6: 'Started coding in 2022 and kept improving through real projects in personal repositories.',
-        resume_experience_bullet_7: 'Built about 3 years of internship/project experience in Chiang Mai, including bootcamp learning and experimenting with several project types.',
-        resume_education_status_value: 'Currently studying',
-        resume_institution_value: 'Mahachulalongkorn (MCU)',
-        resume_degree_value: 'Faculty of Education, Information Technology major',
-        resume_primary_education: 'Primary Education',
-        resume_primary_education_value: 'Completed Prathom 6 at Si Kaeng Khro School, Chaiyaphum.',
-        resume_secondary_education: 'Secondary / Buddhist Studies',
-        resume_secondary_education_value: 'Completed Mathayom 3, Pali Studies Level 4 (Por.Thor.4), and Nak Tham Ek at Wat Ban Khun Triam Buddhist School, Chiang Mai.',
-        resume_related_activities_value: 'Won 2nd place in a regional webpage competition during Prathom 6.',
-        resume_strength_bullet_1: 'Thinks through systems end to end, from web UI, APIs, realtime data, and service status to user experience.',
-        resume_strength_bullet_2: 'Values ownership: systems should be maintainable, observable, and clear when something fails.',
-        resume_strength_bullet_3: 'Can communicate technical work through web pages, documentation, and README content for users or collaborators.',
-        resume_certification_label: 'Certification',
-        resume_certification_value: 'Pali Studies Level 4 (Por.Thor.4), Nak Tham Ek',
-        resume_award_label: 'Award / Recognition',
-        resume_award_value: '2nd place in a regional webpage competition during Prathom 6.',
-        nav_page_switcher: 'Page switcher',
-        tooltip_github: 'GitHub',
-        tooltip_discord_profile: 'Discord Profile',
-        tooltip_webring: 'Webring',
-        tooltip_donate: 'Donate Support',
-        alt_profile_banner: 'Profile Banner',
-        alt_webring: 'Webring',
-        alt_discord_avatar: 'Discord Avatar',
-        alt_activity: 'Activity',
-        contact_title: 'Contact',
-        games_title: 'Games',
-        system_status_title: 'System Status',
-        discord_loading: 'Loading...',
-        discord_connecting: 'Connecting...',
-        discord_activity: 'Activity',
-        discord_details: 'Details...',
-        discord_connected: 'Connected',
-        discord_currently_offline: 'Currently Offline',
-        discord_online: 'Online',
-        discord_reconnecting: 'Offline (Reconnecting...)',
-        discord_mins_elapsed: 'mins elapsed',
-        label_discord_server: 'Discord Server',
-        label_facebook: 'Facebook',
-        label_instagram: 'Instagram',
-        label_tiktok: 'TikTok',
-        label_email: 'Email',
-        label_steam: 'Steam',
-        label_modrinth: 'Modrinth (Minecraft)',
-        label_fortnite: 'Fortnite (Epic Games)',
-        label_osu: 'osu!',
-        label_valorant: 'Valorant',
-        label_hoyolab: 'HoYoLAB',
-        label_arknights: 'Arknights: Endfield',
-        label_roblox: 'Roblox',
-        stats_loading_title: 'Loading System Stats...',
-        stats_connecting_api: 'Connecting to Ame API...',
-        stats_my_gear: 'MY GEAR',
-        stats_network: 'NETWORK',
-        stats_provider: 'Provider',
-        stats_ping_placeholder: 'ping - ms',
-        stats_last_update_placeholder: 'Last update: -',
-        stats_unknown_host: 'Unknown Host',
-        stats_unknown_os: 'Unknown OS',
-        stats_system_offline: 'System Offline',
-        stats_cannot_connect_api: 'Cannot connect to Ame API',
-        stats_offline_cannot_connect: 'Offline - Cannot connect',
-        stats_offline: 'Offline',
-        stats_online: 'Online',
-        stats_updated: 'Updated',
-        stats_free: 'Free',
-        stats_total: 'Total',
-        stats_disk: 'Disk',
-        time_unknown: 'unknown',
-        time_just_now: 'just now',
-        time_seconds_ago: 'seconds ago',
-        time_one_minute_ago: '1 minute ago',
-        time_minutes_ago: 'minutes ago',
-        time_one_hour_ago: '1 hour ago',
-        time_hours_ago: 'hours ago',
-        time_one_day_ago: '1 day ago',
-        time_days_ago: 'days ago',
-        footer_copyright: '&copy; 2026 Nattapat2871. All Rights Reserved.',
-        like_button_label: 'Like this page',
-        visitor_label: 'visitor : ',
-        system_normal: 'All Systems Operational',
-        system_warning: 'Some Services Offline',
-        system_critical: 'System Unreachable',
-        system_loading: 'Loading Status...',
-        view_details: 'View detailed service status here',
-        cat_bot: 'Discord Bot',
-        cat_web: 'Web Development',
-        cat_backend: 'Backend Service',
-        cat_profile: 'Profile Website',
-        cat_monitor: 'System Monitor',
-        cat_source: 'Source Code',
-        cat_namlauncher: 'Minecraft Launcher',
-        cat_focalor: 'Auto daily login HoYoVerse Bot',
-        cat_slimejuke: 'Discord Music Bot',
-        cat_melody: 'Discord Music Bot',
-        cat_mc: 'Minecraft Server',
-        cat_namcraft: 'Minecraft Server Network',
-        cat_bluetooth_receiver: 'Bluetooth PC Tool',
-        cat_self_fortnite: 'Self Game Service',
-        'cat_self-fortnite': 'Self Game Service',
-        cat_discord_quest: 'Automation Script',
-        desc_namlauncher: 'A lightweight Windows and Linux beta Minecraft launcher with Microsoft login, isolated instances, skins, and Modrinth or CurseForge content.',
-        desc_namcraft: 'Official NamCraft Minecraft server website from the NamCraft-MC GitHub organization, focused on server information, community access, and related Minecraft services.',
-        badge_featured: 'Featured Project',
-        cat_nampayments: 'Payment Gateway & Auto-matching Platform',
-        desc_nampayments: "Receive transfers straight into the shop's own bank account. Every payment is matched to the exact satang and your website is notified instantly, with a merchant dashboard, developer API, and MCP server for AI agents.",
-        cat_namaccounts: 'Single Sign-On Account System',
-        desc_namaccounts: 'One central account for every website and game in the Nam ecosystem. Secured with Passkeys and two-factor authentication, sign in with Discord, Google, LINE, or GitHub, and control which apps can access your data.',
-        cat_namai: 'AI Gateway & MCP Server',
-        desc_namai: 'One key for Codex, Claude Code, and Gemini, with sign-in through Nam Accounts and real-time quota and usage tracking. Paired with a private MCP Hub that connects AI clients to my services with approvals and an activity log.',
-        cat_namtopup: 'Game Top-up Store (University Project)',
-        desc_namtopup: 'A game top-up store built as a university project, with a game catalog, order system, and simulated payment. No real money is accepted.',
-        cat_teddyblock: 'Minecraft Tycoon + Skyblock Server',
-        desc_teddyblock: 'Designed and developed the complete TeddyBlock web platform, including frontend and backend systems with real-time Minecraft server integration. I also built the in-house payment system from scratch for direct use with the server instead of relying on third-party payment platforms.',
-        cat_moonlightmc: 'Fantasy MMORPG Minecraft Server',
-        desc_moonlightmc: 'Website and backend for a Java & Bedrock fantasy MMORPG server, with a 2FA-protected admin panel, news with Facebook sharing, an AI guide chatbot, and the MoonlightPayments system that connects the server plugin to payment notifications.',
-        project_wat_bankhun_name: 'Wat Ban Khun',
-        cat_wat_bankhun: 'Temple & Community Website',
-        desc_wat_bankhun: 'Official website for Wat Ban Khun in Hot District, Chiang Mai, sharing temple news and activities, meditation information, the Buddhist scripture school, Chedi Sawan, and travel information for visitors.',
-        desc_donate: 'A website for supporting and donating to encourage my development.',
-        desc_port: 'Official portfolio website featuring my profile, works, and contact info.',
-        desc_status: 'A status page for monitoring the uptime of my bots and websites.',
-        desc_github: 'A repository of Open Source code and public projects.',
-        desc_focalor: 'A Discord bot for daily login to HoYoVerse games and automatic code redemption.',
-        desc_api: 'API system for retrieving Discord user profile data using only User ID.',
-        desc_ame: 'A multi-functional Discord bot featuring daily utilities and AI chatbot.',
-        desc_slimejuke: 'Development cancelled, replaced by Rurina Melody.',
-        desc_melody: 'High-quality music bot for Discord. Supports playback from various platforms, modern room management, Lossless audio quality, and 384 Kbps for the best experience 🎶',
-        desc_mc: 'My Minecraft server service with custom plugins and configurations.',
-        desc_bluetooth_receiver: 'A C# desktop utility for receiving Bluetooth audio from a mobile phone on a computer, built as a practical PC connectivity tool.',
-        desc_discord_quest: 'Automated Discord quest completion and reward claiming script via Console. Features safe execution and real-time progress syncing.',
-        desc_self_fortnite: 'Sync your Discord activity status to your Fortnite in-game status via XMPP connection.',
-        'desc_self-fortnite': 'Sync your Discord activity status to your Fortnite in-game status via XMPP connection.',
-        btn_toggle: 'กดที่นี่เพื่อดูเว็บภาษาไทย'
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement, still = false; // The owner's decision: every visitor sees the full motion, whatever the device setting says. The media query prefers-reduced-motion here would respect it again.
+const API = 'https://ame-api.nattapat2871.me', STATUS = 'https://status.nattapat2871.me', DISCORD = '1007237437627572275', SITE = 'nattapat2871.me';
+const say = (th, en) => root.lang === 'th' ? th : en;
+// Share of the remaining distance to cover this frame; the same speed on 60 Hz and 144 Hz screens.
+const follow = (dt, lag) => 1 - Math.exp(-dt / lag);
+const mod = (n, by) => ((n % by) + by) % by;
+// Where a throw is measured from: the first point of its last 90 ms. A slow computer may have only one there; then the point before it counts too.
+// No point in that time means the hand had stopped.
+const from90 = (trail, now) => { const i = trail.findIndex(t => now - t[0] < 90); return i > 0 && i === trail.length - 1 && now - trail[i - 1][0] < 200 ? trail[i - 1] : trail[i]; };
+
+/* Language: the words change while the pages cover the window. */
+const redraw = []; // Live texts written by script, run again in the new language.
+function setLang(lang) {
+  root.lang = lang;
+  try { localStorage.setItem('lang', lang); } catch { /* private mode: the choice lasts for this visit */ }
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  redraw.forEach(f => f());
+}
+const turn = $('#turn');
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.lang === root.lang || !turn.hidden) return;
+  if (still) return setLang(b.dataset.lang);
+  turn.querySelector('p').textContent = b.dataset.lang === 'th' ? 'สวัสดี' : 'Hello';
+  turn.hidden = false;
+  // 51% of the 1.5s in style.css (plus the second sheet's delay): both pages lie flat then.
+  setTimeout(() => setLang(b.dataset.lang), 860);
+  setTimeout(() => { turn.hidden = true; }, 1620);
+}));
+
+/* Pictures, and links that hold one, cannot be pulled out of the page. Selected text still can. */
+addEventListener('dragstart', e => { const el = e.target; if (el.nodeType === 1 && el.closest('img, svg, a, button')) e.preventDefault(); });
+
+/* Header, menu, current section */
+const onScroll = () => root.classList.toggle('moved', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$$('#menu a:not([data-find])').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover()));
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  const a = $(`.bar nav a[href="#${e.target.id}"]`);
+  if (e.isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current');
+}), { rootMargin: '-45% 0px -54%' });
+$$('main section').forEach(s => spy.observe(s));
+
+/* Motion that follows the scroll, forwards and backwards, the same in every browser.
+   [elements, first state, last state or null for the normal look, start, end, measured on another element].
+   A place is [edge, share]: 'in' runs while the element enters the window, 'on' until it has left at the top. */
+let speed = 0; // Scroll speed from -1 to 1, smoothed; it ends at exactly 0.
+const swayers = [];
+{
+  const steps = (s, first, start, end, by) => $$(s).map(el => [el, first, null, start, [end[0], end[1] + [...el.parentElement.children].indexOf(el) % 3 * by]]);
+  const all = (s, ...rest) => $$(s).map(el => [el, ...rest]);
+  const list = [
+    ...all('.hero-in', {}, { scale: 0.86, opacity: 0.15 }, ['top', 0], ['top', 0.95]),
+    ...all('.portrait', {}, { translate: '12vw -34vh', rotate: '38deg' }, ['top', 0], ['top', 0.9]),
+    // Titles come out from under an edge. The mask leaves room for Thai vowels.
+    ...all('.big', { translate: '0 100%', clipPath: 'inset(-0.2em -1em calc(100% - 0.15em) -1em)' }, { translate: '0 0%', clipPath: 'inset(-0.2em -1em calc(0% - 0.15em) -1em)' }, ['in', 0.2], ['on', 0.32]),
+    // The first project lies flat, stands up, and turns its pages.
+    ...all('.lead', { transform: 'perspective(1400px) rotateX(24deg) scale(0.84)' }, null, ['in', 0], ['on', 0.45]),
+    ...all('.lead-page img', {}, { transform: 'translateY(calc(-100% + 100cqh))' }, ['on', 0.42], ['on', 0.92], '.lead'),
+    ...all('.face', { transform: 'perspective(500px) rotateY(-100deg) scale(0.7)' }, null, ['in', 0.4], ['on', 0.26]),
+    ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: '#cfd5de' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
+    ...steps('.path .chip, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
+    // The big number is uncovered by the end of the page.
+    ...all('.mark', { transform: 'translateY(-48%)' }, null, ['in', 0], ['in', 1], 'footer'),
+  ].map(([el, first, last, start, end, on]) => { const run = el.animate([{ ...first, offset: 0 }, ...(last ? [{ ...last, offset: 1 }] : [])], { duration: 1000, fill: 'both' }); run.pause(); return { el: on ? $(on) : el, run, start, end }; });
+  let y = scrollY, soft = scrollY, id = 0, last = 0;
+  const play = () => list.forEach(m => { const p = Math.max(0, Math.min(1, (soft - m.from) / (m.to - m.from))) * 1000; if (p !== m.now) m.run.currentTime = m.now = p; });
+  // Places from the layout alone, so the motion itself never moves them.
+  const place = () => {
+    const vh = innerHeight, most = root.scrollHeight - vh, seen = new Map();
+    const at = ({ top, h }, [edge, share]) => edge === 'top' ? vh * share : top - vh + share * (edge === 'in' ? Math.min(h, vh) : vh + h);
+    list.forEach(m => {
+      if (!seen.has(m.el)) { let top = 0; for (let e = m.el; e; e = e.offsetParent) top += e.offsetTop; seen.set(m.el, { top, h: m.el.offsetHeight }); }
+      // Whatever ends below the last scroll position is finished there.
+      const box = seen.get(m.el); m.to = Math.min(most, at(box, m.end)); m.from = Math.min(m.to - 1, at(box, m.start));
+    });
+    play();
+  };
+  const tick = ms => {
+    const dt = last ? Math.min(0.05, Math.max(0.001, (ms - last) / 1000)) : 0.016, now = scrollY; last = ms;
+    speed += (Math.max(-1, Math.min(1, (now - y) / dt / 3200)) - speed) * follow(dt, 0.13); y = now;
+    soft += (now - soft) * follow(dt, 0.09); if (Math.abs(now - soft) < 0.4) soft = now;
+    if (Math.abs(speed) < 0.002) speed = 0;
+    play(); swayers.forEach(f => f()); id = speed || soft !== now ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('scroll', () => { if (!id) { last = 0; id = requestAnimationFrame(tick); } }, { passive: true });
+  new ResizeObserver(place).observe(document.body); addEventListener('resize', place); place();
+  swayers.push(() => $('.reel').style.setProperty('--v', speed.toFixed(3)));
+}
+
+/* The hero stays while the next sheet slides over it. A hero taller than the window first scrolls to its end. */
+{
+  const hero = $('.hero'), fit = () => { hero.style.top = `${Math.min(0, innerHeight - hero.offsetHeight)}px`; };
+  new ResizeObserver(fit).observe(hero); addEventListener('resize', fit);
+  // It is still "on screen" for the browser when covered, so the keyboard would focus links nobody can see.
+  hero.addEventListener('focusin', () => { if (scrollY > 40) scrollTo({ top: 0, behavior: 'instant' }); });
+}
+
+/* Runs frame(ctx, w, h, seconds, pointer, dt) while the canvas is on screen; one still frame with reduced motion. */
+function field(canvas, frame) {
+  const ctx = canvas.getContext('2d'), host = canvas.parentElement;
+  let id = 0, last = 0, seconds = 0, w = 0, h = 0, pointer = null;
+  const paint = (at, dt) => { ctx.clearRect(0, 0, w, h); frame(ctx, w, h, at, pointer, dt); };
+  const tick = ms => { const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0; last = ms; seconds += dt; paint(seconds, dt); id = requestAnimationFrame(tick); };
+  new ResizeObserver(() => {
+    const ratio = Math.min(devicePixelRatio, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * ratio; canvas.height = h * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (still && w && h) paint(60, 0);
+  }).observe(canvas);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(id); last = 0; if (e.isIntersecting && !still) id = requestAnimationFrame(tick); }).observe(canvas);
+  host.addEventListener('pointermove', e => { const b = canvas.getBoundingClientRect(); pointer = { x: e.clientX - b.left, y: e.clientY - b.top }; });
+  host.addEventListener('pointerleave', () => { pointer = null; });
+}
+
+/* Hero: small sheets drift around the middle, turning over slowly; the pointer only leans them. */
+{
+  const COUNT = 130, tones = ['#a56eff', '#c4a5fb', '#8a63dd', '#d9c7fb', '#6f42cf', '#c4a5fb'];
+  const sheets = Array.from({ length: COUNT }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / COUNT), size: 0.55 + Math.random() * 0.9, lean: Math.random() * 6.28, turn: Math.random() * 6.28, pace: 0.16 + Math.random() * 0.3, tone: tones[i % tones.length] }));
+  const aim = { x: 0, y: 0 }, centre = { x: 0, y: 0 };
+  // A press sends one ring of wind outward through the sheets.
+  let gusts = [], clock = 0;
+  $('.hero').addEventListener('pointerdown', e => { if (still || e.target.closest('a, button')) return; const b = $('.hero').getBoundingClientRect(); gusts = [...gusts.slice(-3), { x: e.clientX - b.left, y: e.clientY - b.top, at: clock }]; });
+  let blow = 0;
+  field($('[data-field=pages]'), (ctx, w, h, s, pointer, dt) => {
+    if (scrollY > h) return; // Covered by the next sheet.
+    blow += (speed - blow) * follow(dt, 0.25);
+    const x0 = w / 2 + Math.sin(s * 0.1) * w * 0.03, y0 = h * 0.44 + Math.cos(s * 0.08) * h * 0.03;
+    clock = s; gusts = gusts.filter(g => s - g.at < 2.4);
+    const dx = pointer ? pointer.x - x0 : 0, dy = pointer ? pointer.y - y0 : 0, leash = Math.min(w, h) * 0.16, pull = leash / Math.hypot(leash, dx, dy), k = follow(dt, pointer ? 0.5 : 0.9);
+    aim.x += (dx * pull - aim.x) * k; aim.y += (dy * pull - aim.y) * k;
+    centre.x += (aim.x - centre.x) * k; centre.y += (aim.y - centre.y) * k;
+    const reach = Math.hypot(w, h) * 0.6, band = Math.min(w * 0.4, h * 0.52), unit = Math.max(11, Math.min(23, w * 0.016)), show = Math.min(1, s / 1.8);
+    for (const p of sheets) {
+      const angle = p.angle + s * 0.006, base = 60 + p.ring * reach, radius = base + Math.sin(s * 0.26 - base * 0.009) * 14;
+      let x = x0 + centre.x + Math.cos(angle) * radius, y = y0 + centre.y + Math.sin(angle) * radius - blow * p.size * 260, spin = blow * 5;
+      for (const g of gusts) {
+        const gx = x - g.x, gy = y - g.y, far = Math.hypot(gx, gy) || 1, age = s - g.at, push = 95 * Math.exp(-(((far - age * 620) / 130) ** 2)) * Math.exp(-age * 1.1);
+        x += gx / far * push; y += gy / far * push; spin += push * 0.03;
+      }
+      const near = Math.exp(-(((radius - band * 1.1) / (band * 0.62)) ** 2)), size = unit * p.size * (0.35 + 0.9 * near), flat = Math.cos(p.turn + s * p.pace + spin);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(p.lean + s * 0.03); ctx.scale(Math.max(0.08, Math.abs(flat)), 1);
+      // Fainter toward the bottom, where the small text is.
+      ctx.globalAlpha = (0.16 + 0.62 * near) * show * (1 - 0.8 * Math.max(0, Math.min(1, (y / h - 0.72) / 0.12)));
+      ctx.beginPath(); ctx.roundRect(-size * 0.4, -size * 0.52, size * 0.8, size * 1.04, size * 0.17);
+      // Front is filled, back is an outline.
+      if (flat > 0) {
+        ctx.fillStyle = p.tone; ctx.fill();
+        if (size > 13) { ctx.fillStyle = 'rgb(255 255 255 / 75%)'; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-size * 0.24, size * row, size * long, size * 0.075); }
+      } else { ctx.strokeStyle = p.tone; ctx.lineWidth = 1.3; ctx.stroke(); }
+      ctx.restore();
     }
-};
-
-let currentLang = 'en';
-let currentStatusKey = 'system_loading';
-
-const STATUS_PAGE_URL = 'https://status.nattapat2871.me';
-const API_BASE = 'https://ame-api.nattapat2871.me';
-const CURRENT_DOMAIN = window.location.hostname || 'localhost';
-const PAGE_STATS_API_URL = `${API_BASE}/api/page-stats?site=${encodeURIComponent(CURRENT_DOMAIN)}`;
-const VIEW_UPDATE_API_URL = `${API_BASE}/api/view?site=${encodeURIComponent(CURRENT_DOMAIN)}`;
-const LIKE_UPDATE_API_URL = `${API_BASE}/api/like?site=${encodeURIComponent(CURRENT_DOMAIN)}`;
-const DISCORD_WS_URL = 'wss://ame-api.nattapat2871.me/ws/v1/user/1007237437627572275';
-
-function t(key, fallback = '') {
-    return translations[currentLang]?.[key] || translations.en?.[key] || fallback || key;
+  });
 }
 
-function toggleLanguage() {
-    currentLang = currentLang === 'th' ? 'en' : 'th';
-    updateTranslations();
-}
-
-function updateTranslations() {
-    document.documentElement.lang = currentLang;
-
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (key === 'system_online') {
-            element.innerHTML = translations[currentLang][currentStatusKey] || translations[currentLang].system_normal;
-            return;
-        }
-        if (translations[currentLang][key]) {
-            element.innerHTML = translations[currentLang][key];
-        }
-    });
-
-    const button = document.getElementById('lang-toggle');
-    if (button) {
-        button.innerText = t('btn_toggle');
-        button.setAttribute('aria-label', t('btn_toggle'));
+/* Footer: "2871" built of small sheets that turn over in a slow wave, and under the pointer. */
+document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
+  if (!found.length) return; // Without the font the plain text stays.
+  const canvas = $('[data-field=mark]'), box = canvas.parentElement, tones = ['#6f42cf', '#8a5ce6', '#a56eff', '#7c4fd9'];
+  let heat = [], cols = 0;
+  box.classList.add('drawn');
+  field(canvas, (ctx, w, h, s, pointer, dt) => {
+    const style = getComputedStyle(box), em = parseFloat(style.fontSize), step = em / 15;
+    ctx.font = `600 ${em}px "Google Sans"`; ctx.letterSpacing = style.letterSpacing; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    const m = ctx.measureText('2871'), x0 = (w - m.width) / 2, cap = m.actualBoundingBoxAscent, base = (h + cap) / 2;
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#e6dafc'; ctx.fillText('2871', x0, base);
+    ctx.globalCompositeOperation = 'source-atop';
+    const c = Math.ceil(w / step), r = Math.ceil(h / step);
+    if (cols !== c || heat.length !== c * r) { cols = c; heat = new Float32Array(c * r); }
+    for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) {
+      const n = j * c + i, x = (i + 0.5) * step, y = (j + 0.5) * step;
+      const close = pointer ? Math.exp(-((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / (step * 2.6) ** 2) : 0;
+      heat[n] += (close - heat[n]) * follow(dt, close > heat[n] ? 0.12 : 0.9);
+      // One front crosses the word every 11 seconds; each sheet goes over and comes back.
+      const at = mod(s / 11 - (i + j * 0.7) / (c + r * 0.7) * 0.62 - 0.02, 1), over = at < 0.34 ? Math.sin(at / 0.34 * Math.PI) ** 2 : 0;
+      const flip = Math.cos(Math.min(1, over + heat[n] * 1.1) * Math.PI), wide = Math.max(0.05, Math.abs(flip)) * step * 0.93;
+      ctx.fillStyle = flip > 0 ? '#121317' : tones[(i * 7 + j * 3) % 4];
+      ctx.beginPath(); ctx.roundRect(x - wide / 2, y - step * 0.465, wide, step * 0.93, Math.min(wide / 2, step * 0.16)); ctx.fill();
     }
+  });
+}, () => {});
 
-    document.querySelectorAll('[data-i18n-content]').forEach(element => {
-        const key = element.getAttribute('data-i18n-content');
-        if (translations[currentLang][key]) element.setAttribute('content', translations[currentLang][key]);
-    });
-
-    document.querySelectorAll('[data-i18n-tooltip]').forEach(element => {
-        const key = element.getAttribute('data-i18n-tooltip');
-        if (translations[currentLang][key]) element.setAttribute('data-tooltip', translations[currentLang][key]);
-    });
-
-    document.querySelectorAll('[data-i18n-label]').forEach(element => {
-        const key = element.getAttribute('data-i18n-label');
-        if (translations[currentLang][key]) element.setAttribute('data-label', translations[currentLang][key]);
-    });
-
-    document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
-        const key = element.getAttribute('data-i18n-aria-label');
-        if (translations[currentLang][key]) element.setAttribute('aria-label', translations[currentLang][key]);
-    });
-
-    document.querySelectorAll('[data-i18n-alt]').forEach(element => {
-        const key = element.getAttribute('data-i18n-alt');
-        if (translations[currentLang][key]) element.setAttribute('alt', translations[currentLang][key]);
-    });
+/* A project's long picture in a frame; it rolls down the page and back once. */
+const shot = name => window.SHOTS?.[name] ?? `assets/shot/${name}.webp`;
+function roll(name) {
+  const frame = document.createElement('div'), img = new Image();
+  frame.className = name.endsWith('-m') ? 'leaf-phone' : 'leaf-page'; img.alt = '';
+  img.onload = () => { img.style.setProperty('--long', `${Math.max(3, img.naturalHeight / img.naturalWidth * 5)}s`); img.dataset.ready = ''; };
+  img.src = shot(name); frame.append(img);
+  return frame;
 }
 
-function initPageTabs() {
-    const tabs = Array.from(document.querySelectorAll('.page-tab'));
-    const panels = Array.from(document.querySelectorAll('.tab-panel'));
-    if (!tabs.length || !panels.length) return;
+/* Projects: the open page turns to the row under the pointer, the focus, or the middle of the window. */
+{
+  const book = $('.book'), rows = $$('.row[data-shot]'), wide = matchMedia('(min-width: 1080px)');
+  let now = '', pointed = false;
+  const open = row => {
+    const name = row.dataset.shot || 'none';
+    if (!wide.matches || name === now) return;
+    now = name;
+    const old = book.querySelectorAll('.leaf:not([data-out])'), leaf = document.createElement('div');
+    leaf.className = 'leaf'; leaf.dataset.name = name;
+    if (row.dataset.shot) leaf.append(roll(name), roll(`${name}-m`));
+    else leaf.append(Object.assign(document.createElement('div'), { className: 'leaf-page leaf-icon' })), leaf.firstChild.append(row.querySelector('.i').cloneNode(true));
+    book.prepend(leaf);
+    old.forEach(o => { if (still) o.remove(); else { o.dataset.out = ''; o.addEventListener('animationend', () => o.remove()); } });
+  };
+  rows.forEach(r => { r.addEventListener('pointerenter', () => { pointed = true; open(r); }); r.addEventListener('pointerleave', () => { pointed = false; }); r.addEventListener('focus', () => open(r)); });
+  const middle = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !pointed) open(e.target); }), { rootMargin: '-48% 0px -48%' });
+  rows.forEach(r => middle.observe(r));
+  open(rows[0]);
+  wide.addEventListener('change', () => open(rows[0]));
+}
 
-    const targetFromHash = () => window.location.hash === '#resume' ? 'resume-panel' : 'repo-panel';
+/* The photo: it leans toward the pointer, is pulled on a spring with two sheets trailing behind, and a press turns it over. */
+{
+  const box = $('.portrait'), [far, near, photo] = box.children, p = { x: 0, y: 0, vx: 0, vy: 0 }, tail = [{ x: 0, y: 0 }, { x: 0, y: 0 }], aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
+  let held = null, moved = false, open = 0, side = 0, turn = 0, id = 0, last = 0, clock = 0;
+  const put = (el, x, y, px, py) => { el.style.translate = `calc(${px}% + ${x}px) calc(${py}% + ${y}px)`; };
+  const tick = ms => {
+    const dt = last ? Math.min(0.025, (ms - last) / 1000) : 0.016; last = ms; clock += dt;
+    if (scrollY < innerHeight) {
+      if (!held) { p.vx += (-150 * p.x - 9 * p.vx) * dt; p.vy += (-150 * p.y - 9 * p.vy) * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
+      tail.forEach((t, i) => { const lead = i ? tail[0] : p, k = follow(dt, 0.1 + i * 0.05); t.x += (lead.x * 0.8 - t.x) * k; t.y += (lead.y * 0.8 - t.y) * k; });
+      open += ((held || box.matches(':hover') ? 1 : 0) - open) * follow(dt, 0.16); turn += (side - turn) * follow(dt, 0.17);
+      lean.x += (aim.x - lean.x) * follow(dt, 0.18); lean.y += (aim.y - lean.y) * follow(dt, 0.18);
+      const float = Math.sin(clock * 1.1) * 6, hop = Math.sin(mod(turn, 1) * Math.PI) * -46;
+      put(photo, p.x, p.y + float + hop, 7 * open, -2 * open); put(near, tail[0].x, tail[0].y + float * 0.6, -4 - 5 * open, 1); put(far, tail[1].x, tail[1].y + float * 0.3, -9 - 11 * open, 3 + 2 * open);
+      photo.style.transform = `perspective(900px) rotateX(${lean.y * -20 + Math.sin(clock * 0.8) * 3}deg) rotateY(${lean.x * 26 + Math.sin(clock * 0.6) * 5 + turn * 180}deg)`;
+    }
+    id = requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(id); last = 0; if (e.isIntersecting) id = requestAnimationFrame(tick); }).observe($('.hero'));
+  $('.hero').addEventListener('pointermove', e => { const b = box.getBoundingClientRect(), to = v => Math.max(-1, Math.min(1, v)); aim.x = to((e.clientX - b.x - b.width / 2) / innerWidth * 2); aim.y = to((e.clientY - b.y - b.height / 2) / innerHeight * 2); });
+  $('.hero').addEventListener('pointerleave', () => { aim.x = aim.y = 0; });
+  box.addEventListener('pointerdown', e => { if (e.button) return; held = { x: e.clientX - p.x, y: e.clientY - p.y, sx: e.clientX, sy: e.clientY, at: e.timeStamp }; moved = false; box.setPointerCapture(e.pointerId); box.dataset.held = ''; });
+  box.addEventListener('pointermove', e => {
+    if (!held) return; if (!moved && Math.hypot(e.clientX - held.sx, e.clientY - held.sy) < 6) return; moved = true;
+    const x = e.clientX - held.x, y = e.clientY - held.y, dt = Math.max(0.008, (e.timeStamp - held.at) / 1000); held.at = e.timeStamp;
+    p.vx = p.vx * 0.6 + (x - p.x) / dt * 0.4; p.vy = p.vy * 0.6 + (y - p.y) / dt * 0.4; p.x = x; p.y = y;
+  });
+  const drop = () => { if (!held) return; held = null; delete box.dataset.held; const cap = v => Math.max(-2200, Math.min(2200, v)); p.vx = moved ? cap(p.vx) : 0; p.vy = moved ? cap(p.vy) : 0; };
+  box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+  box.addEventListener('click', e => { if (moved && e.detail) return; side++; const b = box.getBoundingClientRect(); burst(b.x + b.width / 2, b.y + b.height / 2, 30); });
+}
 
-    const projectCount = document.querySelectorAll('#repo-panel .card').length;
-    document.querySelectorAll('[data-project-count]').forEach(el => { el.textContent = projectCount; });
+/* Every product on two endless strips: they drift, follow the scroll, can be pulled and thrown, and a press opens the large picture. */
+{
+  const reel = $('.reel'), rows = [...reel.children].map((el, i) => { const n = el.children.length; [...el.children].forEach(b => el.append(b.cloneNode(true))); return { el, n, way: i ? 1 : -1, x: 0, v: 0, set: 1 }; });
+  let held = null, over = false, moved = false, id = 0, last = 0, was = scrollY;
+  // Names for the tooltip come from the project list, in the language of the moment.
+  reel.querySelectorAll('button').forEach(b => { b.dataset.tip = b.dataset.reel; b.addEventListener('pointerenter', () => { b.dataset.tip = ($(`.row[data-shot="${b.dataset.reel}"] .row-name`) ?? $('.lead-name')).innerText; }); });
+  // The strip clips its own pictures, so the browser would load each one only when it is already in view.
+  const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); reel.querySelectorAll('img').forEach(i => { i.loading = 'eager'; }); }, { rootMargin: '1200px' }); near.observe(reel);
+  const pull = (row, d) => rows.forEach(r => { r.x += r === row ? d : -d * 0.45; });
+  const tick = ms => {
+    const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016, d = scrollY - was; last = ms; was = scrollY;
+    rows.forEach(r => {
+      r.x += r.way * (d * 0.35 + (over || held ? 0 : 22 * dt)) + (held ? 0 : r.v * dt); r.v *= Math.exp(-dt * 2.2);
+      r.el.style.setProperty('--x', `${mod(r.x, r.set) - r.set - 80}px`);
+    });
+    id = requestAnimationFrame(tick);
+  };
+  new ResizeObserver(() => rows.forEach(r => { r.set = r.el.children[r.n].offsetLeft - r.el.children[0].offsetLeft; })).observe(reel);
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(id); last = 0; was = scrollY; if (e.isIntersecting) id = requestAnimationFrame(tick); }).observe(reel);
+  reel.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; }); reel.addEventListener('pointerleave', () => { over = false; });
+  reel.addEventListener('pointerdown', e => { const row = rows.find(r => r.el.contains(e.target)); if (e.button || !row) return; rows.forEach(r => { r.v = 0; }); held = { row, x: e.clientX, from: e.clientX, trail: [[e.timeStamp, e.clientX]] }; moved = false; });
+  reel.addEventListener('pointermove', e => {
+    if (!held) return; if (!moved && Math.abs(e.clientX - held.from) < 6) return;
+    if (!moved) { moved = true; reel.setPointerCapture(e.pointerId); reel.dataset.held = ''; }
+    pull(held.row, e.clientX - held.x); held.x = e.clientX; held.trail.push([e.timeStamp, e.clientX]); if (held.trail.length > 20) held.trail.shift();
+  });
+  const drop = e => {
+    if (!held) return; const from = from90(held.trail, e.timeStamp), v = moved && from ? (e.clientX - from[1]) / Math.max(0.016, (e.timeStamp - from[0]) / 1000) : 0;
+    rows.forEach(r => { r.v = Math.max(-2600, Math.min(2600, v)) * (r === held.row ? 1 : -0.45); }); held = null; delete reel.dataset.held;
+  };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  reel.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); const row = rows.find(r => r.el.contains(e.target)); if (row) pull(row, -e.deltaX); }, { passive: false });
+  reel.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !moved) peek(b.dataset.reel, b.dataset.view && b.firstElementChild.src); });
+}
 
-    const updateHash = targetId => {
-        const hash = targetId === 'repo-panel' ? '#projects' : '#resume';
-        history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
+/* Skills: the cards are dealt onto the desk, slide with weight, and can be carried to any place on the page. */
+{
+  const desk = $('.desk'), tidy = $('#tidy');
+  const sheets = $$('.sheet').map((el, i) => ({ el, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, i, goal: null, z: i, big: 1 }));
+  let W = 0, H = 0, sw = 0, sh = 0, frame = 0, last = 0, held = null, top = sheets.length, neat = false, dealt = still, grip = null, moved = false, room = null;
+  // Loose paper: each card leans its own way while the page moves.
+  const draw = s => { const sway = s === held ? 0 : speed * Math.sin(s.i * 7.3 + 1); s.el.style.transform = `translate3d(${s.x}px, ${s.y - sway * 26}px, 0) rotate(${s.a + sway * 0.32}rad) scale(${s.big})`; s.el.style.zIndex = s.z; };
+  const spots = () => {
+    const gap = W < 640 ? 10 : 18, cols = Math.min(sheets.length, Math.max(1, Math.floor((W - gap) / (sw + gap))));
+    if (neat) return sheets.map((s, i) => { const row = Math.floor(i / cols), inRow = Math.min(cols, sheets.length - row * cols), rows = Math.ceil(sheets.length / cols); return { x: (W - inRow * (sw + gap) + gap) / 2 + (i % cols) * (sw + gap), y: (H - rows * (sh + gap) + gap) / 2 + row * (sh + gap), a: 0 }; });
+    // Loose, but the same every time: a grid nudged by the sheet's own number.
+    const c = Math.max(3, Math.min(8, Math.floor(W / (sw + 24)))), rows = Math.ceil(sheets.length / c), noise = (i, k) => Math.sin(i * 12.9898 + k * 78.233) * 0.5;
+    return sheets.map((s, i) => { const row = Math.floor(i / c), inRow = Math.min(c, sheets.length - row * c); if (W < 640) return { x: 14 + (W - sw - 28) * (i % c + (c - inRow) / 2) / (c - 1), y: 18 + (H - sh - 36) * row / (rows - 1) + noise(i, 2) * 14, a: noise(i, 3) * 0.24 }; return { x: (W - sw) * ((i % c + 0.5) / inRow) + noise(i, 1) * sw * 0.3, y: (H - sh) * ((row + 0.5) / rows) + noise(i, 2) * sh * 0.2, a: noise(i, 3) * 0.5 }; });
+  };
+  swayers.push(() => sheets.forEach(draw));
+  // The whole page, measured from the desk.
+  const measure = () => { const d = desk.getBoundingClientRect(), y = d.top + scrollY; room = { l: 8 - d.left, r: root.clientWidth - d.left - sw - 8, t: 8 - y, b: document.body.offsetHeight - y - sh - 8 }; };
+  const keep = s => { s.x = Math.max(room.l, Math.min(room.r, s.x)); s.y = Math.max(room.t, Math.min(room.b, s.y)); };
+  // Where the hand is on the page, so a held card also follows the wheel.
+  const carry = () => { const d = desk.getBoundingClientRect(); held.x = grip.at[0] - grip.x - d.left; held.y = grip.at[1] - grip.y - d.top; keep(held); };
+  const settle = jump => { spots().forEach((g, i) => { const s = sheets[i], to = { ...g }; to.x = Math.max(8, Math.min(W - sw - 8, to.x)); to.y = Math.max(8, Math.min(H - sh - 8, to.y)); if (jump || still) { Object.assign(s, to, { vx: 0, vy: 0, va: 0, goal: null }); draw(s); } else { s.goal = to; s.wait = 0; } }); if (!jump) wake(); };
+  // Before the desk is seen the cards wait in one pile; then they are dealt one by one.
+  const pile = () => sheets.forEach(s => { Object.assign(s, { x: (W - sw) / 2 + s.i * 0.6, y: Math.min(H - sh, 520) / 2 - s.i * 0.8, a: Math.sin(s.i * 4.1) * 0.09 }); draw(s); });
+  const dealOut = () => { dealt = true; settle(); sheets.forEach(s => { s.wait = (sheets.length - 1 - s.i) * 0.035; }); };
+  if (!still) new IntersectionObserver(([e], me) => { if (e.isIntersecting) { me.disconnect(); if (!dealt) dealOut(); } }, { rootMargin: '0px 0px -35%' }).observe(desk);
+  const tick = ms => {
+    const dt = last ? Math.min(0.033, (ms - last) / 1000) : 0.016; last = ms;
+    let busy = false;
+    measure();
+    if (held && moved) {
+      // Near the top or the bottom edge the page moves along.
+      const y = grip.at[1], up = Math.max(0, 1 - y / 110), down = Math.max(0, 1 - (innerHeight - y) / 90);
+      if (up || down) scrollBy({ top: (down * down - up * up) * 1500 * dt, behavior: 'instant' });
+      carry();
+    }
+    for (const s of sheets) {
+      // A lifted card is a little larger.
+      const size = s === held && grip.lifted ? 1.07 : 1, grows = Math.abs(size - s.big) > 0.001; s.big = grows ? s.big + (size - s.big) * follow(dt, 0.06) : size; busy ||= grows;
+      if (s === held) { s.a += (s.lean - s.a) * follow(dt, 0.12); busy = true; }
+      else if (s.goal && s.wait > 0) { s.wait -= dt; busy = true; }
+      else if (s.goal) {
+        const k = follow(dt, 0.16 + s.i * 0.012);
+        s.x += (s.goal.x - s.x) * k; s.y += (s.goal.y - s.y) * k; s.a += (s.goal.a - s.a) * k;
+        if (Math.hypot(s.goal.x - s.x, s.goal.y - s.y) < 0.3) s.goal = null; else busy = true;
+      } else if (Math.hypot(s.vx, s.vy) > 6 || Math.abs(s.va) > 0.02) {
+        const slow = Math.exp(-dt * 2.7);
+        s.vx *= slow; s.vy *= slow; s.va *= slow; s.x += s.vx * dt; s.y += s.vy * dt; s.a += s.va * dt;
+        if (s.x < room.l || s.x > room.r) { s.vx *= -0.55; s.va *= -0.6; }
+        if (s.y < room.t || s.y > room.b) { s.vy *= -0.55; s.va *= -0.6; }
+        keep(s); busy = true;
+      } else if (!grows) continue;
+      draw(s);
+    }
+    frame = busy ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!frame) { last = 0; frame = requestAnimationFrame(tick); } };
+  const label = () => { tidy.setAttribute('aria-pressed', neat); tidy.lastElementChild && (tidy.querySelector('span[lang=th]').textContent = neat ? 'กระจาย' : 'จัดเรียง', tidy.querySelector('span[lang=en]').textContent = neat ? 'Scatter' : 'Tidy up'); };
+  addEventListener('scroll', () => { if (held && moved) { carry(); draw(held); } }, { passive: true });
+  sheets.forEach(s => {
+    s.el.addEventListener('pointerdown', e => {
+      if (held || e.button) return;
+      held = s; moved = false; const goal = s.goal; s.goal = null; s.z = ++top; s.vx = s.vy = s.va = 0; s.lean = s.a;
+      measure(); s.el.setPointerCapture(e.pointerId);
+      // A finger lifts the card by holding it for a moment; before that an up or down swipe still scrolls the page.
+      const finger = e.pointerType !== 'mouse', lift = () => { s.el.dataset.held = ''; if (grip) grip.lifted = true; wake(); };
+      const d = desk.getBoundingClientRect();
+      grip = { x: e.clientX - s.x - d.left, y: e.clientY - s.y - d.top, at: [e.clientX, e.clientY], lifted: false, timer: finger ? setTimeout(() => { lift(); navigator.vibrate?.(12); }, 260) : 0, goal, from: [e.clientX, e.clientY], arm: (e.clientX - s.el.getBoundingClientRect().left) / sw - 0.5, trail: [[e.timeStamp, e.clientX, e.clientY]] };
+      if (!finger) lift();
+      draw(s);
+    });
+    s.el.addEventListener('touchmove', e => { if (held === s && grip.lifted) e.preventDefault(); }, { passive: false });
+    s.el.addEventListener('contextmenu', e => { if (held === s) e.preventDefault(); });
+    s.el.addEventListener('pointermove', e => {
+      if (held !== s) return;
+      const dx = e.clientX - grip.from[0], dy = e.clientY - grip.from[1];
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!grip.lifted) { clearTimeout(grip.timer); if (Math.abs(dy) >= Math.abs(dx)) return; grip.lifted = true; s.el.dataset.held = ''; }
+      moved = true; grip.at = [e.clientX, e.clientY];
+      const before = s.x; carry();
+      s.lean = Math.max(-0.45, Math.min(0.45, s.lean * 0.9 + (s.x - before) * 0.012));
+      grip.trail.push([e.timeStamp, e.clientX, e.clientY]); if (grip.trail.length > 30) grip.trail.shift();
+      wake();
+    });
+    const drop = e => {
+      if (held !== s) return;
+      clearTimeout(grip.timer); held = null; delete s.el.dataset.held;
+      if (!moved) { s.goal = grip.goal; return wake(); }
+      // Speed over the last 90 ms, so a sheet held still first simply stays.
+      const from = from90(grip.trail, e.timeStamp) ?? [e.timeStamp, e.clientX, e.clientY], span = Math.max(0.016, (e.timeStamp - from[0]) / 1000), cap = v => Math.max(-2000, Math.min(2000, v));
+      if (!still && e.type === 'pointerup') { s.vx = cap((e.clientX - from[1]) / span); s.vy = cap((e.clientY - from[2]) / span); s.va = (s.vx * -0.0012) + s.vy * grip.arm * 0.004; }
+      if (neat) { neat = false; label(); }
+      wake();
     };
-
-    const setActiveTab = (targetId, shouldFocus = false) => {
-        tabs.forEach(tab => {
-            const isActive = tab.dataset.tabTarget === targetId;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', String(isActive));
-            tab.tabIndex = isActive ? 0 : -1;
-            if (isActive && shouldFocus) tab.focus();
-        });
-
-        panels.forEach(panel => {
-            const isActive = panel.id === targetId;
-            panel.hidden = !isActive;
-            panel.classList.toggle('active', isActive);
-        });
-    };
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const targetId = tab.dataset.tabTarget;
-            if (!targetId) return;
-            setActiveTab(targetId);
-            updateHash(targetId);
-            const stage = document.querySelector('.paper-stage');
-            if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-
-        tab.addEventListener('keydown', event => {
-            const currentIndex = tabs.indexOf(tab);
-            let nextIndex = currentIndex;
-
-            if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
-            if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-            if (event.key === 'Home') nextIndex = 0;
-            if (event.key === 'End') nextIndex = tabs.length - 1;
-            if (nextIndex === currentIndex) return;
-
-            event.preventDefault();
-            const targetId = tabs[nextIndex].dataset.tabTarget;
-            if (!targetId) return;
-            setActiveTab(targetId, true);
-            updateHash(targetId);
-        });
+    s.el.addEventListener('pointerup', drop); s.el.addEventListener('pointercancel', drop);
+    s.el.addEventListener('focusin', () => {
+      s.z = ++top;
+      // A card reached by keyboard lands at once: the browser would scroll to where it was while it still flies.
+      const keys = s.el.matches(':has(:focus-visible)');
+      if (keys && !dealt) dealOut();
+      if (keys && s.goal) { Object.assign(s, s.goal, { goal: null }); }
+      draw(s); if (keys) s.el.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
+    // A drag ends with a click too; the keyboard's click has no detail.
+    s.el.addEventListener('click', e => { if (!moved || !e.detail) pick(s.i); });
+  });
 
-    window.addEventListener('hashchange', () => setActiveTab(targetFromHash()));
-
-    setActiveTab(targetFromHash());
+  // Picking: the card leaves the desk, turns over in the middle of the window and tells about the skill.
+  const box = $('#draw'), card = $('.draw-card'), inner = $('.draw-in'), part = q => card.querySelector(q), arrive = { duration: 950, easing: 'cubic-bezier(0.35, 0.5, 0.15, 1)' };
+  let at = -1, leaving = false;
+  const onDesk = s => { const a = s.el.getBoundingClientRect(); return `translate(${a.x + a.width / 2 - card.offsetLeft - card.offsetWidth / 2}px, ${a.y + a.height / 2 - card.offsetTop - card.offsetHeight / 2}px) rotate(${s.a}rad) scale(${sw / card.offsetWidth}, ${sh / card.offsetHeight})`; };
+  const back = (el, s, done) => {
+    const home = onDesk(s), end = () => { if (leaving || s !== sheets[at]) s.el.style.opacity = ''; done(); };
+    if (still) return end();
+    el.querySelector('.draw-in').animate([{ transform: 'rotateX(0deg) rotateY(-180deg)' }], { duration: 460, easing: 'ease-in-out', fill: 'forwards' });
+    el.animate({ transform: ['none', home] }, { duration: 460, easing: 'cubic-bezier(0.5, 0, 0.2, 1)', fill: 'forwards' }).onfinish = end;
+  };
+  const deal = i => {
+    at = mod(i, sheets.length);
+    const s = sheets[at], [icon, name] = [s.el.querySelector('.i'), s.el.querySelector('span')];
+    card.style.setProperty('--c', s.el.style.getPropertyValue('--c')); box.setAttribute('aria-label', name.innerText);
+    part('.draw-front').replaceChildren(icon.cloneNode(true), Object.assign(document.createElement('span'), { innerHTML: name.innerHTML }));
+    card.querySelectorAll('.pip, .draw-art').forEach(p => p.replaceChildren(icon.cloneNode(true)));
+    part('.draw-text h2').innerHTML = name.innerHTML; part('.draw-about').replaceChildren(s.el.querySelector('template').content.cloneNode(true));
+    part('.draw-text').scrollTop = 0; $('#draw-at').textContent = `${at + 1} / ${sheets.length}`;
+    if (!box.contains(document.activeElement)) box.querySelector('[autofocus]').focus();
+    [card, inner].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    const from = onDesk(s); s.el.style.opacity = 0;
+    if (still) return;
+    card.animate({ transform: [from, 'none'] }, arrive); inner.animate([{ transform: 'rotateX(0deg) rotateY(-180deg)', offset: 0 }], arrive);
+  };
+  const pick = i => { if (box.open) return; delete box.dataset.away; box.showModal(); deal(i); };
+  // The old card goes back as a copy, so the arrows never have to wait for it.
+  const step = way => {
+    if (leaving) return;
+    const old = sheets[at], ghost = card.cloneNode(true); ghost.classList.add('ghost'); ghost.inert = true; Object.assign(ghost.style, { left: `${card.offsetLeft}px`, top: `${card.offsetTop}px`, width: `${card.offsetWidth}px` });
+    box.prepend(ghost); deal(at + way); back(ghost, old, () => ghost.remove());
+  };
+  const put = () => { if (leaving || !box.open) return; leaving = true; box.dataset.away = ''; back(card, sheets[at], () => { leaving = false; box.close(); }); };
+  // Also reached when the browser closes the window by itself.
+  box.addEventListener('close', () => { leaving = false; sheets.forEach(s => { s.el.style.opacity = ''; }); box.querySelectorAll('.ghost').forEach(g => g.remove()); [card, inner].forEach(el => el.getAnimations().forEach(a => a.cancel())); sheets[at].el.firstElementChild.focus({ preventScroll: true }); });
+  box.addEventListener('cancel', e => { e.preventDefault(); put(); });
+  box.addEventListener('click', e => {
+    const way = e.target.closest('[data-step]'); if (way) return step(+way.dataset.step);
+    if (e.target.closest('[data-close]') || !e.target.closest('.draw-card, .draw-nav')) put();
+  });
+  box.addEventListener('keydown', e => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (way) step(way); });
+  let swipe = null;
+  card.addEventListener('pointerdown', e => { swipe = e.pointerType === 'mouse' ? null : e.clientX; });
+  card.addEventListener('pointerup', e => { if (swipe === null) return; const d = e.clientX - swipe; swipe = null; if (Math.abs(d) > 40) step(-Math.sign(d)); });
+  card.addEventListener('pointercancel', () => { swipe = null; });
+  box.addEventListener('pointermove', e => { if (still || e.pointerType !== 'mouse') return; card.style.setProperty('--ry', `${(e.clientX / innerWidth - 0.5) * 16}deg`); card.style.setProperty('--rx', `${(0.5 - e.clientY / innerHeight) * 12}deg`); });
+  tidy.addEventListener('click', () => { neat = !neat; label(); settle(); });
+  var gather = () => { neat = true; label(); settle(); desk.scrollIntoView({ block: 'center' }); };
+  new ResizeObserver(() => { if (desk.clientWidth === W && desk.clientHeight === H) return; W = desk.clientWidth; H = desk.clientHeight; sw = sheets[0].el.offsetWidth; sh = sheets[0].el.offsetHeight; measure(); if (dealt) settle(true); else pile(); }).observe(desk);
 }
 
-function setCookie(name, value, hours) {
-    const date = new Date();
-    const timeToAdd = hours ? hours * 60 * 60 * 1000 : 10 * 365 * 24 * 60 * 60 * 1000;
-    date.setTime(date.getTime() + timeToAdd);
-    document.cookie = `${name}=${value};expires=${date.toUTCString()};path=/;SameSite=Lax`;
+/* Years: the line follows the scroll; a sheet turns over when the line reaches it. */
+{
+  const path = $('.path'), items = [...path.children];
+  const go = () => {
+    const b = path.getBoundingClientRect(), p = still ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.65 - b.top) / b.height));
+    path.style.setProperty('--p', p);
+    items.forEach(li => li.classList.toggle('on', p > 0 && p >= li.offsetTop / b.height));
+  };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); go();
 }
 
-function getCookie(name) {
-    const nameEQ = `${name}=`;
-    return document.cookie
-        .split(';')
-        .map(cookie => cookie.trim())
-        .find(cookie => cookie.startsWith(nameEQ))
-        ?.substring(nameEQ.length) || null;
+/* Tooltip: one capsule that glides from icon to icon. */
+{
+  const tip = $('#tip');
+  let on = null;
+  const show = el => {
+    if (!el.dataset.tip) return;
+    on = el;
+    tip.textContent = el.dataset.tip;
+    const b = el.getBoundingClientRect(), x = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, b.left + b.width / 2 - tip.offsetWidth / 2));
+    if (!('open' in tip.dataset)) { tip.style.transition = 'opacity 0.2s'; tip.style.transform = `translate(${x}px, ${b.top - tip.offsetHeight - 10}px)`; tip.offsetWidth; tip.style.transition = ''; }
+    tip.style.transform = `translate(${x}px, ${b.top - tip.offsetHeight - 10}px)`; tip.dataset.open = '';
+  };
+  const hide = () => { on = null; delete tip.dataset.open; };
+  var tips = el => { el.addEventListener('pointerenter', () => show(el)); el.addEventListener('focus', () => show(el)); el.addEventListener('pointerleave', hide); el.addEventListener('blur', hide); };
+  $$('[data-tip]').forEach(tips);
+  addEventListener('scroll', () => on && show(on), { passive: true });
 }
 
-function deleteCookie(name) {
-    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
+/* Live data. Every block states plainly when its service does not answer. */
+// Swaps a picture only once the new one has arrived, so a dead link never leaves a broken frame.
+const swap = (img, src) => { if (img.dataset.want === src) return; img.dataset.want = src; const next = new Image(); next.onload = () => { if (img.dataset.want === src) { img.src = src; img.hidden = false; } }; next.src = src; };
+const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
+
+// Visits and likes. Only the real site counts them; a copy on another address just reads. A visit counts once in 12 hours.
+{
+  const real = location.hostname === SITE, has = name => document.cookie.split('; ').includes(`${name}_${SITE}=true`), keep = (name, age) => { document.cookie = `${name}_${SITE}=true;max-age=${age};path=/;SameSite=Lax`; }, send = path => fetch(`${API}/api/${path}`, { method: 'POST' }).catch(() => {});
+  // The number that came from the API already holds this visitor's own like.
+  const before = real && has('liked'); let views = null, likes = null, liked = before;
+  $('#like').setAttribute('aria-pressed', liked);
+  const show = () => { $('#likes').textContent = likes === null ? '-' : Math.max(0, likes + liked - before).toLocaleString(); };
+  $('#like').addEventListener('click', () => { liked = !liked; $('#like').setAttribute('aria-pressed', liked); show(); if (real) { keep('liked', liked ? 34e6 : 0); send(`like?site=${SITE}&action=${liked ? 'like' : 'unlike'}`); } if (liked) { const b = $('#like .i').getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 26); } });
+  json(`${API}/api/page-stats?site=${SITE}`).then(d => {
+    views = Number(d.view_count) || 0; likes = Number(d.like_count) || 0; show();
+    if (real && !has('viewed')) { keep('viewed', 43200); send(`view?site=${SITE}`); views++; }
+    const el = $('#views'), from = performance.now(), step = ms => { const p = Math.min(1, Math.max(0, ms - from) / 2200); el.textContent = Math.round(views * (1 - (1 - p) ** 4)).toLocaleString(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, () => {});
 }
 
-async function fetchSystemStatus() {
-    const dotElement = document.querySelector('.status-indicator .dot');
-    if (!dotElement) return;
+{
+  let data = null, failed = false;
+  const show = () => {
+    $('#svc-dot').style.setProperty('--dot', failed ? '#ea540c' : !data ? '#80848e' : data.status === 'normal' ? '#1f9d55' : '#f0a500');
+    const down = data ? data.services_down.length : 0;
+    $('#svc-text').textContent = failed ? say('ไม่สามารถเชื่อมต่อหน้าสถานะได้', 'The status page did not answer') : !data ? say('กำลังโหลดสถานะ', 'Loading status')
+      : down ? say(`ใช้งานได้ ${data.services_total - down} จาก ${data.services_total} บริการ`, `${data.services_total - down} of ${data.services_total} services online`) : say(`ใช้งานได้ครบ ${data.services_total} บริการ`, `All ${data.services_total} services online`);
+  };
+  const load = () => json(`${STATUS}/api/summary`).then(d => { data = d; failed = false; }, () => { failed = true; }).then(show);
+  redraw.push(show); show(); load(); setInterval(() => document.hidden || load(), 60000);
+}
 
-    try {
-        const response = await fetch(`${STATUS_PAGE_URL}/api/summary`);
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
-
-        dotElement.classList.remove('normal', 'warning', 'critical');
-        if (data.status === 'normal') {
-            currentStatusKey = 'system_normal';
-            dotElement.classList.add('normal');
-        } else {
-            currentStatusKey = 'system_warning';
-            dotElement.classList.add('warning');
-        }
-    } catch (error) {
-        console.error('Error fetching status:', error);
-        currentStatusKey = 'system_critical';
-        dotElement.classList.remove('normal', 'warning');
-        dotElement.classList.add('critical');
+// The Discord card. It starts from the profile kept in the page; the live one replaces it, and only the live one knows the status and activities.
+{
+  const last = JSON.parse($('#dc-last').textContent), cdn = 'https://cdn.discordapp.com', pic = u => last.pics[u] ?? u, use = n => `<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+  let me = last.ame, live = false, open = false, first = null; // first: the activity the reader brought forward
+  const dots = { online: '#23a55a', idle: '#f0b232', dnd: '#f23f43', offline: '#80848e' };
+  const words = { online: ['ออนไลน์', 'Online'], idle: ['ไม่อยู่ที่หน้าจอ', 'Idle'], dnd: ['ห้ามรบกวน', 'Do not disturb'], offline: ['ออฟไลน์', 'Offline'] };
+  const kinds = { 0: ['กำลังเล่น', 'Playing'], 1: ['กำลังสตรีม', 'Streaming'], 2: ['กำลังฟัง', 'Listening to'], 3: ['กำลังรับชม', 'Watching'], 5: ['กำลังแข่งขัน', 'Competing in'] };
+  const badge = { premium_tenure: 'สมาชิก Nitro ตั้งแต่', guild_booster: 'บูสต์เซิร์ฟเวอร์ตั้งแต่', legacy_username: 'ชื่อเดิม', quest_completed: 'ทำ Quest สำเร็จ', orb_profile: 'ตราสะสม Orb', account_age: 'อายุบัญชี', game_time: 'เวลาเล่นเกม', game_variety: 'ความหลากหลายของเกม', streaming: 'การสตรีม', april_fools: 'ถึงระดับ 100' };
+  const homes = { github: ['faGithub', a => `https://github.com/${a.name}`], spotify: ['faSpotify', a => `https://open.spotify.com/user/${a.id}`], tiktok: ['faTiktok', a => `https://www.tiktok.com/@${a.name}`], domain: ['faGlobe', a => `https://${a.name}`], roblox: ['faGamepad', a => `https://www.roblox.com/users/${a.id}/profile`], steam: ['faSteam', a => `https://steamcommunity.com/profiles/${a.id}`], epicgames: ['faGamepad'] };
+  const art = (a, key) => !key ? '' : key.startsWith('http') ? key : key.startsWith('mp:') ? key.replace('mp:', 'https://media.discordapp.net/') : key.startsWith('spotify:') ? key.replace('spotify:', 'https://i.scdn.co/image/') : `${cdn}/app-assets/${a.application_id}/${key}.png`;
+  const hex = n => `#${n.toString(16).padStart(6, '0')}`, date = v => new Date(v).toLocaleDateString(say('th-TH-u-ca-gregory', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric' });
+  const clock = ms => { const s = Math.max(0, Math.floor(ms / 1000)), p = n => String(n).padStart(2, '0'); return `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ''}${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
+  // Where a press on an activity leads: the link that came with it. Discord hides a YouTube video's address from bots, so its title and channel are searched on YouTube.
+  const hunt = { youtube: 'https://www.youtube.com/results?search_query=', 'youtube music': 'https://music.youtube.com/search?q=' };
+  const link = a => [a.details_url, a.url, a.assets?.large_url, a.state_url].find(u => /^https:\/\//.test(u ?? '')) ?? (/^spotify$/i.test(a.name) && a.sync_id ? `https://open.spotify.com/track/${encodeURIComponent(a.sync_id)}` : a.details && a.state && hunt[a.name.toLowerCase()] ? hunt[a.name.toLowerCase()] + encodeURIComponent(`${a.details} ${a.state}`) : '');
+  const put = (img, src) => { if (img.dataset.want !== src) img.hidden = true; if (src) swap(img, src); else delete img.dataset.want; };
+  const same = (a, b) => a && b && a.name === b.name && a.type === b.type;
+  const profile = () => {
+    const u = me.user, p = me.user_profile ?? {}, name = $('#dc-name'), tag = u.primary_guild, two = u.display_name_styles?.colors, [a, b] = p.theme_colors ?? [];
+    name.textContent = u.global_name || u.username; $('#dc-user').textContent = u.username; $('#dc-pro').textContent = p.pronouns ? ` · ${p.pronouns}` : '';
+    name.toggleAttribute('data-two', !!two?.length); if (two?.length) { name.style.setProperty('--n1', hex(two[0])); name.style.setProperty('--n2', hex(two[1] ?? two[0])); }
+    if (a !== undefined) { $('#dc').style.setProperty('--a', hex(a)); $('#dc').style.setProperty('--b', hex(b ?? a)); }
+    if (u.avatar) swap($('#dc-avatar'), pic(`${cdn}/avatars/${u.id}/${u.avatar}.webp?size=160&animated=true`));
+    if (p.banner) swap($('#dc-banner'), `${cdn}/banners/${u.id}/${p.banner}.webp?size=600&animated=true`);
+    put($('#dc-frame'), u.avatar_decoration_data ? pic(`${cdn}/avatar-decoration-presets/${u.avatar_decoration_data.asset}.png?size=160&passthrough=true`) : '');
+    $('#dc-tag').hidden = !tag?.identity_enabled; if (tag?.identity_enabled) { $('#dc-tag b').textContent = tag.tag; put($('#dc-tag img'), pic(`${cdn}/clan-badges/${tag.identity_guild_id}/${tag.badge}.png?size=32`)); }
+    $('#dc-badges').hidden = !me.badges?.length;
+    $('#dc-badges').replaceChildren(...(me.badges ?? []).map(x => {
+      const li = document.createElement('li'), img = new Image(22, 22), th = Object.entries(badge).find(([k]) => x.id.startsWith(k))?.[1], more = x.description.match(/\d+\/\d+\/\d+|\S+#\d{4}/)?.[0] ?? '';
+      img.alt = li.dataset.tip = say(th ? `${th} ${more}`.trim() : x.description, x.description); img.src = pic(`${cdn}/badge-icons/${x.icon}.png`); img.onerror = () => li.remove(); li.append(img); tips(li); return li;
+    }));
+    // The bio is Discord's own markup: links and times are drawn, the rest stays plain text.
+    const ago = s => { const days = (s * 1000 - Date.now()) / 864e5, [n, unit] = Math.abs(days) >= 365 ? [days / 365, 'year'] : Math.abs(days) >= 30 ? [days / 30, 'month'] : [days, 'day']; return new Intl.RelativeTimeFormat(root.lang, { numeric: 'auto' }).format(Math.trunc(n), unit); };
+    $('#dc-bio').replaceChildren(...(p.bio ?? '').replace(/\*\*|__|\|\||<a?:\w+:\d+>/g, '').split(/(https?:\/\/[^\s<>]+|<t:\d+(?::\w)?>)/).map(x => x.startsWith('http') ? Object.assign(document.createElement('a'), { href: x, textContent: x, target: '_blank', rel: 'noopener' }) : x.startsWith('<t:') ? ago(+x.slice(3).match(/\d+/)[0]) : x));
+    $('#dc-since').replaceChildren(...[['Discord', Number((BigInt(u.id) >> 22n) + 1420070400000n)], ['Nitro', me.premium_since], [say('บูสต์เซิร์ฟเวอร์', 'Server boost'), me.premium_guild_since]].filter(x => x[1]).flatMap(([k, v]) => [Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: date(v) })]));
+    $('#dc-links').replaceChildren(...(me.connected_accounts ?? []).map(x => { const [ic, to] = homes[x.type] ?? ['faLink'], li = document.createElement('li'), el = document.createElement(to ? 'a' : 'span'); el.className = 'chip'; if (to) Object.assign(el, { href: to(x), target: '_blank', rel: 'noopener' }); el.innerHTML = use(ic); el.append(x.name); el.dataset.tip = { epicgames: 'Epic Games', crunchyroll: 'Crunchyroll', domain: say('โดเมน', 'Domain'), github: 'GitHub', tiktok: 'TikTok' }[x.type] ?? x.type[0].toUpperCase() + x.type.slice(1); tips(el); li.append(el); return li; }));
+  };
+  const time = () => {
+    const t = $('#dc-act-time'), a = t.act?.timestamps, start = a?.start, end = a?.end; t.hidden = !start && !end; if (t.hidden) return;
+    const [x, bar, y] = t.children, gone = Date.now() - start; bar.hidden = y.hidden = !(start && end);
+    x.textContent = start && end ? clock(Math.min(gone, end - start)) : start ? say(`ผ่านไป ${clock(gone)}`, `${clock(gone)} elapsed`) : say(`เหลือ ${clock(end - Date.now())}`, `${clock(end - Date.now())} left`);
+    if (start && end) { y.textContent = clock(end - start); bar.firstElementChild.style.setProperty('--w', `${Math.min(100, gone / (end - start) * 100)}%`); }
+  };
+  const show = () => {
+    const on = live && open, status = on ? me.discord_status || 'offline' : 'offline', dot = dots[status] ?? dots.offline, word = say(...(words[status] ?? words.offline));
+    $('#dc-dot').style.setProperty('--dot', dot); $('#card-dot').style.setProperty('--dot', dot); $('#card-text').textContent = word;
+    const all = on ? me.activities ?? [] : [], mood = all.find(a => a.type === 4), acts = all.filter(a => a.type !== 4), act = acts.find(a => same(a, first)) ?? acts[0];
+    $('#dc-text').textContent = on ? acts.length ? word : `${word} · ${say('ไม่มีกิจกรรมในขณะนี้', 'No activity right now')}` : open ? say('กำลังโหลด', 'Loading') : say('ไม่สามารถเชื่อมต่อได้ในขณะนี้', 'Not connected right now');
+    $('#dc-on').innerHTML = on ? [['desktop', 'faDesktop'], ['mobile', 'faMobileScreen'], ['web', 'faGlobe']].filter(([k]) => me[`active_on_discord_${k}`]).map(x => use(x[1])).join('') : '';
+    $('#dc-say').hidden = !(mood?.state || mood?.emoji); if (mood) $('#dc-say').textContent = [mood.emoji && !mood.emoji.id && mood.emoji.name, mood.state].filter(Boolean).join(' ');
+    $('#dc-act').hidden = !act; $('#dc-act-time').act = act; time();
+    if (act) {
+      $('#dc-act-kind').textContent = say(...(kinds[act.type] ?? kinds[0])); $('#dc-act-name').textContent = act.name;
+      $('#dc-act-text').textContent = act.details ?? ''; $('#dc-act-more').textContent = act.state ?? '';
+      const go = $('#dc-act-go'), to = link(act); go.classList.toggle('dc-link', !!to);
+      if (to) { Object.assign(go, { href: to, target: '_blank', rel: 'noopener' }); go.dataset.tip = Object.values(hunt).some(x => to.startsWith(x)) ? say(`ค้นหาใน ${act.name}`, `Search on ${act.name}`) : say(`เปิดใน ${act.name}`, `Open in ${act.name}`); } else { go.removeAttribute('href'); go.dataset.tip = ''; }
+      put($('#dc-act-img'), art(act, act.assets?.large_image)); put($('#dc-act-small'), art(act, act.assets?.small_image));
     }
-    updateTranslations();
+    const rest = acts.filter(a => a !== act); $('#dc-rest').hidden = !rest.length;
+    $('#dc-rest').replaceChildren(...rest.map(a => {
+      const b = document.createElement('button'), src = art(a, a.assets?.large_image), text = document.createElement('span'); b.type = 'button'; b.innerHTML = use('faGamepad');
+      if (src) { const img = new Image(35, 35); img.alt = ''; img.onload = () => b.firstElementChild.replaceWith(img); img.src = src; }
+      text.textContent = `${say(...(kinds[a.type] ?? kinds[0]))} ${a.name}`; b.append(text);
+      b.addEventListener('click', () => { first = a; show(); $('#dc-act').animate([{ transform: 'translateY(18px) scale(0.97)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }); $('#dc-rest button')?.focus({ preventScroll: true }); });
+      return b;
+    }));
+    $('#dc-open span').textContent = $('#dc-open').getAttribute('aria-expanded') === 'true' ? say('แสดงน้อยลง', 'Show less') : say('ดูโปรไฟล์ทั้งหมด', 'View full profile');
+  };
+  $('#dc-open').addEventListener('click', e => { const b = e.currentTarget; b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); show(); });
+  tips($('#dc-act-go'));
+  const lean = $('#dc'), inner = lean.firstElementChild;
+  lean.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = lean.getBoundingClientRect(); inner.style.setProperty('--ry', `${((e.clientX - b.x) / b.width - 0.5) * 9}deg`); inner.style.setProperty('--rx', `${(0.5 - (e.clientY - b.y) / b.height) * 7}deg`); });
+  lean.addEventListener('pointerleave', () => { inner.style.removeProperty('--ry'); inner.style.removeProperty('--rx'); });
+  const connect = () => {
+    let ws; try { ws = new WebSocket(`${API.replace('https', 'wss')}/ws/v1/user/${DISCORD}`); } catch { return; }
+    ws.onopen = () => { open = true; show(); };
+    ws.onmessage = e => {
+      let ame; try { ame = JSON.parse(e.data).ame; } catch { return; }
+      if (!ame?.user) return;
+      const before = JSON.stringify([me.user, me.user_profile, me.badges, me.connected_accounts]); me = ame; live = true;
+      if (JSON.stringify([me.user, me.user_profile, me.badges, me.connected_accounts]) !== before) profile();
+      show();
+    };
+    ws.onclose = () => { open = live = false; show(); setTimeout(connect, 5000); };
+  };
+  setInterval(() => document.hidden || time(), 1000);
+  redraw.push(profile, show); profile(); show(); connect();
 }
 
-async function initStatsSystem() {
-    const viewCounterElement = document.getElementById('view-counter');
-    const likeCounterElement = document.getElementById('like-count');
-    const likeButton = document.getElementById('like-btn');
-    if (!viewCounterElement || !likeCounterElement || !likeButton) return;
-
-    const likeCookieName = `liked_${CURRENT_DOMAIN}`;
-    const isInitiallyLiked = getCookie(likeCookieName) === 'true';
-    likeButton.setAttribute('aria-pressed', String(isInitiallyLiked));
-    if (isInitiallyLiked) likeButton.classList.add('active');
-
-    try {
-        const response = await fetch(PAGE_STATS_API_URL);
-        if (!response.ok) throw new Error('Stats API Error');
-        const data = await response.json();
-
-        viewCounterElement.innerText = Number(data.view_count || 0).toLocaleString();
-        likeCounterElement.innerText = Number(data.like_count || 0).toLocaleString();
-        checkAndIncrementView();
-    } catch (error) {
-        console.error('Error loading stats:', error);
-        viewCounterElement.innerText = '-';
-        likeCounterElement.innerText = '-';
+{
+  let box = null, failed = false;
+  const number = v => Number(v) || 0;
+  const lane = (el, percent, free, total) => {
+    const p = Math.max(0, Math.min(100, number(percent))), bar = el.querySelector('.track i');
+    el.querySelector('.lane-value').textContent = `${Math.round(p)}% · ${say('ว่าง', 'free')} ${free || '-'} / ${total || '-'}`;
+    bar.style.setProperty('--w', `${p}%`); bar.toggleAttribute('data-high', p > 90);
+  };
+  const show = () => {
+    const d = box?.data;
+    if (!d) { $('#pc-state').textContent = failed ? say('ไม่สามารถเชื่อมต่อได้ในขณะนี้', 'Not connected right now') : say('กำลังโหลด', 'Loading'); return; }
+    const ago = Math.max(0, Math.round((Date.now() - new Date(`${box.last_updated.replace(' ', 'T')}+07:00`)) / 60000)), on = ago <= 2 && !failed;
+    $('#pc-state').textContent = on ? say('ออนไลน์', 'Online') : say(`ออฟไลน์ อัปเดตล่าสุด ${ago} นาทีที่แล้ว`, `Offline, last update ${ago} min ago`);
+    $('#pc-spec').textContent = [d.computer_detail?.os, d.cpu?.[0]?.split('@')[0].replace(/\((R|TM)\)/g, '').trim(), ...(d.gpu ?? []).map(g => g.replace(/\((R|TM)\)/g, ''))].filter(Boolean).join(', ');
+    if (d.ram) lane($('#pc-ram'), d.ram.percent_used, d.ram.available, d.ram.total);
+    const disks = $('#pc-disks'), list = d.disks ?? [];
+    while (disks.children.length < list.length) { const c = $('#pc-ram').cloneNode(true); c.removeAttribute('id'); c.querySelector('use').setAttribute('href', `#${disks.dataset.icon}`); disks.append(c); }
+    list.forEach((k, i) => { const el = disks.children[i]; el.firstElementChild.lastChild.textContent = `${say('ดิสก์', 'Disk')} ${k.device.replace('\\', '')}`; lane(el, k.percent, k.free, k.total); });
+    const net = $$('#pc-net span'), n = d.network ?? {};
+    net[0].textContent = `${number(n.speed_in_mbps).toFixed(2)} Mbps`; net[1].textContent = `${number(n.speed_out_mbps).toFixed(2)} Mbps`; net[2].textContent = `${n.ping_ms ?? '-'} ms`;
+  };
+  const load = () => json(`${API}/api/view-stats/nattapat2871`).then(r => { box = Object.values(r)[0] ?? null; failed = !box; }, () => { failed = true; }).then(show);
+  redraw.push(show); show(); load(); setInterval(() => document.hidden || load(), 10000);
+}
+/* Paper in the air, over the whole window: a burst, a storm, and a plane that carries the copied address. */
+const { burst, storm, plane } = (() => {
+  const canvas = $('#fx'), ctx = canvas.getContext('2d'), tones = ['#a56eff', '#c4a5fb', '#6f42cf', '#d9c7fb', '#8a63dd'];
+  let bits = [], planes = [], id = 0, last = 0;
+  const tick = ms => {
+    const dt = last ? Math.min(0.033, (ms - last) / 1000) : 0.016, w = innerWidth, h = innerHeight; last = ms;
+    const ratio = Math.min(devicePixelRatio, 2);
+    if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, w, h);
+    for (const b of bits) {
+      b.age += dt; if (b.age < 0) continue;
+      const slow = Math.exp(-dt * b.drag); b.vx = b.vx * slow + b.wind * dt; b.vy = b.vy * slow + (b.fall + Math.sin(b.age * 3 + b.turn) * b.lift) * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.turn += b.spin * dt;
+      const flat = Math.cos(b.turn), z = b.size;
+      ctx.save(); ctx.globalAlpha = Math.min(1, (b.life - b.age) * 2); ctx.translate(b.x, b.y); ctx.rotate(b.lean + b.turn * 0.3); ctx.scale(Math.max(0.08, Math.abs(flat)), 1);
+      ctx.beginPath(); ctx.roundRect(-z * 0.4, -z * 0.52, z * 0.8, z * 1.04, z * 0.14); ctx.fillStyle = flat > 0 ? b.tone : '#f4effe'; ctx.fill();
+      if (flat > 0 && z > 16) { ctx.fillStyle = 'rgb(255 255 255 / 75%)'; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-z * 0.24, z * row, z * long, z * 0.07); }
+      ctx.restore();
     }
-
-    setupLikeButton(likeButton, likeCounterElement, likeCookieName, isInitiallyLiked);
-}
-
-async function checkAndIncrementView() {
-    const viewCookieName = `viewed_${CURRENT_DOMAIN}`;
-    if (getCookie(viewCookieName)) return;
-
-    setCookie(viewCookieName, 'true', 12);
-    try {
-        const response = await fetch(VIEW_UPDATE_API_URL, { method: 'POST' });
-        if (!response.ok) throw new Error('View API Error');
-        const data = await response.json();
-        const counter = document.getElementById('view-counter');
-        if (counter) counter.innerText = Number(data.count || 0).toLocaleString();
-    } catch (error) {
-        console.error('View increment error:', error);
+    for (const p of planes) {
+      p.age += dt;
+      // One loop on the way out, then off the right edge.
+      const at = u => { const across = (w - p.x + 120) * u, ring = Math.max(0, Math.min(1, (u - 0.28) / 0.34)) * Math.PI * 2, size = Math.min(110, w * 0.14); return [p.x + across + Math.sin(ring) * size, p.y - u * h * 0.42 - (1 - Math.cos(ring)) * size]; };
+      const u = Math.min(1, p.age / 2.6), [x, y] = at(u), [x2, y2] = at(u + 0.004);
+      ctx.strokeStyle = '#c4a5fb'; ctx.lineWidth = 2; ctx.setLineDash([2, 9]); ctx.lineCap = 'round'; ctx.globalAlpha = 1 - u ** 4; ctx.beginPath();
+      for (let k = Math.max(0, u - 0.45); k < u; k += 0.008) ctx.lineTo(...at(k)); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(y2 - y, x2 - x)); ctx.scale(1.25, 1.25);
+      for (const [tone, ...pts] of [['#a56eff', 22, 0, -18, -15, -9, -1], ['#6f42cf', 22, 0, -9, -1, -13, 9], ['#c4a5fb', 22, 0, -9, -1, -18, 14]]) { ctx.fillStyle = tone; ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); ctx.lineTo(pts[2], pts[3]); ctx.lineTo(pts[4], pts[5]); ctx.fill(); }
+      ctx.restore();
     }
+    bits = bits.filter(b => b.age < b.life && b.y < h + 60 && b.x < w + 80); planes = planes.filter(p => p.age < 2.6);
+    if (bits.length || planes.length) id = requestAnimationFrame(tick); else { id = 0; ctx.clearRect(0, 0, w, h); }
+  };
+  const go = () => { if (!id) { last = 0; id = requestAnimationFrame(tick); } }, any = (a, b) => a + Math.random() * (b - a);
+  const bit = o => ({ age: 0, life: 3, wind: 0, fall: 420, lift: 0, drag: 1.4, turn: any(0, 6), spin: any(-9, 9), lean: any(0, 6), size: any(9, 18), tone: tones[Math.floor(any(0, 5))], ...o });
+  return {
+    burst(x, y, n) { if (still) return; for (let i = 0; i < n; i++) { const a = any(-Math.PI, 0), v = any(180, 520); bits.push(bit({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: any(1.2, 2) })); } go(); },
+    storm() { if (still || bits.length > 260) return; for (let i = 0; i < 150; i++) bits.push(bit({ x: any(-120, -30), y: any(-0.1, 0.9) * innerHeight, vx: any(500, 1100), vy: any(-160, 120), wind: any(500, 1100), fall: 60, lift: 520, drag: 0.9, life: 6, age: -any(0, 2.4), size: any(14, 38) })); go(); },
+    plane(x, y) { if (still) return; planes.push({ x, y, age: 0 }); go(); },
+  };
+})();
+{ // Typing 2871 anywhere, or pressing the big number, starts the storm.
+  let keys = '';
+  addEventListener('keydown', e => { if (e.key.length !== 1 || e.target.matches('input')) return; keys = (keys + e.key).slice(-4); if (keys === '2871') storm(); });
+  $('.mark').addEventListener('click', storm);
+}
+async function copyMail() {
+  const b = $('#copy'), text = b.querySelector('[aria-live]'), box = b.getBoundingClientRect(), was = text.dataset.was ??= text.innerHTML;
+  let done = true; try { await navigator.clipboard.writeText('me@nattapat2871.me'); } catch { done = false; }
+  text.textContent = done ? say('คัดลอกแล้ว', 'Copied') : say('คัดลอกไม่สำเร็จ', 'Could not copy');
+  if (done) plane(box.left + 24, box.top + box.height / 2);
+  clearTimeout(copyMail.back); copyMail.back = setTimeout(() => { text.innerHTML = was; }, 2600);
+}
+$('#copy').addEventListener('click', copyMail);
+
+/* The name card hangs from a cord: it swings, can be pulled and let go, and a press turns it over. */
+{
+  const hang = $('.hang'), card = $('.card'), inner = $('.card-in'), cords = $$('.cord path');
+  let L = 0, w = 0, x = 0, y = 0, vx = 0, vy = 0, a = 0, va = 0, face = 0, side = 0, held = null, moved = false, trail = [], id = 0, last = 0, seen = false;
+  const draw = () => {
+    card.style.transform = `translate(${x}px, ${y}px) rotate(${a}rad)`; inner.style.transform = `rotateY(${face * 180}deg)`;
+    const slack = Math.max(0, L - Math.hypot(x, y));
+    cords.forEach((c, i) => { const d = i ? 11 : -11; c.setAttribute('d', `M${w / 2 + d} 0Q${w / 2 + d + x / 2} ${y / 2 + slack} ${w / 2 + x} ${y + 8}`); });
+  };
+  const tick = ms => {
+    const dt = last ? Math.min(0.025, (ms - last) / 1000) : 0.016; last = ms;
+    if (!held) {
+      vy += 2600 * dt; const slow = Math.exp(-dt * 1.1); vx *= slow; vy *= slow; x += vx * dt; y += vy * dt;
+      const d = Math.hypot(x, y) || 1;
+      if (d > L) { const nx = x / d, ny = y / d, out = vx * nx + vy * ny, to = L + (d - L) * Math.exp(-dt * 30); if (out > 0) { vx -= nx * out * 1.15; vy -= ny * out * 1.15; } x = nx * to; y = ny * to; }
+    }
+    va += ((-Math.atan2(x, Math.max(y, 1)) - a) * 110 - va * 7) * dt; a += va * dt;
+    face += (side - face) * follow(dt, 0.13);
+    draw();
+    const rest = !held && Math.abs(vx) + Math.abs(x) < 0.6 && Math.abs(va) < 0.01 && Math.abs(side - face) < 0.002;
+    id = rest || !seen ? 0 : requestAnimationFrame(tick);
+  };
+  const wake = () => { if (!id && !still && seen) { last = 0; id = requestAnimationFrame(tick); } };
+  new ResizeObserver(() => { w = hang.clientWidth; const l = parseFloat(getComputedStyle(hang).getPropertyValue('--cord')) * parseFloat(getComputedStyle(root).fontSize); if (l === L) return draw(); L = l; x = 0; y = L; draw(); }).observe(hang);
+  let first = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (first && !still) { first = false; x = -L * 0.75; y = L * 0.6; } wake(); }, { threshold: 0.15 }).observe(hang);
+  let was = scrollY; addEventListener('scroll', () => { const d = scrollY - was; was = scrollY; if (!held && seen) { vx += Math.max(-60, Math.min(60, d * 0.5)); wake(); } }, { passive: true });
+  card.addEventListener('pointerdown', e => { if (still || e.button) return; held = { x: e.clientX - x, y: e.clientY - y, sx: e.clientX, sy: e.clientY }; moved = false; trail = [[e.timeStamp, e.clientX, e.clientY]]; card.setPointerCapture(e.pointerId); card.dataset.held = ''; wake(); });
+  card.addEventListener('pointermove', e => {
+    if (!held) return;
+    x = e.clientX - held.x; y = e.clientY - held.y; if (Math.hypot(e.clientX - held.sx, e.clientY - held.sy) > 6) moved = true;
+    const d = Math.hypot(x, y), most = L * 1.3; if (d > most) { x *= most / d; y *= most / d; }
+    trail.push([e.timeStamp, e.clientX, e.clientY]); if (trail.length > 20) trail.shift();
+  });
+  const drop = e => {
+    if (!held) return; held = null; delete card.dataset.held;
+    const from = from90(trail, e.timeStamp), span = from && Math.max(0.016, (e.timeStamp - from[0]) / 1000), cap = v => Math.max(-2200, Math.min(2200, v));
+    vx = from && moved ? cap((e.clientX - from[1]) / span) : 0; vy = from && moved ? cap((e.clientY - from[2]) / span) : 0; wake();
+  };
+  card.addEventListener('pointerup', drop); card.addEventListener('pointercancel', drop);
+  card.addEventListener('click', () => { if (moved) { moved = false; return; } side = 1 - side; card.dataset.side = side; if (still) { face = side; draw(); } else wake(); });
 }
 
-function setupLikeButton(button, counterElement, cookieName, initialState) {
-    let isLiked = initialState;
+/* The detail window: a project's whole page, on a computer and a phone, turned with the arrows. */
+{
+  const box = $('#peek'), page = $('.peek-page'), view = $('.peek-view'), names = $$('[data-peek]').map(b => b.dataset.peek);
+  let at = 0, id = 0, y = 0, last = 0;
+  const stop = () => { cancelAnimationFrame(id); id = 0; };
+  const drift = ms => { const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0; last = ms; y += dt * 70; page.scrollTop = y; id = y < page.scrollHeight - page.clientHeight ? requestAnimationFrame(drift) : 0; };
+  const show = (i, way = 0, view1 = null) => {
+    stop(); at = mod(i, names.length);
+    const name = names[at], from = $(`.row[data-shot="${name}"]`) ?? $('.lead'), part = s => from.querySelector(s).innerHTML;
+    $('#peek-name').innerHTML = part('.row-name, .lead-name'); $('#peek-cat').innerHTML = part('.row-cat, .lead-cat'); $('#peek-desc').innerHTML = part('.row-desc, .soft'); $('#peek-go').href = from.href;
+    $('#peek-points').replaceChildren($(`[data-points="${name}"]`)?.cloneNode(true) ?? ''); $('#peek-at').textContent = `${at + 1} / ${names.length}`;
+    const [scene, big, small] = [...page.children, $('.peek-phone img')]; page.setAttribute('aria-label', from.querySelector('.row-name, .lead-name').textContent);
+    // The view that was pressed comes first, the whole page follows. A page's own top (-1) has no data-view.
+    if (view1) scene.src = view1; else scene.removeAttribute('src');
+    big.src = shot(name); small.src = shot(`${name}-m`); page.scrollTop = y = last = 0;
+    if (still) return;
+    if (way) view.animate([{ transform: `perspective(1800px) rotateY(${way * 55}deg)`, opacity: 0 }, { transform: 'perspective(1800px)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    big.decode().then(() => setTimeout(() => { if (box.open && names[at] === name && !id && y === 0 && !page.scrollTop) id = requestAnimationFrame(drift); }, 1400), () => {});
+  };
+  var peek = (name, view1) => { show(names.indexOf(name), 0, view1); if (!box.open) box.showModal(); };
+  $$('[data-peek]').forEach(b => b.addEventListener('click', () => peek(b.dataset.peek)));
+  // The page moves by itself only until the reader takes over.
+  ['wheel', 'pointerdown', 'keydown'].forEach(n => page.addEventListener(n, stop, { passive: true }));
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-close]')) return box.close(); const s = e.target.closest('[data-step]'); if (s) show(at + +s.dataset.step, +s.dataset.step); });
+  box.addEventListener('keydown', e => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (way) show(at + way, way); });
+  box.addEventListener('close', stop);
+}
 
-    button.addEventListener('click', () => {
-        isLiked = !isLiked;
-        const currentNum = parseInt(counterElement.innerText.replace(/,/g, ''), 10) || 0;
+/* The older sites, from the first to the last before this one. */
+{
+  const box = $('#past'), img = $('#past > img'), all = $$('[data-old]').sort((a, b) => a.dataset.old.localeCompare(b.dataset.old));
+  let at = 0;
+  const show = (i, way = 0) => {
+    at = mod(i, all.length); const from = all[at], part = s => from.querySelector(s).innerHTML;
+    img.src = from.querySelector('img').src; $('#past .when').innerHTML = `${from.dataset.old.slice(0, 4)} · ${part('.when')}`; $('#past-name').innerHTML = part('strong'); $('#past .soft').innerHTML = part('.soft'); $('#past .see').href = from.querySelector('.see').href; $('#past-at').textContent = `${at + 1} / ${all.length}`;
+    if (way) img.animate([{ transform: `perspective(1800px) rotateY(${way * 55}deg)`, opacity: 0 }, { transform: 'perspective(1800px)', opacity: 1 }], { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  };
+  all.forEach((e, i) => e.querySelector('.past').addEventListener('click', () => { show(i); box.showModal(); }));
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-close]')) return box.close(); const s = e.target.closest('[data-step]'); if (s) show(at + +s.dataset.step, +s.dataset.step); });
+  box.addEventListener('keydown', e => { const way = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (way) show(at + way, way); });
+}
 
-        if (isLiked) {
-            button.classList.add('active');
-            button.setAttribute('aria-pressed', 'true');
-            counterElement.innerText = (currentNum + 1).toLocaleString();
-            setCookie(cookieName, 'true');
-            fetch(`${LIKE_UPDATE_API_URL}&action=like`, { method: 'POST' }).catch(error => console.error('Like update error:', error));
-        } else {
-            button.classList.remove('active');
-            button.setAttribute('aria-pressed', 'false');
-            counterElement.innerText = Math.max(0, currentNum - 1).toLocaleString();
-            deleteCookie(cookieName);
-            fetch(`${LIKE_UPDATE_API_URL}&action=unlike`, { method: 'POST' }).catch(error => console.error('Like update error:', error));
-        }
+/* The album: leaves turn over a spine. */
+if ($('.album')) {
+  const album = $('.album'), pages = [...album.children], n = pages.length;
+  let at = 0;
+  const show = () => { $('#album-at').textContent = at === 0 ? say('ปกหน้า', 'Front cover') : at === n ? say('ปกหลัง', 'Back cover') : say(`หน้าคู่ที่ ${at} จาก ${n - 1}`, `Spread ${at} of ${n - 1}`); };
+  const set = to => {
+    to = Math.max(0, Math.min(n, to)); if (to === at && album.dataset.ready) return;
+    const moving = to > at ? to - 1 : to; at = to; album.dataset.ready = '';
+    album.dataset.at = at === 0 ? 'front' : at === n ? 'back' : 'open';
+    pages.forEach((p, i) => { p.toggleAttribute('data-over', i < at); p.style.zIndex = i === moving && !still ? 99 : i < at ? i : n - i; });
+    setTimeout(() => pages.forEach((p, i) => { p.style.zIndex = i < at ? i : n - i; }), still ? 0 : 900);
+    $$('[data-flip]').forEach(b => { b.disabled = +b.dataset.flip < 0 ? at === 0 : at === n; }); show();
+  };
+  $$('[data-flip]').forEach(b => b.addEventListener('click', () => set(at + +b.dataset.flip)));
+  let from = null;
+  album.addEventListener('pointerdown', e => { from = e.clientX; });
+  album.addEventListener('pointerup', e => { if (from === null) return; const d = e.clientX - from, b = album.getBoundingClientRect(); from = null; set(at + (Math.abs(d) > 30 ? -Math.sign(d) : at === 0 ? 1 : at === n ? -1 : e.clientX > b.left + b.width / 2 ? 1 : -1)); });
+  album.addEventListener('pointercancel', () => { from = null; });
+  redraw.push(show); set(0);
+}
+
+/* Search: every section, project and link on the page, and a few actions. */
+{
+  const box = $('#find'), input = box.querySelector('input'), list = box.querySelector('ul');
+  const span = (th, en) => `<span lang="th">${th}</span><span lang="en">${en}</span>`, items = [];
+  const add = (html, kind, run, href) => {
+    const li = document.createElement('li'), el = document.createElement(href ? 'a' : 'button');
+    if (href) { el.href = href; if (href.startsWith('http')) { el.target = '_blank'; el.rel = 'noopener'; } } else el.type = 'button';
+    el.innerHTML = `<span>${html}</span><span class="soft">${kind}</span>`; el.addEventListener('click', () => { box.close(); run?.(); });
+    li.append(el); list.append(li); items.push({ li, el, text: el.textContent.toLowerCase() });
+  };
+  $$('.bar nav a').forEach(a => add(a.innerHTML, span('หน้า', 'Page'), null, a.getAttribute('href')));
+  add('NamPayments', span('โปรเจกต์', 'Project'), () => peek('nampayments'));
+  $$('.row').forEach(r => add(r.querySelector('.row-name').innerHTML, r.querySelector('.row-cat').innerHTML, r.dataset.shot ? () => peek(r.dataset.shot) : () => r.scrollIntoView({ block: 'center' })));
+  $$('.social a').forEach(a => add(a.lastElementChild?.matches('[lang]') ? a.innerHTML.replace(/<svg.*?<\/svg>/, '') : a.textContent, span('ช่องทางติดต่อ', 'Contact'), null, a.href));
+  $$('.games a').forEach(a => add(a.dataset.tip, span('โปรไฟล์เกม', 'Game profile'), null, a.href));
+  add(span('คัดลอกอีเมล', 'Copy email'), span('คำสั่ง', 'Action'), () => { $('#copy').scrollIntoView({ block: 'center', behavior: 'instant' }); copyMail(); });
+  add(span('เก็บการ์ดทักษะกลับเข้าที่', 'Gather the skill cards'), span('คำสั่ง', 'Action'), gather);
+  add(span('พายุกระดาษ', 'Paper storm'), span('คำสั่ง', 'Action'), storm);
+  const seen = () => items.filter(i => !i.li.hidden);
+  const sift = () => { const words = input.value.toLowerCase().split(/\s+/).filter(Boolean); items.forEach(i => { i.li.hidden = !words.every(w => i.text.includes(w)); }); $('#find-none').hidden = seen().length > 0; list.scrollTop = 0; };
+  const open = () => { if ($('dialog[open]')) return; if ($('#menu').matches(':popover-open')) $('#menu').hidePopover(); input.value = ''; sift(); box.showModal(); input.focus(); };
+  input.addEventListener('input', sift);
+  box.addEventListener('keydown', e => {
+    const s = seen(), now = s.findIndex(i => i.el === document.activeElement);
+    if (e.key === 'Enter' && e.target === input) { e.preventDefault(); s[0]?.el.click(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const to = now + (e.key === 'ArrowDown' ? 1 : -1); (to < 0 ? input : s[Math.min(to, s.length - 1)]?.el)?.focus(); }
+  });
+  box.addEventListener('click', e => { if (e.target === box || e.target.closest('[data-close]')) box.close(); });
+  $$('[data-find]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  addEventListener('keydown', e => { if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.target.matches('input'))) { e.preventDefault(); open(); } });
+}
+
+/* The folded corner: page number of this section; a press turns to the next one. */
+{
+  const corner = $('.corner'), text = corner.firstElementChild, parts = $$('main section');
+  let at = 0;
+  const show = () => { text.textContent = at + 1; corner.setAttribute('aria-label', at === parts.length - 1 ? say('กลับไปหน้าแรก', 'Back to the first page') : say(`หน้า ${at + 1} จาก ${parts.length} ไปหน้าถัดไป`, `Page ${at + 1} of ${parts.length}, go to the next`)); };
+  const look = () => { const now = Math.max(0, parts.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * 0.5)); if (now === at) return; at = now; show(); if (!still) text.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'ease-out' }); };
+  addEventListener('scroll', look, { passive: true }); corner.addEventListener('click', () => { const next = (at + 1) % parts.length; if (next) parts[next].scrollIntoView(); else scrollTo(0, 0); });
+  redraw.push(show); show(); look();
+}
+
+/* The mouse is a drop: round at rest, longer the faster it goes, the colours under it turned around.
+   Over a small button it becomes the button; over a picture or a card it says what a press does. Touch screens never see it. */
+if (HTMLElement.prototype.showPopover) {
+  const dot = $('#dot'), drop = dot.firstElementChild, rest = 20, m = { x: 0, y: 0 }, now = { x: 0, y: 0, w: rest, h: rest, r: rest / 2, press: 1, stretch: 0, turn: 0, wob: 0, wv: 0 };
+  let on = false, over = null, as = '', frame = 0, last = 0, down = false;
+  const pictures = '.reel button, .past, .peek-page', loose = '.orb, .portrait, .card, .sheet, .desk, .album, .mark';
+  const kind = el => {
+    if (!el || el.closest('input')) return el ? 'caret' : '';
+    if (el.closest(pictures)) return 'zoom';
+    if (el.closest(loose)) return el.closest('.desk') && !el.closest('.sheet') ? '' : 'grab';
+    const hit = el.closest('a[href], button, [role=button]'); if (!hit || hit.disabled) return '';
+    const b = hit.getBoundingClientRect(); if (hit.matches('.corner')) return 'go'; if (b.width > 340 || b.height > 84) return 'lens'; // text stays readable through a larger drop
+    // A logo keeps its colours: the drop is only a ring around it.
+    return hit.querySelector('img') || hit.closest('.social, .games') ? 'ring' : 'fill';
+  };
+  const look = () => {
+    const el = document.elementFromPoint(m.x, m.y), next = kind(el);
+    over = next === 'fill' || next === 'ring' ? el.closest('a[href], button, [role=button]') : next === 'caret' ? el.closest('input') : null;
+    if (next !== as) { as = next; dot.dataset.as = as; }
+  };
+  const tick = ms => {
+    const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016; last = ms;
+    const size = dot.dataset.aura ? 30 : rest; let to = { x: m.x, y: m.y, w: size, h: size, r: size / 2 };
+    if (over?.isConnected && as !== 'caret') {
+      const b = over.getBoundingClientRect(), pad = as === 'ring' ? 5 : 3, w = b.width + pad * 2, h = b.height + pad * 2, cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+      to = { x: cx + (m.x - cx) * 0.06, y: cy + (m.y - cy) * 0.06, w, h, r: Math.min(w / 2, h / 2, (parseFloat(getComputedStyle(over).borderTopLeftRadius) || 10) + pad) };
+    } else if (as === 'caret') to = { ...to, w: 3, h: 30, r: 1.5 };
+    else if (as) to = { ...to, w: 52, h: 52, r: 26 };
+    const px = now.x, py = now.y, k = follow(dt, over ? 0.07 : 0.035), s = follow(dt, 0.075);
+    now.x += (to.x - now.x) * k; now.y += (to.y - now.y) * k; for (const n of ['w', 'h', 'r']) now[n] += (to[n] - now[n]) * s;
+    now.press += ((down ? 0.88 : 1) - now.press) * follow(dt, 0.05);
+    // A press shakes it like jelly: wider then taller, until it is round again.
+    now.wv += (-560 * now.wob - 11 * now.wv) * dt; now.wob += now.wv * dt; const wob = now.wob * Math.min(1, 52 / Math.max(now.w, now.h));
+    // The drop: up to 60% longer along its way, thinner across.
+    const vx = (now.x - px) / dt, vy = (now.y - py) / dt, v = Math.hypot(vx, vy); if (v > 40) now.turn = Math.atan2(vy, vx);
+    now.stretch += ((as ? 0 : Math.min(0.6, v / 3200)) - now.stretch) * follow(dt, 0.06);
+    drop.style.width = `${now.w}px`; drop.style.height = `${now.h}px`; drop.style.borderRadius = `${now.r}px`;
+    drop.style.transform = `translate(${now.x - now.w / 2}px, ${now.y - now.h / 2}px) rotate(${now.turn}rad) scale(${now.press * (1 + now.stretch)}, ${now.press / (1 + now.stretch * 0.7)}) rotate(${-now.turn}rad) scale(${1 + wob}, ${1 - wob})`;
+    const busy = over || Math.abs(to.x - now.x) + Math.abs(to.y - now.y) + Math.abs(to.w - now.w) + Math.abs(to.h - now.h) > 0.2 || now.stretch > 0.005 || Math.abs((down ? 0.88 : 1) - now.press) > 0.003 || Math.abs(now.wob) + Math.abs(now.wv) / 24 > 0.004;
+    frame = busy ? requestAnimationFrame(tick) : 0;
+  };
+  const wake = () => { if (!frame) { last = 0; frame = requestAnimationFrame(tick); } };
+  const hide = () => { on = false; root.classList.remove('dot'); dot.dataset.off = ''; };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return hide();
+    m.x = e.clientX; m.y = e.clientY;
+    if (!on) { on = true; if (!dot.matches(':popover-open')) dot.showPopover(); now.x = m.x; now.y = m.y; root.classList.add('dot'); delete dot.dataset.off; }
+    if (!down) look(); wake();
+  }, { passive: true, capture: true });
+  addEventListener('scroll', () => { if (on && !down) { look(); wake(); } }, { passive: true, capture: true });
+  addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return hide(); down = true; wake();
+    now.wv += 8;
+    for (const late of [0, 130]) { const ring = document.createElement('i'); ring.style.left = `${e.clientX}px`; ring.style.top = `${e.clientY}px`; dot.append(ring); ring.animate([{ scale: 0.15, opacity: 0.8 }, { scale: 1, opacity: 0 }], { duration: 750, delay: late, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' }).onfinish = () => ring.remove(); }
+  }, { passive: true, capture: true });
+  ['pointerup', 'pointercancel', 'dragend'].forEach(n => addEventListener(n, () => { if (down && on) now.wv -= 5; down = false; if (on) { look(); wake(); } }, { passive: true, capture: true }));
+  root.addEventListener('pointerleave', hide);
+  // A window that opens later lies above everything, so the drop is lifted over it again.
+  const lift = new MutationObserver(() => { if (dot.matches(':popover-open')) { dot.hidePopover(); dot.showPopover(); } if (on) { look(); wake(); } });
+  $$('dialog').forEach(d => lift.observe(d, { attributeFilter: ['open'] })); $('#menu').addEventListener('toggle', () => { if (dot.matches(':popover-open')) { dot.hidePopover(); dot.showPopover(); } });
+}
+
+/* Ao + aka = murasaki. One ball at a time drifts by; a press gives the drop its colour. Both colours together level the page; a reload brings it back.
+   Scripted browsers (the checks) see it only when they ask with window.ORB. */
+if (!navigator.webdriver || window.ORB) {
+  const any = (a, b) => a + Math.random() * (b - a), wait = ms => new Promise(f => setTimeout(f, ms)), file = n => `assets/gojo/${n}`, sounds = {}, dot = $('#dot');
+  const sound = n => sounds[n] ??= Object.assign(new Audio(file(`${n}.mp3`)), { preload: 'auto', volume: 0.28 }), play = n => sound(n).play().catch(() => {});
+  const ball = (tag, cls, hue) => { const el = document.createElement(tag); el.className = cls; el.dataset.aura = hue; return el; };
+  let held = '';
+  const next = ms => setTimeout(float, window.ORB ?? ms);
+  const float = () => {
+    if (document.hidden || $('dialog[open]')) return next(3000);
+    const hue = held ? { blue: 'red', red: 'blue' }[held] : Math.random() < 0.5 ? 'blue' : 'red', orb = ball('button', 'orb', hue), way = Math.random() < 0.5; orb.type = 'button'; orb.tabIndex = -1; orb.setAttribute('aria-hidden', 'true'); orb.append(document.createElement('i')); document.body.append(orb); sound(hue); if (held) { sound('purple'); css().catch(() => {}); }
+    const size = orb.offsetWidth, path = [0, 1, 2, 3, 4].map(i => `translate(${(way ? i : 4 - i) / 4 * (innerWidth + size * 3) - size * 2}px, ${any(0.14, 0.76) * innerHeight}px)`);
+    const trip = orb.animate(path.map(transform => ({ transform })), { duration: 15000, easing: 'linear' }); trip.onfinish = () => { orb.remove(); next(any(8000, 20000)); };
+    orb.addEventListener('click', () => {
+      const b = orb.getBoundingClientRect(), at = { x: b.x + b.width / 2, y: b.y + b.height / 2 }; trip.pause(); orb.disabled = true;
+      if (held) { orb.remove(); return murasaki(held, hue, at); }
+      held = hue; paint(); play(hue); dot.dataset.aura = hue;
+      const mark = ball('span', 'orb', hue); mark.dataset.held = ''; mark.append(document.createElement('i')); document.body.append(mark);
+      // Blue pulls in, red pushes away.
+      orb.firstElementChild.animate(hue === 'blue' ? [{ scale: 1 }, { scale: 1.5, offset: 0.25 }, { scale: 0 }] : [{ scale: 1, opacity: 1 }, { scale: 0.6, offset: 0.25 }, { scale: 5, opacity: 0 }], { duration: 650, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'forwards' }).onfinish = () => orb.remove();
+      next(any(4000, 8000));
     });
-}
-
-function assetToDiscordUrl(activity, asset) {
-    if (!asset) return 'https://d2.alternativeto.net/dist/icons/discord_140974.png?width=128&height=128&mode=crop&upscale=false';
-    if (asset.startsWith('http')) return asset;
-    if (asset.startsWith('mp:')) return asset.replace('mp:', 'https://media.discordapp.net/');
-    if (activity?.application_id) return `https://cdn.discordapp.com/app-assets/${activity.application_id}/${asset}.png`;
-    return asset;
-}
-
-function getDiscordMarkdownSource(value) {
-    if (value == null) return '';
-    if (typeof value === 'string') return value;
-    if (typeof value !== 'object') return String(value);
-
-    const markdownValue = value.md ?? value.markdown ?? value.text ?? value.content ?? value.value;
-    return markdownValue == null ? '' : String(markdownValue);
-}
-
-function formatDiscordTimestamp(unixSeconds, style = 'f') {
-    const timestamp = Number(unixSeconds) * 1000;
-    if (!Number.isFinite(timestamp)) return '';
-
-    const date = new Date(timestamp);
-    const locale = currentLang === 'th' ? 'th-TH' : 'en-US';
-
-    if (style === 'R') {
-        const diffSeconds = Math.round((timestamp - Date.now()) / 1000);
-        const units = [
-            ['year', 31536000],
-            ['month', 2592000],
-            ['week', 604800],
-            ['day', 86400],
-            ['hour', 3600],
-            ['minute', 60],
-            ['second', 1]
-        ];
-        const [unit, secondsPerUnit] = units.find(([, seconds]) => Math.abs(diffSeconds) >= seconds) || ['second', 1];
-
-        try {
-            return new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
-                Math.round(diffSeconds / secondsPerUnit),
-                unit
-            );
-        } catch {
-            return date.toLocaleString(locale);
-        }
+  };
+  // The balls are drawn in 3D by the graphics card: turning plasma, a tilted ring, lightning and a shock wave.
+  const FRAG = `#version 300 es
+precision highp float; out vec4 color; uniform sampler2D N; uniform vec2 R; uniform float t, wave, streak; uniform vec4 A, B; uniform vec3 ca, da, cb, db;
+float h(vec3 p){ p = fract(p * .3183 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+#define T(q) texelFetch(N, (q) & 255, 0).yx
+float n(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); ivec2 q = ivec2(i.xy + vec2(37, 17) * i.z), o = ivec2(1, 0); vec2 g = mix(mix(T(q), T(q + o), f.x), mix(T(q + o.yx), T(q + o.xx), f.x), f.y); return mix(g.x, g.y, f.z); }
+float fbm(vec3 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++) { s += a * n(p); p = p * 2.03 + 7.; a *= .5; } return s; }
+void ball(vec2 u, vec4 b, vec3 hue, vec3 deep, inout vec4 o){
+  if (b.z < .002) return; vec2 p = (u - b.xy) / b.z; float d = length(p), g = b.w; if (d > 3.4) return;
+  vec3 lit = mix(hue, vec3(1), .62);
+  // The ring lies on a tilted plane: its far half passes behind the ball, its near half in front.
+  float s = sin(-.38), c = cos(-.38); vec2 q = vec2(c * p.x - s * p.y, (s * p.x + c * p.y) / .3); float r = length(q), a = atan(q.y, q.x);
+  float band = smoothstep(1.2, 1.45, r) * smoothstep(2.7, 1.6, r), swirl = band > .01 ? fbm(vec3(cos(a + t * 2.2 - r * 1.6) * 3., sin(a + t * 2.2 - r * 1.6) * 3., r * 5.)) : 0.; vec3 ring = mix(hue, vec3(1), pow(swirl, 1.6)) * band * pow(swirl, 2.) * 5. * g; float near = step(q.y, 0.);
+  float glow = exp(-max(d - 1., 0.) * 2.1) * .85 * smoothstep(3.4, 2.4, d), flame = d > .75 ? fbm(vec3(p / d * 2.6, d * 1.6 - t * 1.7)) : 0.; vec3 add = hue * glow * (.45 + flame) * smoothstep(1. - .012 / max(b.z, .05), 1., d);
+  if (d > .85 && d < 2.6) for (int i = 0; i < 5; i++) { float f = float(i), k = floor(t * 9. + f * 3.7), at = h(vec3(k, f, 1.)) * 6.283, w = (n(vec3(d * 5., k, f)) - .5) * .8 + (n(vec3(d * 17., k, f + 9.)) - .5) * .25, e = abs(mod(atan(p.y, p.x) - at - w * (d - .6) + 3.1416, 6.2832) - 3.1416) * d; add += mix(lit, vec3(1), .6) * .012 / (e + .006) * smoothstep(2.6, .9, d) * smoothstep(.85, 1., d) * g * .55; }
+  vec4 far = vec4(add + ring * (1. - near), clamp(glow * .5 + band * swirl * (1. - near) * g, 0., 1.)); o.rgb = o.rgb * (1. - far.a * .6) + far.rgb; o.a = max(o.a, far.a);
+  float edge = smoothstep(1., 1. - .012 / max(b.z, .05), d);
+  if (edge > 0.) { float z = sqrt(max(0., 1. - d * d)); vec3 v = vec3(p, z); float y = t * .9; v.xz = mat2(cos(y), -sin(y), sin(y), cos(y)) * v.xz; vec3 k = v * 2.3; float w = fbm(k + t * .35), m = fbm(k + w * 2.4 - t * .25), vein = pow(1. - abs(2. * n(k * 1.7 + m * 2.5) - 1.), 7.);
+    vec3 col = mix(deep * .35, hue, smoothstep(.2, .75, m)) + lit * vein * 1.1 + lit * pow(1. - z, 2.6) * 1.5 + vec3(1) * pow(z, 5.) * (.25 + g * .75) + vec3(1) * pow(max(dot(vec3(p, z), normalize(vec3(-.45, .55, .7))), 0.), 34.) * .8; o = mix(o, vec4(col, 1.), edge); }
+  o.rgb += ring * near; o.a = max(o.a, clamp(band * swirl * near * g * 1.4, 0., 1.)); }
+void main(){ vec2 u = (gl_FragCoord.xy - .5 * R) / R.y; vec4 o = vec4(0); float d = length(u), a = atan(u.y, u.x);
+  if (streak > 0.) { float l = pow(n(vec3(cos(a) * 26., sin(a) * 26., d * 2.5 + t * 7.)), 9.) * smoothstep(.12, .7, d) * streak; o += vec4(vec3(.8, .62, 1.) * l * 2.4, l); }
+  ball(u, A, ca, da, o); ball(u, B, cb, db, o);
+  if (wave > 0.) { float e = exp(-pow((d - wave) * 15., 2.)) * smoothstep(2.4, .4, wave); o += vec4(vec3(.93, .8, 1.) * e * 1.6, e); }
+  color = clamp(o, 0., 1.); }`;
+  let art; const paint = () => art ??= (() => {
+    const cv = document.createElement('canvas'), g = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }), rgb = { blue: [[0.1, 0.45, 1], [0.01, 0.1, 0.6]], red: [[1, 0.1, 0.16], [0.5, 0, 0.05]], purple: [[0.62, 0.16, 1], [0.2, 0.01, 0.55]] };
+    if (!g) return { cv, draw() {} };
+    // Some graphics cards need seconds for the program: it is built beside the page, and nothing asks for it before it is done.
+    const p = g.createProgram(), beside = g.getExtension('KHR_parallel_shader_compile'); for (const [k, s] of [[g.VERTEX_SHADER, '#version 300 es\nin vec2 p; void main(){ gl_Position = vec4(p, 0, 1); }'], [g.FRAGMENT_SHADER, FRAG]]) { const x = g.createShader(k); g.shaderSource(x, s); g.compileShader(x); g.attachShader(p, x); } g.bindAttribLocation(p, 0, 'p'); g.linkProgram(p);
+    let at = null, k = Math.min(1.5, devicePixelRatio, Math.sqrt(1.6e6 / innerWidth / innerHeight)), slow = 0, last = 0;
+    const size = () => { cv.width = innerWidth * k; cv.height = innerHeight * k; g.viewport(0, 0, cv.width, cv.height); };
+    const draw = (ms, balls, wave = 0, streak = 0) => {
+      if (!at) return;
+      // A slow graphics card gets fewer pixels, not fewer effects.
+      slow = last && ms - last > 21 ? slow + 1 : 0; last = ms; if (slow > 3 && k > 0.4) { k *= 0.7; slow = 0; size(); }
+      g.uniform2f(at.R, cv.width, cv.height); g.uniform1f(at.t, ms / 1000 % 100); g.uniform1f(at.wave, wave); g.uniform1f(at.streak, streak);
+      [['A', 'ca', 'da'], ['B', 'cb', 'db']].forEach(([a, c, d], i) => { const [hue, x, y, r, power] = balls[i] ?? ['purple', 0, 0, 0, 0]; g.uniform4f(at[a], x, y, r, power); g.uniform3fv(at[c], rgb[hue][0]); g.uniform3fv(at[d], rgb[hue][1]); }); g.drawArrays(g.TRIANGLES, 0, 3);
+    };
+    const ready = () => {
+      if (beside && !g.getProgramParameter(p, beside.COMPLETION_STATUS_KHR)) return setTimeout(ready, 60);
+      g.useProgram(p); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
+      const dots = new Uint8Array(65536 * 2); for (let i = 0; i < 65536; i++) dots[i * 2] = Math.random() * 256; for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) dots[(y * 256 + x) * 2 + 1] = dots[(((y - 17) & 255) * 256 + ((x - 37) & 255)) * 2];
+      g.bindTexture(g.TEXTURE_2D, g.createTexture()); g.texImage2D(g.TEXTURE_2D, 0, g.RG8, 256, 256, 0, g.RG, g.UNSIGNED_BYTE, dots); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      at = Object.fromEntries(['R', 't', 'wave', 'streak', 'A', 'B', 'ca', 'da', 'cb', 'db'].map(n => [n, g.getUniformLocation(p, n)])); size(); draw(0, []); last = 0;
+    };
+    setTimeout(ready, 60); return { cv, draw };
+  })();
+  const run = (time, step) => new Promise(done => { const from = performance.now(), go = ms => { const p = Math.min(1, Math.max(0, ms - from) / time); step(p, ms); if (p < 1) requestAnimationFrame(go); else done(); }; requestAnimationFrame(go); });
+  // One sharp picture of the real page as it stands on the screen. The page is copied once, so the break stays smooth.
+  const inline = async src => { try { const b = await (await fetch(src)).blob(); return await new Promise(f => { const r = new FileReader(); r.onload = () => f(r.result); r.readAsDataURL(b); }); } catch { return ''; } };
+  let sheet; const css = () => sheet ??= (async () => { const text = await (await fetch($('link[rel=stylesheet]').href)).text(), files = [...new Set([...text.matchAll(/url\((assets\/[^)]+)\)/g)].map(m => m[1]))], data = await Promise.all(files.map(inline)); return files.reduce((t, f, i) => t.replaceAll(`url(${f})`, `url(${data[i]})`), text); })();
+  const photo = async (W, H, k) => {
+    const main = $('main'), html = document.createElement('html'), body = document.createElement('body'), style = document.createElement('style'), hold = main.cloneNode(false), show = e => { const b = e.getBoundingClientRect(); return b.width && b.bottom > 0 && b.top < H && b.right > 0 && b.left < W; }, moving = new Set(document.getAnimations().map(a => a.effect?.target)), jobs = [];
+    const copy = from => {
+      const to = from.cloneNode(true), own = [from, ...from.querySelectorAll('*')];
+      [to, ...to.querySelectorAll('*')].forEach((e, i) => {
+        if (moving.has(own[i])) { const c = getComputedStyle(own[i]); for (const n of ['transform', 'translate', 'rotate', 'scale', 'opacity', 'color']) e.style[n] = c[n]; }
+        if (own[i].matches('.photo > *, .card-face') && [own[i], own[i].parentElement].reduce((n, x) => n * new DOMMatrix(getComputedStyle(x).transform).m11, 1) < 0) e.style.visibility = 'hidden';
+        if (e.tagName === 'IMG') { const src = own[i].currentSrc; e.removeAttribute('src'); e.removeAttribute('srcset'); e.removeAttribute('loading'); if (src && show(own[i])) jobs.push(inline(src).then(d => { if (d) e.src = d; })); }
+      });
+      to.querySelectorAll('script, canvas, video, iframe').forEach(e => e.remove()); return to;
+    };
+    html.className = root.className; html.lang = root.lang; body.className = 'snap'; body.append(hold);
+    for (const s of $$('main section').filter(show)) { const b = s.getBoundingClientRect(); let e = copy(s); Object.assign(e.style, { position: 'absolute', margin: 0, left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` }); for (let up = s.parentElement; up !== main; up = up.parentElement) { const w = up.cloneNode(false); w.classList.add('shell-off'); w.append(e); e = w; } hold.append(e); }
+    for (const e of $$('.bar, .count, .corner').filter(show)) body.append(copy(e));
+    const icons = new Set([...body.querySelectorAll('use')].map(u => u.getAttribute('href'))), drawn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); drawn.style.display = 'none'; icons.forEach(i => { const e = i && document.getElementById(i.slice(1)); if (e) drawn.append(e.cloneNode(true)); }); body.append(drawn);
+    style.textContent = await css(); await Promise.all(jobs); html.append(style, body);
+    const img = new Image(), url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" style="font-size:${getComputedStyle(root).fontSize}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(html)}</foreignObject></svg>`], { type: 'image/svg+xml' }));
+    img.src = url; await img.decode(); return () => { const c = document.createElement('canvas'); c.width = W * k; c.height = H * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); return c; };
+  };
+  const PAD = 16;
+  const shatter = (W, H, k, page) => {
+    const many = W > 700 ? 60 : 32, cols = Math.max(3, Math.round(Math.sqrt(many * W / H))), rows = Math.max(3, Math.round(many / cols)), out = [], marks = $$('main :is(h1, h2, h3, p, img, .pill, .chip, .svc), .bar :is(a, button), .count').map(e => e.getBoundingClientRect()).filter(b => b.width && b.bottom > 0 && b.top < H), grid = Array.from({ length: rows + 1 }, (_, j) => Array.from({ length: cols + 1 }, (_, i) => [(i + (i && i < cols ? any(-0.36, 0.36) : 0)) * W / cols, (j + (j && j < rows ? any(-0.36, 0.36) : 0)) * H / rows]));
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]], x = Math.min(...q.map(v => v[0])), y = Math.min(...q.map(v => v[1])), w = Math.max(...q.map(v => v[0])) - x, h = Math.max(...q.map(v => v[1])) - y, el = document.createElement('canvas'), c = el.getContext('2d');
+      el.className = 'shard'; el.width = (w + PAD * 2) * k; el.height = (h + PAD * 2) * k; Object.assign(el.style, { left: `${x - PAD}px`, top: `${y - PAD}px`, width: `${w + PAD * 2}px`, height: `${h + PAD * 2}px` });
+      c.scale(k, k); c.translate(PAD - x, PAD - y); c.beginPath(); q.forEach(v => c.lineTo(...v)); c.closePath();
+      // The shadow is painted into the piece: a filter on each moving piece would cost every frame.
+      c.shadowColor = 'rgb(18 10 40 / 42%)'; c.shadowBlur = 11 * k; c.shadowOffsetY = 4 * k; c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent';
+      c.save(); c.clip(); if (page) c.drawImage(page, x * k, y * k, w * k, h * k, x, y, w, h); c.restore(); c.strokeStyle = 'rgb(111 66 207 / 30%)'; c.lineWidth = 1; c.stroke();
+      // How much of the piece is words and pictures: full pieces end in front, empty ones behind them.
+      const full = Math.min(1, marks.reduce((n, b) => n + Math.max(0, Math.min(b.right, x + w) - Math.max(b.left, x)) * Math.max(0, Math.min(b.bottom, y + h) - Math.max(b.top, y)), 0) / (w * h) * 1.6); el.style.zIndex = Math.round(full * 9); out.push({ el, x: x + w / 2 - W / 2, y: y + h / 2 - H / 2, w, h, full });
     }
-
-    const formats = {
-        t: { hour: '2-digit', minute: '2-digit' },
-        T: { hour: '2-digit', minute: '2-digit', second: '2-digit' },
-        d: { year: 'numeric', month: '2-digit', day: '2-digit' },
-        D: { year: 'numeric', month: 'long', day: 'numeric' },
-        f: { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' },
-        F: { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }
-    };
-
-    return new Intl.DateTimeFormat(locale, formats[style] || formats.f).format(date);
-}
-
-function discordMarkdownToText(value, options = {}) {
-    let text = getDiscordMarkdownSource(value).replace(/\r\n/g, '\n');
-    if (options.firstLine) {
-        text = text.split('\n').find(line => line.trim()) || '';
-    }
-
-    return text
-        .replace(/<t:(\d{1,12})(?::([tTdDfFR]))?>/g, (_, seconds, style) => {
-            const formatted = formatDiscordTimestamp(seconds, style);
-            return formatted ? ` ${formatted} ` : '';
-        })
-        .replace(/<a?:([A-Za-z0-9_]+):\d+>/g, ':$1:')
-        .replace(/<@&(\d+)>/g, '@role-$1')
-        .replace(/<@!?(\d+)>/g, '@$1')
-        .replace(/<#(\d+)>/g, '#$1')
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 ($2)')
-        .replace(/```(?:[A-Za-z0-9_-]+)?\n?([\s\S]*?)```/g, '$1')
-        .replace(/`([^`]+)`/g, '$1')
-        .replace(/\*\*([^*]+)\*\*/g, '$1')
-        .replace(/__([^_]+)__/g, '$1')
-        .replace(/~~([^~]+)~~/g, '$1')
-        .replace(/\|\|([^|]+)\|\|/g, '$1')
-        .replace(/(^|[\s([{])[*_]([^*_]+)[*_](?=[\s)\]},.!?:;]|$)/g, '$1$2')
-        .replace(/^#{1,6}\s+/gm, '')
-        .replace(/^>\s?/gm, '')
-        .replace(/\\([\\`*_{}\[\]()#+\-.!|>])/g, '$1')
-        .replace(/\s+/g, ' ')
-        .trim();
-}
-
-function connectDiscordWS() {
-    const avatarEl = document.getElementById('dc-avatar');
-    const decorationEl = document.getElementById('dc-decoration');
-    const statusDotEl = document.getElementById('dc-status');
-    const usernameEl = document.getElementById('dc-username');
-    const customStatusEl = document.getElementById('dc-custom-status');
-    const activityBox = document.getElementById('dc-activity-box');
-    const activityImg = document.getElementById('dc-activity-img');
-    const activitySmall = document.getElementById('dc-activity-small');
-    const activityName = document.getElementById('dc-activity-name');
-    const activityState = document.getElementById('dc-activity-state');
-    const activityTime = document.getElementById('dc-activity-time');
-    const guildContainer = document.getElementById('dc-guild-tag-container');
-    const guildBadgeEl = document.getElementById('dc-guild-badge');
-    const guildTextEl = document.getElementById('dc-guild-tag-text');
-
-    if (!avatarEl || !statusDotEl || !usernameEl || !customStatusEl) return;
-
-    const ws = new WebSocket(DISCORD_WS_URL);
-
-    ws.onopen = () => {
-        customStatusEl.removeAttribute('data-i18n');
-        customStatusEl.innerText = t('discord_connected');
-    };
-
-    ws.onmessage = event => {
-        try {
-            const data = JSON.parse(event.data);
-            const ame = data.ame;
-            const user = ame?.user;
-            if (!user) return;
-
-            usernameEl.removeAttribute('data-i18n');
-            usernameEl.innerText = user.username || 'nattapat2871';
-
-            const avatarFormat = user.avatar?.startsWith('a_') ? 'gif' : 'webp';
-            avatarEl.src = user.avatar
-                ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${avatarFormat}?size=1024&animated=true`
-                : `https://cdn.discordapp.com/embed/avatars/${parseInt(user.discriminator || 0, 10) % 5}.png`;
-
-            if (decorationEl) {
-                if (user.avatar_decoration_data?.asset) {
-                    decorationEl.src = `https://cdn.discordapp.com/avatar-decoration-presets/${user.avatar_decoration_data.asset}.png?size=96&passthrough=true`;
-                    decorationEl.style.display = 'block';
-                } else {
-                    decorationEl.style.display = 'none';
-                }
-            }
-
-            if (guildContainer && guildBadgeEl && guildTextEl) {
-                const guild = user.primary_guild;
-                const hasGuildInfo = Boolean(guild?.tag || guild?.badge);
-                guildContainer.style.display = hasGuildInfo ? 'inline-flex' : 'none';
-                guildTextEl.innerText = guild?.tag || '';
-
-                if (guild?.badge) {
-                    guildBadgeEl.src = `https://cdn.discordapp.com/clan-badges/${guild.identity_guild_id}/${guild.badge}.png?size=32`;
-                    guildBadgeEl.style.display = 'block';
-                } else {
-                    guildBadgeEl.style.display = 'none';
-                }
-            }
-
-            statusDotEl.className = 'discord-status-dot';
-            const status = ame.discord_status || 'offline';
-            statusDotEl.classList.add(`status-${status}`);
-            customStatusEl.removeAttribute('data-i18n');
-            const profileBioText = discordMarkdownToText(ame.user_profile?.bio, { firstLine: true });
-            customStatusEl.innerText = status === 'offline'
-                ? t('discord_currently_offline')
-                : profileBioText || t('discord_online');
-
-            const activity = (ame.activities || []).find(item => item.type !== 4);
-            if (activity && activityBox && activityImg && activityName && activityState) {
-                activityBox.style.display = 'flex';
-                activityName.removeAttribute('data-i18n');
-                activityState.removeAttribute('data-i18n');
-                activityName.innerText = discordMarkdownToText(activity.name) || t('discord_activity');
-                activityState.innerText = discordMarkdownToText(activity.state || activity.details) || t('discord_details');
-                activityImg.src = assetToDiscordUrl(activity, activity.assets?.large_image);
-
-                if (activitySmall) {
-                    if (activity.assets?.small_image) {
-                        activitySmall.src = assetToDiscordUrl(activity, activity.assets.small_image);
-                        activitySmall.style.display = 'block';
-                    } else {
-                        activitySmall.style.display = 'none';
-                    }
-                }
-
-                if (activityTime) {
-                    if (activity.timestamps?.start) {
-                        const elapsed = Math.max(0, Math.floor((Date.now() - activity.timestamps.start) / 1000 / 60));
-                        activityTime.innerText = `${elapsed} ${t('discord_mins_elapsed')}`;
-                        activityTime.style.display = 'block';
-                    } else {
-                        activityTime.style.display = 'none';
-                    }
-                }
-            } else if (activityBox) {
-                activityBox.style.display = 'none';
-            }
-        } catch (error) {
-            console.error('Error parsing Discord WS data:', error);
-        }
-    };
-
-    ws.onclose = () => {
-        customStatusEl.removeAttribute('data-i18n');
-        customStatusEl.innerText = t('discord_reconnecting');
-        statusDotEl.className = 'discord-status-dot status-offline';
-        setTimeout(connectDiscordWS, 5000);
-    };
-
-    ws.onerror = error => {
-        console.error('WebSocket Error:', error);
-    };
-}
-
-function timeAgo(dateString) {
-    if (!dateString) return t('time_unknown');
-    const updated = new Date(dateString.replace(' ', 'T'));
-    if (Number.isNaN(updated.getTime())) return t('time_unknown');
-
-    const diffMs = Date.now() - updated.getTime();
-    if (diffMs < 10_000) return t('time_just_now');
-
-    const seconds = Math.floor(diffMs / 1000);
-    const minutes = Math.floor(seconds / 60);
-    const hours = Math.floor(minutes / 60);
-    const days = Math.floor(hours / 24);
-
-    if (seconds < 60) return `${seconds} ${t('time_seconds_ago')}`;
-    if (minutes === 1) return t('time_one_minute_ago');
-    if (minutes < 60) return `${minutes} ${t('time_minutes_ago')}`;
-    if (hours === 1) return t('time_one_hour_ago');
-    if (hours < 24) return `${hours} ${t('time_hours_ago')}`;
-    if (days === 1) return t('time_one_day_ago');
-    return `${days} ${t('time_days_ago')}`;
-}
-
-function isPCOffline(dateString) {
-    if (!dateString) return true;
-    const updated = new Date(dateString.replace(' ', 'T'));
-    return Number.isNaN(updated.getTime()) || (Date.now() - updated.getTime()) > 2 * 60 * 1000;
-}
-
-function renderGpuList(gpus) {
-    const elGPU = document.getElementById('pc-gpu');
-    if (!elGPU) return;
-    elGPU.replaceChildren();
-
-    if (!Array.isArray(gpus) || gpus.length === 0) {
-        elGPU.innerText = '-';
-        return;
-    }
-
-    gpus.forEach(gpu => {
-        const span = document.createElement('span');
-        span.innerText = gpu;
-        elGPU.appendChild(span);
+    return out;
+  };
+  const LEVEL = 4600, IN = 0.1, OUT = 0.33, GONE = 0.6, FALL = 0.66;
+  const murasaki = async (first, second, at) => {
+    const box = Object.assign(document.createElement('div'), { id: 'void' }), W = innerWidth, H = innerHeight; if (box.showPopover) box.popover = 'manual'; document.body.append(box); box.showPopover?.();
+    const clip = (n, loop) => Object.assign(document.createElement('video'), { src: file(n), muted: true, playsInline: true, loop, preload: 'auto' });
+    const cut = (video, sign, words) => { const c = document.createElement('div'), b = document.createElement('b'), p = document.createElement('p'); c.className = 'cut'; b.lang = 'ja'; b.textContent = sign; p.textContent = words; c.append(video, b, p); return c; };
+    const both = clip('both.mp4', true), flick = clip('flick.mp4', false), meme = clip('meme.mp4', true); [both, flick, meme].forEach(v => v.load());
+    const rest = $$('body > :not(#void, #dot, script)'); rest.forEach(e => { e.inert = true; }); root.style.overflow = 'hidden'; dot.dataset.off = ''; $$('.orb').forEach(e => e.remove());
+    // The two balls circle each other, closer and closer, while the second name is spoken.
+    sounds[first]?.pause(); play(second); sound('purple'); const dark = box.animate([{ backgroundColor: 'transparent' }, { backgroundColor: 'rgb(5 1 12 / 82%)' }], { duration: 2000, fill: 'forwards' }), art = paint(), k = Math.min(2, Math.max(1.5, devicePixelRatio), Math.sqrt(6e6 / W / H)), shot = photo(W, H, k).catch(() => null); box.append(art.cv);
+    const sx = (at.x - W / 2) / H, sy = (H / 2 - at.y) / H, start = Math.hypot(sx, sy), turn = Math.atan2(sy, sx), far = Math.min(0.34, W / H * 0.32), r = Math.min(0.095, W / H * 0.15);
+    await run(2600, (p, ms) => { const d = (start + (far - start) * Math.min(1, p * 3)) * (1 - p ** 3), a = turn + p ** 2 * 17, z = i => 1 + 0.35 * Math.sin(a + i) * (1 - p); art.draw(ms, [[second, Math.cos(a) * d, Math.sin(a) * d, r * z(0), p], [first, -Math.cos(a) * d, -Math.sin(a) * d, r * z(3.14) * Math.min(1, p * 4), p]], 0, p ** 2); });
+    play('purple'); const one = cut(both, '虚式', say('อาโอะ + อากะ', 'Ao + Aka')); box.append(one); both.play().catch(() => {});
+    // The pieces are laid out behind the picture, so the break itself starts without a wait.
+    const back = document.createElement('div'), front = document.createElement('div'); back.className = front.className = 'depth'; const began = performance.now(), page = (await shot)?.(); await wait(60); const pieces = shatter(W, H, k, page); pieces.forEach((s, i) => (i % 3 ? back : front).append(s.el)); art.cv.before(back); art.cv.after(front); await wait(Math.max(200, 1250 - performance.now() + began));
+    const two = cut(flick, '茈', say('มุราซากิ', 'Murasaki')); one.replaceWith(two); flick.play().catch(() => {}); await wait(1050);
+    rest.forEach(e => { e.style.display = 'none'; }); dark.cancel(); box.classList.add('deep'); two.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5 }], { duration: 260, fill: 'forwards', easing: 'ease-in' }).onfinish = () => two.remove();
+    pieces.forEach(s => s.el.animate(fly(s, W, H), { duration: LEVEL, fill: 'both' }));
+    box.animate(Array.from({ length: 40 }, (_, i) => { const k = i > 3 && i < 26 ? 10 : 0; return { translate: `${any(-k, k)}px ${any(-k, k)}px` }; }), { duration: LEVEL * GONE });
+    const flash = document.createElement('div'); flash.className = 'flash'; box.append(flash); flash.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: GONE + 0.02 }, { opacity: 1, offset: FALL - 0.01 }, { opacity: 1, offset: FALL + 0.02 }, { opacity: 0, offset: 0.8 }, { opacity: 0, offset: 1 }], { duration: LEVEL, fill: 'both' });
+    const big = Math.min(0.2, W / H * 0.32), ease = x => 1 - (1 - x) ** 3; let fallen = false;
+    await run(LEVEL, (p, ms) => {
+      const size = p < IN ? 0.012 + 0.06 * (p / IN) ** 3 : p < OUT ? 0.072 + (big - 0.072) * ease((p - IN) / (OUT - IN)) : p < GONE ? big * (1 + 0.22 * ((p - OUT) / (GONE - OUT)) ** 2 + 0.02 * Math.sin(ms / 28)) : p < FALL ? big * 1.22 * Math.max(0, 1 - ((p - GONE) / (FALL - GONE - 0.015)) ** 2) : 0;
+      const boom = p > IN && p < 0.36 ? (p - IN) * 6 : p > FALL - 0.02 ? (p - FALL + 0.02) * 7 : 0; art.draw(ms, [['purple', 0, 0, size, Math.min(1, p / IN)]], boom, p > OUT && p < FALL ? 1.3 : p < IN ? p / IN : 0);
+      if (p > FALL && !fallen) { fallen = true; box.classList.replace('deep', 'ruined'); ruin(box, meme); }
     });
+    art.cv.remove();
+  };
+  // One piece: it cracks, flies at the visitor, is swallowed by the ball, then falls to the ground with its bit of the page face up.
+  const fly = ({ x, y, w, full }, W, H) => {
+    const spin = [any(-260, 260), any(-260, 260), any(-200, 200)], push = any(0.9, 1.7), ox = x * push + any(-60, 60), oy = y * push + any(-60, 60), oz = any(60, 640), a0 = Math.atan2(oy, ox), r0 = Math.hypot(ox, oy), row = full > 0.12 ? any(0.3, 1) : any(0, 0.45), gx = any(-0.54, 0.54) * W * (0.72 + row * 0.4), gy = H * (0.17 + row * 0.27), up = full > 0.12 && Math.random() < 0.75, size = (full > 0.12 ? 0.85 + row * 0.35 : 0.5) * Math.min(1.25, 230 / w), hit = any(FALL + 0.08, 0.95);
+    const pose = (tx, ty, tz, rx, ry, rz, s) => `translate3d(${tx}px, ${ty}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`, end = [up ? any(16, 42) : any(58, 72), up ? any(-20, 20) : 0, up ? any(-18, 18) : any(-32, 32)];
+    const away = Array.from({ length: 9 }, (_, i) => { const f = (i + 1) / 9, a = a0 + f ** 1.4 * 4.4, r = r0 * (1 - f ** 1.7); return { offset: OUT + (GONE - OUT) * f, transform: pose(Math.cos(a) * r - x, Math.sin(a) * r - y, oz * (1 - f), spin[0] * (1 + f), spin[1] * (1 + f), spin[2] * (1 + f), Math.max(0.01, 1 - f ** 1.6)) }; });
+    return [{ offset: 0, transform: pose(0, 0, 0, 0, 0, 0, 1) }, { offset: IN * 0.9, transform: pose(x * 0.035, y * 0.035, any(0, 50), any(-7, 7), any(-7, 7), any(-3, 3), 1), easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)' }, { offset: OUT, transform: pose(ox - x, oy - y, oz, ...spin, 1) }, ...away,
+      { offset: FALL, transform: pose(gx - x, -H * any(0.7, 1.3) - y, 0, end[0] + any(-240, 240), end[1] + any(-200, 200), end[2] + any(-160, 160), size), easing: 'cubic-bezier(0.45, 0, 0.9, 0.55)' }, { offset: hit, transform: pose(gx - x, gy - y, 0, ...end, size), easing: 'ease-out' }, { offset: Math.min(0.975, hit + 0.02), transform: pose(gx - x, gy - y - 14, 0, end[0] - 7, end[1], end[2] + 2, size), easing: 'ease-in' }, { offset: 1, transform: pose(gx - x, gy - y, 0, ...end, size) }];
+  };
+  const ruin = (box, meme) => {
+    const r = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p'), b = document.createElement('button'); r.className = 'ruin'; r.setAttribute('role', 'alert');
+    h.textContent = say('เว็บไซต์ถูกทำลายแล้ว', 'The website has been destroyed'); p.className = 'soft'; p.textContent = say('รีเฟรชหน้าเว็บเพื่อให้ทุกอย่างกลับมาเหมือนเดิม', 'Refresh the page to bring everything back.'); b.className = 'pill pill-ink'; b.type = 'button'; b.textContent = say('รีเฟรช', 'Refresh'); b.addEventListener('click', () => location.reload());
+    r.append(meme, h, p, b); box.append(r); meme.play().catch(() => {}); r.animate([{ opacity: 0, translate: '0 1.5rem' }, { opacity: 1, translate: 'none' }], { duration: 900, delay: 900, fill: 'both', easing: 'ease-out' }); b.focus({ preventScroll: true });
+    dot.dataset.aura = 'purple'; if (dot.matches(':popover-open')) { dot.hidePopover(); dot.showPopover(); }
+  };
+  next(any(5000, 9000));
 }
-
-function renderDisks(disks) {
-    const container = document.getElementById('pc-disk-container');
-    if (!container) return;
-    container.replaceChildren();
-
-    if (!Array.isArray(disks) || disks.length === 0) return;
-
-    disks.forEach(disk => {
-        const group = document.createElement('div');
-        group.className = 'stat-group disk-item';
-
-        const row = document.createElement('div');
-        row.className = 'stat-row';
-
-        const label = document.createElement('span');
-        label.className = 'stat-label';
-        label.innerHTML = '<i class="fa-solid fa-hard-drive"></i>';
-        label.append(` ${disk.device || t('stats_disk')}`);
-
-        const value = document.createElement('span');
-        value.className = 'stat-value long-text';
-        value.innerText = `${disk.percent ?? 0}% ${t('stats_free')}: ${disk.free || '-'} ${t('stats_total')}: ${disk.total || '-'}`;
-
-        const track = document.createElement('div');
-        track.className = 'progress-track';
-
-        const fill = document.createElement('div');
-        fill.className = 'progress-fill';
-        fill.style.width = `${Math.min(100, Math.max(0, Number(disk.percent) || 0))}%`;
-        if (Number(disk.percent) > 90) fill.style.backgroundColor = '#ff4757';
-
-        track.appendChild(fill);
-        row.append(label, value);
-        group.append(row, track);
-        container.appendChild(group);
-    });
-}
-
-async function fetchComputerStats() {
-    const widget = document.getElementById('computer-stats-card');
-    if (!widget) return;
-
-    try {
-        const response = await fetch(`${API_BASE}/api/view-stats/nattapat2871`);
-        if (!response.ok) throw new Error('Stats API Error');
-
-        const rawData = await response.json();
-        const machineData = Object.values(rawData)[0];
-        if (!machineData?.data) throw new Error('Invalid Data');
-
-        const data = machineData.data;
-        const lastUpdated = machineData.last_updated;
-        const offline = isPCOffline(lastUpdated);
-        const relativeTime = timeAgo(lastUpdated);
-
-        widget.style.display = 'flex';
-        widget.classList.toggle('pc-offline', offline);
-        widget.classList.toggle('pc-online', !offline);
-
-        const hostnameEl = document.getElementById('pc-hostname');
-        const osEl = document.getElementById('pc-os');
-        hostnameEl.removeAttribute('data-i18n');
-        osEl.removeAttribute('data-i18n');
-        hostnameEl.innerText = data.computer_detail?.hostname || t('stats_unknown_host');
-        osEl.innerText = data.computer_detail?.os || t('stats_unknown_os');
-        document.getElementById('pc-cpu').innerText = Array.isArray(data.cpu) && data.cpu[0] ? data.cpu[0].split('@')[0].trim() : '-';
-        renderGpuList(data.gpu);
-
-        if (data.ram) {
-            const ramPercent = Math.min(100, Math.max(0, Number(data.ram.percent_used) || 0));
-            const ramText = document.getElementById('pc-ram-text');
-            const ramBar = document.getElementById('pc-ram-bar');
-            ramText.innerText = `${ramPercent}% ${t('stats_free')}: ${data.ram.available || '-'} ${t('stats_total')}: ${data.ram.total || '-'}`;
-            ramText.classList.add('long-text');
-            ramBar.style.width = `${ramPercent}%`;
-            ramBar.style.backgroundColor = ramPercent > 85 ? '#ff4757' : '';
-        }
-
-        renderDisks(data.disks);
-
-        if (data.network) {
-            document.getElementById('pc-ping').innerHTML = `<i class="fa-solid fa-stopwatch"></i> Ping ${data.network.ping_ms ?? '-'} ms`;
-            document.getElementById('net-in').innerText = `${Number(data.network.speed_in_mbps || 0).toFixed(2)} Mbps`;
-            document.getElementById('net-out').innerText = `${Number(data.network.speed_out_mbps || 0).toFixed(2)} Mbps`;
-        }
-
-        const updated = document.getElementById('pc-updated');
-        updated.removeAttribute('data-i18n');
-        updated.classList.toggle('status-offline-text', offline);
-        updated.classList.toggle('status-online-text', !offline);
-        updated.innerHTML = offline
-            ? `<i class="fa-solid fa-power-off"></i> ${t('stats_offline')} - ${relativeTime}`
-            : `<i class="fa-solid fa-circle" style="font-size: 0.5rem; vertical-align: middle;"></i> ${t('stats_online')} - ${t('stats_updated')} ${relativeTime}`;
-    } catch (error) {
-        console.error('Error fetching PC stats:', error);
-        widget.style.display = 'flex';
-        widget.classList.add('pc-offline');
-        widget.classList.remove('pc-online');
-        const hostname = document.getElementById('pc-hostname');
-        const os = document.getElementById('pc-os');
-        const updated = document.getElementById('pc-updated');
-        if (hostname) {
-            hostname.removeAttribute('data-i18n');
-            hostname.innerText = t('stats_system_offline');
-        }
-        if (os) {
-            os.removeAttribute('data-i18n');
-            os.innerText = t('stats_cannot_connect_api');
-        }
-        if (updated) {
-            updated.removeAttribute('data-i18n');
-            updated.innerHTML = `<i class="fa-solid fa-power-off"></i> ${t('stats_offline_cannot_connect')}`;
-            updated.classList.add('status-offline-text');
-            updated.classList.remove('status-online-text');
-        }
-    }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const statusLink = document.getElementById('status-link');
-    if (statusLink) statusLink.href = STATUS_PAGE_URL;
-
-    initPageTabs();
-    updateTranslations();
-    fetchSystemStatus();
-    setInterval(fetchSystemStatus, 60000);
-
-    initStatsSystem();
-    connectDiscordWS();
-
-    fetchComputerStats();
-    setInterval(fetchComputerStats, 10000);
-});
+setLang(root.lang);

@@ -1,0 +1,14 @@
+#music-toggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1000; 
+}
+
+#music-toggle:focus {
+    outline: none;
+}
