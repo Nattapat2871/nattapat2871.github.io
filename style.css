@@ -79,11 +79,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* Hero */
 .hero { position: relative; min-height: min(100svh, 62rem); display: flex; overflow: clip; }
-.hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero > canvas { position: absolute; inset: 0 0 auto; width: 100%; height: 74%; pointer-events: none; }
 .hero-in { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 6rem 0 5.75rem; }
 .js .enter { animation: enter 1.1s var(--out) calc(var(--e) * 110ms + 150ms) both; }
 @keyframes enter { from { transform: translateY(0.9rem); opacity: 0; filter: blur(12px); } }
 h1 { font-size: min((100vw - 2.5rem) / 5.74, 14.1rem); line-height: 1; letter-spacing: -0.055em; margin-left: -0.05em; white-space: nowrap; }
+/* Letters of the name: the violet sheet lies under the black one and is only there while that one is lifted. */
+.hero h1 i { position: relative; display: inline-block; font-style: normal; cursor: pointer; }
+.hero h1 i::before { content: attr(data-l); position: absolute; inset: 0; color: var(--iris); opacity: min(1, var(--up, 0) * 5); transform: rotate(calc(var(--up, 0) * -3deg)); transform-origin: 50% 84%; }
+.hero h1 b { position: relative; display: inline-block; font-weight: inherit; transform-origin: 50% 84%; will-change: transform; }
 .portrait { position: relative; align-self: flex-end; width: clamp(9.5rem, 17vw, 16rem); aspect-ratio: 4 / 5; margin: 0 clamp(0.5rem, 9vw, 9rem) -1.6vw 0; }
 .portrait { padding: 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .portrait[data-held] { cursor: grabbing; }
@@ -182,11 +186,11 @@ dialog[open] { animation: rise 0.5s var(--out); }
 
 /* The second sheet slides over the hero. */
 .js .opening .hero { position: sticky; top: 0; }
-.over { position: relative; z-index: 1; min-height: 100svh; border-radius: 2.5rem 2.5rem 0 0; background: var(--paper); box-shadow: 0 -18px 50px rgb(var(--shade) / calc(9% * var(--deepen))); }
+.over { position: relative; min-height: 100svh; border-radius: 2.5rem 2.5rem 0 0; background: var(--paper); box-shadow: 0 -18px 50px rgb(var(--shade) / calc(9% * var(--deepen))); }
 
 /* Every product on two strips that pass each other */
-.reel { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; display: grid; gap: 1.25rem; margin-top: 7rem; padding-block: 3.5rem; overflow: clip; }
-.reel > div { display: flex; gap: 1.25rem; width: max-content; transform: rotate(-2.5deg) skewX(calc(var(--v, 0) * -14deg)) translateX(var(--x, 0px)); transform-origin: 50vw 50%; }
+.reel { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; display: grid; gap: 1.25rem; margin-top: 7rem; padding-block: 5.5rem; overflow: clip; perspective: 1500px; perspective-origin: 50% 50%; }
+.reel > div { display: flex; gap: 1.25rem; width: max-content; transform-style: preserve-3d; transform: rotate(-2.5deg) skewX(calc(var(--v, 0) * -14deg)) translateX(var(--x, 0px)); transform-origin: 50vw 50%; }
 .reel[data-held] { cursor: grabbing; }
 .reel button { position: relative; flex: none; padding: 0; cursor: inherit; transition: translate 0.45s var(--out); }
 .reel button:hover { translate: 0 -0.6rem; }
@@ -197,11 +201,12 @@ dialog[open] { animation: rise 0.5s var(--out); }
 
 /* About: a name card on a cord */
 .about { display: grid; gap: 3rem; }
-.hang { --cord: 8rem; position: relative; justify-self: center; width: 17rem; height: 33rem; }
+/* Above everything in the page (text, folded paper, counters); under the header, tooltips and windows. */
+.hang { --cord: 8rem; position: relative; z-index: 35; pointer-events: none; justify-self: center; width: 17rem; height: 33rem; }
 .peg { position: absolute; z-index: 1; left: 50%; top: -0.35rem; width: 4.2rem; height: 0.8rem; margin-left: -2.1rem; border-radius: 99px; background: var(--ink); }
 .cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--iris); stroke-width: 7; stroke-linecap: round; pointer-events: none; }
 .cord path:first-child { stroke: var(--petal); }
-.card { position: absolute; left: 0; top: 0; display: block; width: 17rem; height: 24.5rem; padding: 0; perspective: 1100px; transform-origin: 50% 0; transform: translateY(var(--cord)); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.card { position: absolute; left: 0; top: 0; display: block; width: 17rem; height: 24.5rem; padding: 0; perspective: 1100px; transform-origin: 50% 0; transform: translateY(var(--cord)); pointer-events: auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .card:focus-visible { border-radius: 1.5rem; }
 .card[data-held] { cursor: grabbing; }
 .card-in { position: absolute; inset: 0; transform-style: preserve-3d; }
@@ -242,6 +247,17 @@ dialog[open] { animation: rise 0.5s var(--out); }
 .album-nav span { min-width: 10rem; text-align: center; }
 
 #copy { display: flex; margin-top: 1rem; }
+/* Folded paper: the picture is drawn on #fold, over the page; the .ori boxes are its places and what the hand takes hold of. */
+#fold, #wing { position: absolute; z-index: 24; left: 0; top: 0; width: 8px; height: 8px; pointer-events: none; }
+#wing { position: fixed; width: min(27rem, 90vw); height: min(27rem, 90vw); }
+.sect, .split, .entry { position: relative; }
+.ori { position: absolute; z-index: 25; right: 0; top: 6.2rem; width: clamp(6rem, 13vw, 12rem); aspect-ratio: 1; border-radius: 99px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+html:not(.js) .ori { display: none; }
+#about .ori { top: 3.5rem; }
+.split .ori { top: -5.5rem; }
+.path .ori { top: -0.5rem; }
+.entry .ori { top: 0.4rem; width: 4.6rem; }
+.id-facts > div, .matrix > div { transform-origin: 50% 0; }
 #fx { position: fixed; z-index: 70; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .mark { cursor: pointer; }
 .corner { display: none; }
@@ -330,6 +346,9 @@ dt { font-weight: 500; }
 .see:hover { color: var(--ink); }
 .see .i { rotate: -45deg; }
 .path .soft { overflow-wrap: anywhere; }
+/* Pictures that lean toward the pointer; script.js sets the two angles. */
+.past, .lead-shot { perspective: 900px; }
+.past img, .lead-page { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 /* The older sites: a small print beside the line, the large one in a window. */
 .past { justify-self: start; width: min(100%, 17rem); margin-bottom: 0.9rem; padding: 0; border: 1px solid var(--rule); border-radius: 0.9rem; overflow: clip; transition: rotate 0.45s var(--out), box-shadow 0.45s; }
 .past:hover, .past:focus-visible { rotate: -1.5deg; box-shadow: 0 18px 40px rgb(var(--shade) / calc(14% * var(--deepen))); }
@@ -345,7 +364,7 @@ dt { font-weight: 500; }
 .on .node { transform: rotateY(180deg); border-color: var(--iris); background: var(--iris); }
 .note { color: var(--soft); font-size: 0.95rem; }
 .entries { margin-top: 5rem; }
-.entry { display: grid; gap: 0.9rem; padding: 2.25rem 0; border-top: 1px solid var(--rule); }
+.entry { transform-origin: 50% 0; display: grid; gap: 0.9rem; padding: 2.25rem 0; border-top: 1px solid var(--rule); }
 .entry h3 { font-size: 1.5rem; font-weight: 450; }
 .entry p + p, .lift + ul { margin-top: 0.9rem; }
 .entry > div { max-width: 48rem; }
@@ -504,6 +523,9 @@ footer { margin-top: 8rem; overflow: clip; }
   .desk { min-height: 48rem; }
   .matrix { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; }
   .path > li { grid-template-columns: 14rem 1fr; padding-bottom: 4.5rem; }
+  .path .ori { top: 5rem; }
+  .entry .ori { right: auto; left: 0; top: 6.5rem; width: 12rem; }
+  #contact .ori { top: 9rem; width: 24vw; max-width: 22rem; }
   .year { position: sticky; top: 6.5rem; align-self: start; }
   .path > li > div { margin-top: 0.6rem; }
   .entry { grid-template-columns: 1fr 2fr; gap: 3rem; padding: 2.75rem 0; }

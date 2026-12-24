@@ -40,8 +40,8 @@ lamp.addEventListener('click', () => {
 });
 // What the canvases paint with; everything else takes its colours from style.css.
 const PAINT = {
-  light: { sheets: ['#a56eff', '#c4a5fb', '#8a63dd', '#d9c7fb', '#6f42cf', '#c4a5fb'], line: 'rgb(255 255 255 / 75%)', tile: '#121317', bed: '#e6dafc', back: '#f4effe', piece: '#fff', edge: 'rgb(111 66 207 / 30%)' },
-  dark: { sheets: ['#8f63e6', '#6c52ab', '#7a55cc', '#54418a', '#a98bf5', '#6c52ab'], line: 'rgb(255 255 255 / 55%)', tile: '#d6d3e2', bed: '#38295f', back: '#38295f', piece: '#181128', edge: 'rgb(189 159 255 / 65%)' },
+  light: { sheets: ['#a56eff', '#c4a5fb', '#8a63dd', '#d9c7fb', '#6f42cf', '#c4a5fb'], line: 'rgb(255 255 255 / 75%)', tile: '#121317', bed: '#e6dafc', back: '#f4effe', leaf: '#f4effe', piece: '#fff', edge: 'rgb(111 66 207 / 30%)' },
+  dark: { sheets: ['#8f63e6', '#6c52ab', '#7a55cc', '#54418a', '#a98bf5', '#6c52ab'], line: 'rgb(255 255 255 / 55%)', tile: '#d6d3e2', bed: '#38295f', back: '#38295f', leaf: '#cdbdf3', piece: '#181128', edge: 'rgb(189 159 255 / 65%)' },
 };
 const ink = () => PAINT[isDark() ? 'dark' : 'light'];
 
@@ -77,6 +77,9 @@ const swayers = [];
     ...all('.face', { transform: 'perspective(500px) rotateY(-100deg) scale(0.7)' }, null, ['in', 0.4], ['on', 0.26]),
     ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: 'var(--word)' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
     ...steps('.path .chip, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
+    ...all('.entry', { transform: 'perspective(1100px) rotateX(-64deg)', opacity: 0.1 }, null, ['in', 0], ['on', 0.24]),
+    ...steps('.id-facts > div, .matrix > div', { transform: 'perspective(700px) rotateX(-80deg)', opacity: 0 }, ['in', 0], ['on', 0.12], 0.02),
+    ...all('.past', { transform: 'perspective(800px) rotateY(-62deg) scale(0.86)' }, null, ['in', 0], ['on', 0.24]),
     // The big number is uncovered by the end of the page.
     ...all('.mark', { transform: 'translateY(-48%)' }, null, ['in', 0], ['in', 1], 'footer'),
   ].map(([el, first, last, start, end, on]) => { const run = el.animate([{ ...first, offset: 0 }, ...(last ? [{ ...last, offset: 1 }] : [])], { duration: 1000, fill: 'both' }); run.pause(); return { el: on ? $(on) : el, run, start, end }; });
@@ -129,62 +132,167 @@ function field(canvas, frame) {
   host.addEventListener('pointerleave', () => { pointer = null; });
 }
 
-/* Hero: small sheets drift around the middle, turning over slowly; the pointer only leans them. */
+/* Paper in 3D. One unit is one pixel at depth 0, so a thing can be pinned to a place on the page and still have real depth.
+   Every folded shape is made of the same square sheet: [point: [u, v on the sheet, x, y, z folded], ...] and its faces. y goes down, z toward the reader.
+   Any shape can open into the flat sheet and close into another one. */
+const FOLDS = (() => {
+  const both = (pts, faces) => { // The far half is the near half in a mirror.
+    const p = { ...pts }, f = [...faces]; for (const [k, [u, v, x, y, z]] of Object.entries(pts)) p[`${k}'`] = [u, -v, x, y, -z];
+    for (const t of faces) f.push([...t].reverse().map(k => `${k}'`)); return [p, f];
+  };
+  // A round shape: a ring of [x, y] with one point in front and one behind; both layers open to the same sheet.
+  const puffy = (ring, front, back) => {
+    const p = { a: [0, 0, ...front], b: [0, 0, ...back] }, f = [], n = ring.length;
+    ring.forEach(([x, y], i) => { const turn = i / n * 8 - 2, a = (Math.abs(turn - Math.round(turn)) < 0.21 && Math.round(turn) % 2 ? Math.round(turn) : turn) * Math.PI / 4, m = 0.5 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))); p[i] = [Math.cos(a) * m, Math.sin(a) * m, x, y, 0]; f.push(['a', i, (i + 1) % n], ['b', (i + 1) % n, i]); });
+    return [p, f];
+  };
+  const shapes = {
+    plane: both({ N: [0.5, 0, 1, 0, 0], B: [-0.5, 0, -0.85, 0.36, 0], A: [-0.5, 0.14, -0.9, -0.02, 0.07], W: [-0.5, 0.5, -0.95, -0.1, 0.78], C: [0.5, 0.5, -0.3, 0.05, 0.16] }, [['N', 'B', 'A'], ['N', 'A', 'W'], ['N', 'W', 'C']]),
+    crane: both({ O: [0, 0, 0, -0.2, 0], N: [0.17, 0.17, 0.3, -0.02, 0], H: [0.36, 0.36, 0.72, -0.86, 0], K: [0.5, 0.5, 1.04, -0.64, 0], T: [-0.5, -0.5, -1.02, -0.72, 0], R: [-0.17, -0.17, -0.3, 0, 0], E: [0, 0.5, 0.2, 0.36, 0.05], G: [0.32, 0.5, 0.74, -0.68, 0.035], F: [-0.5, 0, -0.2, 0.36, 0.05], W: [-0.5, 0.5, 0.02, -0.52, 1.12], Q: [-0.12, 0.12, 0, -0.06, 0.13] }, []),
+    boat: both({ P: [-0.5, 0.5, -1.05, -0.12, 0], F: [0, 0.5, 0, 0.06, 0.42], S: [0.5, 0.5, 1.05, -0.12, 0], J: [-0.5, 0.17, -0.52, 0.46, 0.1], K: [0.5, 0.17, 0.52, 0.46, 0.1], M: [0, 0.17, 0, 0.5, 0.2], T: [0, 0, 0, -0.86, 0], L: [-0.5, 0, -0.3, 0.1, 0], R: [0.5, 0, 0.3, 0.1, 0] }, [['P', 'J', 'F'], ['F', 'J', 'M'], ['F', 'M', 'K'], ['F', 'K', 'S'], ['J', 'T', 'M'], ['M', 'T', 'K'], ['J', 'L', 'T'], ['K', 'T', 'R']]),
+    star: puffy(Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2 - Math.PI / 2, r = i % 2 ? 0.46 : 1; return [Math.cos(a) * r, Math.sin(a) * r]; }), [0, 0, 0.36], [0, 0, -0.36]),
+  };
+  // The crane is folded along the diagonal, so its mirror swaps u and v.
+  { const [p] = shapes.crane, half = ['O', 'N', 'H', 'K', 'T', 'R', 'E', 'G', 'F', 'W', 'Q'], q = {}; half.forEach(k => { q[k] = p[k]; const [u, v, x, y, z] = p[k]; q[`${k}'`] = [v, u, x, y, -z]; });
+    const f = [['O', 'Q', 'N'], ['Q', 'E', 'N'], ['N', 'E', 'G'], ['N', 'G', 'H'], ['H', 'G', 'K'], ['O', 'R', 'Q'], ['R', 'F', 'Q'], ['R', 'T', 'F'], ['Q', 'F', 'W'], ['Q', 'W', 'E']]; shapes.crane = [q, [...f, ...f.map(t => [...t].reverse().map(k => `${k}'`))]]; }
+  // The windmill: four corners come to the middle, each vane shows both sides of the paper.
+  { const p = { C: [0, 0, 0, 0, 0] }, f = []; for (let i = 0; i < 4; i++) { const c = Math.cos(i * Math.PI / 2), s = Math.sin(i * Math.PI / 2), put = (k, u, v, x, y, z) => { p[k + i] = [u * c - v * s, u * s + v * c, x * c - y * s, x * s + y * c, z]; };
+    put('c', 0.5, -0.5, 0.98, -0.98, -0.02); put('m', 0.5, 0, 0.98, 0.06, 0.2); put('d', 0.25, 0.25, 0.5, 0.5, 0.3); put('e', 0.5, 0.5, 0.02, 0.02, 0.22); f.push([`c${i}`, `m${i}`, 'C'], [`m${i}`, `d${i}`, 'C'], [`m${i}`, `e${i}`, `d${i}`]); } shapes.mill = [p, f]; }
+  // The fox: ears, cheeks and a nose that comes forward.
+  { const p = { F: [0, -0.24, 0, -0.28, 0.32], N: [0, 0.5, 0, 0.86, 0.52], M: [0, -0.5, 0, -0.1, -0.06], X: [0, 0.12, 0, 0.16, 0.44] }, f = [];
+    for (const [k, s] of [['r', 1], ['l', -1]]) { Object.assign(p, { [`e${k}`]: [0.5 * s, -0.5, 0.68 * s, -1.08, 0.04], [`i${k}`]: [0.2 * s, -0.34, 0.2 * s, -0.38, 0.2], [`j${k}`]: [0.5 * s, -0.2, 0.76 * s, -0.24, -0.02], [`c${k}`]: [0.5 * s, 0.1, 0.98 * s, 0.16, -0.14], [`b${k}`]: [0.5 * s, 0.5, 0.36 * s, 0.6, 0.14] });
+      const t = [['M', 'F', `i${k}`], ['M', `i${k}`, `e${k}`], [`e${k}`, `i${k}`, `j${k}`], ['F', 'X', `i${k}`], [`i${k}`, 'X', `j${k}`], [`j${k}`, 'X', `c${k}`], ['X', `b${k}`, `c${k}`], ['X', 'N', `b${k}`]]; f.push(...(s > 0 ? t : t.map(x => [...x].reverse()))); }
+    shapes.fox = [p, f]; }
+  const out = {};
+  for (const [name, [p, faces]] of Object.entries(shapes)) out[name] = new Float32Array(faces.flatMap(t => t.flatMap(k => p[k])));
+  // A sheet with enough lines across to bend; its folded state is a small tube, for what is rolled up.
+  const g = []; for (let i = 0; i < 10; i++) for (let j = 0; j < 6; j++) { const q = (a, b) => [a / 10 - 0.5, b / 6 - 0.5, 0, 0, 0]; g.push(...q(i, j), ...q(i + 1, j + 1), ...q(i + 1, j), ...q(i, j), ...q(i, j + 1), ...q(i + 1, j + 1)); }
+  out.sheet = new Float32Array(g); return out;
+})();
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+// Turns: first around the thing's own length (x), then up and down (z), then left and right (y), last in the plane of the page.
+const pose = (x, z, y, w = 0, above = 0) => { const m = (a, b) => Array.from({ length: 9 }, (_, i) => a[i % 3] * b[3 * (i / 3 | 0)] + a[i % 3 + 3] * b[3 * (i / 3 | 0) + 1] + a[i % 3 + 6] * b[3 * (i / 3 | 0) + 2]), c = Math.cos, s = Math.sin;
+  return m(m([1, 0, 0, 0, c(above), -s(above), 0, s(above), c(above)], [c(w), s(w), 0, -s(w), c(w), 0, 0, 0, 1]), m([c(y), 0, -s(y), 0, 1, 0, s(y), 0, c(y)], m([c(z), s(z), 0, -s(z), c(z), 0, 0, 0, 1], [1, 0, 0, 0, c(x), s(x), 0, -s(x), c(x)]))); };
+function press(canvas, shadows) {
+  const g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power' }); if (!g) return null;
+  const program = (vs, fs, names) => { const p = g.createProgram(); for (const [k, s] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]]) { const x = g.createShader(k); g.shaderSource(x, `#version 300 es\nprecision highp float;\n${s}`); g.compileShader(x); g.attachShader(p, x); } g.bindAttribLocation(p, 0, 'f'); g.bindAttribLocation(p, 1, 'o'); g.linkProgram(p); const u = { p }; for (const n of names.split(' ')) u[n] = g.getUniformLocation(p, n); return u; };
+  const S = program(`in vec2 f; in vec3 o; uniform mat3 M; uniform vec3 at; uniform vec2 win, eye, size, sway; uniform float scale, fold, flap, lay; out vec3 v, bent;
+void main(){ vec3 flat3 = vec3(f * size, 0.); float wave = f.x * 4. + f.y * 3.; flat3.z = (sway.x * (4. * f.x * f.x - .33) + sway.y * sin(wave)) * size.x * .5;
+  bent = M * vec3(-(sway.x * 8. * f.x + sway.y * 4. * cos(wave)) * .5, -sway.y * 3. * cos(wave) * .5 * size.x / size.y, 1);
+  vec3 p = mix(flat3, o, fold); p.y -= flap * fold * abs(o.z); p = M * (p * scale) + at;
+  if (lay > 0.) { float h = max(0., p.z + lay); p = vec3(p.xy + vec2(.2, .62) * h, 0.); }
+  v = p; float w = (1500. - p.z) / 1500.; gl_Position = vec4((eye * w + p.xy - eye - win * .5 * w) / (win * .5) * vec2(1, -1), -p.z / 4000. * w, w); }`,
+  `in vec3 v, bent; uniform float fold; uniform vec3 A, B; uniform float alpha, night, lay; out vec4 c;
+void main(){ if (lay > 0.) { c = vec4(1); return; }
+  vec3 n = normalize(fold > 0. ? cross(dFdx(v), dFdy(v)) : bent); n *= n.z < 0. ? -1. : 1.; vec3 L = normalize(vec3(-.5, -.8, .75)); float l = dot(n, L) * .5 + .5, s = pow(max(dot(n, normalize(L + vec3(0, 0, 1))), 0.), 40.);
+  vec3 k = gl_FrontFacing ? A : B;
+  k = mix(k * mix(vec3(.62, .55, .8), vec3(.42, .38, .6), night), k, smoothstep(.35, .95, l)) + s * mix(.1, .05, night); c = vec4(k, 1) * alpha; }`, 'M at win eye size sway scale fold flap lay A B alpha night');
+  // Shadows: every thing flattened onto the page in a small picture, made soft twice, then laid under the things.
+  const Q = shadows && program('in vec2 f; out vec2 uv; void main(){ uv = f + .5; gl_Position = vec4(f * 2., 0, 1); }', `in vec2 uv; uniform sampler2D pic; uniform vec2 step2; uniform vec4 tint; out vec4 c;
+void main(){ float a = 0.; for (int i = -4; i <= 4; i++) a += texture(pic, uv + step2 * float(i)).a * (5. - abs(float(i))) / 25.; c = tint * a; }`, 'pic step2 tint');
+  const buffers = {}, mesh = name => buffers[name] ??= (() => { const a = g.createVertexArray(), b = g.createBuffer(), d = FOLDS[name] ?? new Float32Array([-0.5, -0.5, 1.5, -0.5, -0.5, 1.5]); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW); const wide = FOLDS[name] ? 20 : 8; g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 2, g.FLOAT, false, wide, 0); if (FOLDS[name]) { g.enableVertexAttribArray(1); g.vertexAttribPointer(1, 3, g.FLOAT, false, wide, 8); } return [a, d.length / (wide / 4)]; })();
+  const texture = (w, h) => { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); if (w) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); return t; };
+  let W = 0, H = 0, ox = 0, oy = 0, ratio = Math.min(devicePixelRatio, 2), soft = [], slow = 0, n = 0;
+  const fit = () => {
+    W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.max(1, W * ratio); canvas.height = Math.max(1, H * ratio);
+    if (shadows) { soft.forEach(s => { g.deleteTexture(s.t); g.deleteFramebuffer(s.f); }); soft = [0, 1].map(() => { const t = texture(Math.ceil(W / 4) || 1, Math.ceil(H / 4) || 1), f = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, f); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, t, 0); return { t, f }; }); g.bindFramebuffer(g.FRAMEBUFFER, null); }
+  };
+  new ResizeObserver(fit).observe(canvas); fit();
+  const put = (things, lay) => { for (const t of things) { if (lay && t.quiet) continue; const [a, count] = mesh(t.shape); g.bindVertexArray(a); g.uniformMatrix3fv(S.M, false, t.turn); g.uniform3f(S.at, t.x - ox, t.y - oy, t.z ?? 0); g.uniform2f(S.size, ...(t.size ?? [1.5, 1.5])); g.uniform2f(S.sway, ...(t.sway ?? [0, 0])); g.uniform1f(S.scale, t.scale); g.uniform1f(S.fold, t.fold ?? 0); g.uniform1f(S.flap, t.flap ?? 0); if (!lay) { g.uniform3fv(S.A, t.front); g.uniform3fv(S.B, t.back); g.uniform1f(S.alpha, t.alpha ?? 1); } g.drawArrays(g.TRIANGLES, 0, count); } };
+  // x and y: where the picture's corner is in the window.
+  const draw = (things, dt = 0, x = 0, y = 0) => {
+    ox = x; oy = y;
+    if (!W || g.isContextLost()) return;
+    // A computer that cannot keep up gets fewer pixels, not fewer frames.
+    slow += dt; if (++n === 45) { if (slow / n > 0.026 && ratio > 0.8) { ratio = Math.max(0.8, ratio * 0.75); fit(); } slow = n = 0; }
+    const night = isDark() ? 1 : 0, set = (w, h, lay) => { g.useProgram(S.p); g.viewport(0, 0, w, h); g.uniform2f(S.win, W, H); g.uniform2f(S.eye, innerWidth / 2 - ox, innerHeight / 2 - oy); g.uniform1f(S.lay, lay); g.uniform1f(S.night, night); };
+    g.disable(g.CULL_FACE); g.activeTexture(g.TEXTURE0);
+    if (shadows) {
+      const w = Math.ceil(W / 4), h = Math.ceil(H / 4); g.disable(g.DEPTH_TEST); g.disable(g.BLEND); g.clearColor(0, 0, 0, 0);
+      g.bindFramebuffer(g.FRAMEBUFFER, soft[0].f); g.bindTexture(g.TEXTURE_2D, null); set(w, h, 40); g.clear(g.COLOR_BUFFER_BIT); put(things, true);
+      const pass = (to, from, x, y, tint) => { g.bindFramebuffer(g.FRAMEBUFFER, to); g.bindTexture(g.TEXTURE_2D, from); g.useProgram(Q.p); g.uniform2f(Q.step2, x / w, y / h); g.uniform4f(Q.tint, ...tint); const [a, c] = mesh('all'); g.bindVertexArray(a); g.drawArrays(g.TRIANGLES, 0, c); };
+      pass(soft[1].f, soft[0].t, 1.5, 0, [1, 1, 1, 1]); pass(soft[0].f, soft[1].t, 0, 1.5, [1, 1, 1, 1]);
+      g.viewport(0, 0, canvas.width, canvas.height); g.bindFramebuffer(g.FRAMEBUFFER, null); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); const deep = night ? 0.36 : 0.17; pass(null, soft[0].t, 0, 0, night ? [0, 0, 0.02, deep] : [0.2 * deep, 0.1 * deep, 0.42 * deep, deep]);
+    } else { g.clearColor(0, 0, 0, 0); g.viewport(0, 0, canvas.width, canvas.height); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); }
+    g.enable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); set(canvas.width, canvas.height, 0); put(things, false);
+  };
+  return { draw, fit, get w() { return W; }, get h() { return H; } };
+}
+// Calls frame(dt, seconds) while the element is on screen.
+const awake = (el, frame) => { let id = 0, last = 0, s = 0; const tick = ms => { const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016; last = ms; s += dt; id = requestAnimationFrame(tick); frame(dt, s); }; new IntersectionObserver(([e]) => { cancelAnimationFrame(id); last = 0; if (e.isIntersecting) id = requestAnimationFrame(tick); }).observe(el); };
+
+/* Hero: small blank sheets drift above the name; the pointer leans them, a press sends a ring of wind through them. */
 {
-  const COUNT = 130;
-  const sheets = Array.from({ length: COUNT }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / COUNT), size: 0.55 + Math.random() * 0.9, lean: Math.random() * 6.28, turn: Math.random() * 6.28, pace: 0.16 + Math.random() * 0.3, tone: i % 6 }));
-  const aim = { x: 0, y: 0 }, centre = { x: 0, y: 0 };
-  // A press sends one ring of wind outward through the sheets.
-  let gusts = [], clock = 0;
-  $('.hero').addEventListener('pointerdown', e => { if (still || e.target.closest('a, button')) return; const b = $('.hero').getBoundingClientRect(); gusts = [...gusts.slice(-3), { x: e.clientX - b.left, y: e.clientY - b.top, at: clock }]; });
-  let blow = 0;
-  field($('[data-field=pages]'), (ctx, w, h, s, pointer, dt) => {
-    if (scrollY > h) return; // Covered by the next sheet.
-    blow += (speed - blow) * follow(dt, 0.25);
-    const x0 = w / 2 + Math.sin(s * 0.1) * w * 0.03, y0 = h * 0.44 + Math.cos(s * 0.08) * h * 0.03;
-    clock = s; gusts = gusts.filter(g => s - g.at < 2.4);
-    const dx = pointer ? pointer.x - x0 : 0, dy = pointer ? pointer.y - y0 : 0, leash = Math.min(w, h) * 0.16, pull = leash / Math.hypot(leash, dx, dy), k = follow(dt, pointer ? 0.5 : 0.9);
-    aim.x += (dx * pull - aim.x) * k; aim.y += (dy * pull - aim.y) * k;
-    centre.x += (aim.x - centre.x) * k; centre.y += (aim.y - centre.y) * k;
-    const reach = Math.hypot(w, h) * 0.6, band = Math.min(w * 0.4, h * 0.52), unit = Math.max(11, Math.min(23, w * 0.016)), show = Math.min(1, s / 1.8);
-    for (const p of sheets) {
-      const angle = p.angle + s * 0.006, base = 60 + p.ring * reach, radius = base + Math.sin(s * 0.26 - base * 0.009) * 14;
-      let x = x0 + centre.x + Math.cos(angle) * radius, y = y0 + centre.y + Math.sin(angle) * radius - blow * p.size * 260, spin = blow * 5;
-      for (const g of gusts) {
-        const gx = x - g.x, gy = y - g.y, far = Math.hypot(gx, gy) || 1, age = s - g.at, push = 95 * Math.exp(-(((far - age * 620) / 130) ** 2)) * Math.exp(-age * 1.1);
-        x += gx / far * push; y += gy / far * push; spin += push * 0.03;
-      }
-      const near = Math.exp(-(((radius - band * 1.1) / (band * 0.62)) ** 2)), size = unit * p.size * (0.35 + 0.9 * near), flat = Math.cos(p.turn + s * p.pace + spin);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(p.lean + s * 0.03); ctx.scale(Math.max(0.08, Math.abs(flat)), 1);
-      // Fainter toward the bottom, where the small text is.
-      ctx.globalAlpha = (0.16 + 0.62 * near) * show * (1 - 0.8 * Math.max(0, Math.min(1, (y / h - 0.72) / 0.12)));
-      ctx.beginPath(); ctx.roundRect(-size * 0.4, -size * 0.52, size * 0.8, size * 1.04, size * 0.17);
-      // Front is filled, back is an outline.
-      if (flat > 0) {
-        ctx.fillStyle = ink().sheets[p.tone]; ctx.fill();
-        if (size > 13) { ctx.fillStyle = ink().line; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-size * 0.24, size * row, size * long, size * 0.075); }
-      } else { ctx.strokeStyle = ink().sheets[p.tone]; ctx.lineWidth = 1.3; ctx.stroke(); }
-      ctx.restore();
+  const hero = $('.hero'), name = $('.hero h1'), air = press($('[data-field=pages]'), false);
+  const dust = Array.from({ length: 64 }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / 64), size: 0.5 + Math.random() * 0.9, a: Math.random() * 6.28, b: Math.random() * 6.28, pace: 0.2 + Math.random() * 0.4, deep: Math.random(), tone: i % 6 }));
+  let gusts = [], clock = 0, blow = 0, pointer = null; const lean = { x: 0, y: 0 };
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('a, button')) return; const b = hero.getBoundingClientRect(); gusts = [...gusts.slice(-3), { x: e.clientX - b.left, y: e.clientY - b.top, at: clock }]; });
+  hero.addEventListener('pointermove', e => { pointer = { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 }; }); hero.addEventListener('pointerleave', () => { pointer = null; });
+  if (air) awake(hero, (dt, s) => {
+    const w = air.w, h = hero.offsetHeight; clock = s; if (scrollY > h * 0.8) return; // Nearly covered by the next sheet.
+    blow += (speed - blow) * follow(dt, 0.25); gusts = gusts.filter(g => s - g.at < 2.4);
+    const k = follow(dt, 0.5); lean.x += ((pointer?.x ?? 0) - lean.x) * k; lean.y += ((pointer?.y ?? 0) - lean.y) * k;
+    const pushed = t => { for (const g of gusts) { const gx = t.x - g.x, gy = t.y - g.y, far = Math.hypot(gx, gy) || 1, age = s - g.at, push = 95 * Math.exp(-(((far - age * 620) / 130) ** 2)) * Math.exp(-age * 1.1); t.x += gx / far * push; t.y += gy / far * push; t.kick = (t.kick ?? 0) + push * 0.02; } return t; };
+    const paint = ink(), tones = paint.sheets.map(rgb), white = rgb(paint.back), things = [], start = 1 - Math.exp(-s * 1.5);
+    // Nothing drifts behind the words: the sheets are gone before the name begins.
+    const top = name.offsetTop, quiet = y => Math.max(0, Math.min(1, (top - y) / (h * 0.1)));
+    const x0 = w / 2, y0 = h * 0.44, reach = Math.hypot(w, h) * 0.6 * (0.15 + 0.85 * start), unit = Math.max(12, Math.min(25, w * 0.017));
+    for (const p of dust) {
+      const angle = p.angle + s * 0.008 + (1 - start) * 2, radius = 60 + p.ring * reach, t = pushed({ x: x0 + Math.cos(angle) * radius - lean.x * 60 * p.deep, y: y0 + Math.sin(angle) * radius - lean.y * 40 * p.deep + Math.sin(s * 0.3 + p.a) * 14 - blow * p.size * 260 }), kick = (t.kick ?? 0) + blow * 5, scale = unit * p.size * (0.6 + p.deep) * Math.min(1, s) * quiet(t.y); if (scale < 1) continue;
+      things.push({ shape: 'sheet', x: t.x, y: t.y, z: -620 + p.deep * 420, size: [0.8, 1.04], scale, sway: [0.35 * Math.sin(s * p.pace * 2 + p.a), 0.1], turn: pose(p.a + s * p.pace + kick, 0, p.b + s * p.pace * 0.7 + kick, p.a), front: tones[p.tone], back: white });
     }
+    air.draw(things, dt);
   });
 }
+
+/* The name: every letter is cut from two sheets. Near the pointer the upper one lifts from its foot and shows the violet one below; a press sends a wave through the word. */
+document.fonts.load('500 100px "Google Sans"', 'Nattapat2871').then(() => {
+  const name = $('.hero h1'), word = name.textContent, em = parseFloat(getComputedStyle(name).fontSize), range = document.createRange();
+  // Letters in boxes of their own lose the font's kerning, so each keeps the place it had in the word.
+  const at = [...word].map((_, i) => { range.setStart(name.firstChild, i); range.setEnd(name.firstChild, i + 1); return range.getBoundingClientRect().left; });
+  name.setAttribute('aria-label', word); name.innerHTML = [...word].map(c => `<i data-l="${c}" aria-hidden="true"><b>${c}</b></i>`).join('');
+  const all = [...name.children].map(el => ({ el, up: 0, v: 0, side: 0 })), now = all.map(l => l.el.getBoundingClientRect().left);
+  all.forEach((l, i) => { if (i) l.el.style.marginLeft = `${((at[i] - at[i - 1] - now[i] + now[i - 1]) / em).toFixed(4)}em`; });
+  let mouse = null, waves = [{ from: -8, at: 1 }], clock = 0; // One wave on arrival shows that the name can be played with.
+  const hero = $('.hero'); hero.addEventListener('pointermove', e => { mouse = e; }); hero.addEventListener('pointerleave', () => { mouse = null; });
+  name.addEventListener('pointerdown', e => { waves = [...waves.slice(-2), { from: Math.max(0, all.findIndex(l => l.el === e.target.closest('i'))), at: clock }]; });
+  awake(name, (dt, s) => {
+    clock = s; waves = waves.filter(w => s - w.at < 2.5);
+    const box = mouse && name.getBoundingClientRect(), size = box ? box.height : 1, near = box ? Math.max(0, 1 - Math.max(0, box.top - mouse.clientY, mouse.clientY - box.bottom) / (size * 0.35)) : 0;
+    const from = all.map(l => near ? (mouse.clientX - box.left - l.el.offsetLeft + name.offsetLeft - l.el.offsetWidth / 2) / size : 9); // read all, then write all
+    all.forEach((l, i) => {
+      let goal = near * Math.exp(-((from[i] / 0.55) ** 2)); for (const w of waves) { const t = (s - w.at - Math.abs(i - w.from) * 0.055) / 0.5; if (t > 0 && t < 1) goal = Math.max(goal, Math.sin(t * Math.PI)); }
+      if (!goal && Math.abs(l.up) + Math.abs(l.v) < 0.004) { if (l.up) { l.up = l.v = 0; l.el.firstChild.style.transform = ''; l.el.style.setProperty('--up', 0); } return; }
+      l.v += ((goal - l.up) * 170 - l.v * 17) * dt; l.up += l.v * dt; l.side += ((near ? Math.max(-1, Math.min(1, from[i] * 1.6)) : 0) - l.side) * follow(dt, 0.12);
+      l.el.firstChild.style.transform = `perspective(3.4em) rotateX(${(l.up * -34).toFixed(2)}deg) rotateY(${(l.side * l.up * 16).toFixed(2)}deg)`; l.el.style.setProperty('--up', Math.max(0, l.up).toFixed(3));
+    });
+  });
+});
 
 /* Footer: "2871" built of small sheets that turn over in a slow wave, and under the pointer. */
 document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
   if (!found.length) return; // Without the font the plain text stays.
   const canvas = $('[data-field=mark]'), box = canvas.parentElement, tones = ['#6f42cf', '#8a5ce6', '#a56eff', '#7c4fd9'];
-  let heat = [], cols = 0;
+  let heat = [], cols = 0, inside = null, came = -1;
+  // The number stands empty until it is in view; then its sheets fly in and take their places, once.
+  const chance = (i, j) => { const r = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return r - Math.floor(r); };
   box.classList.add('drawn');
   field(canvas, (ctx, w, h, s, pointer, dt) => {
+    if (!w || !h) return;
     const style = getComputedStyle(box), em = parseFloat(style.fontSize), step = em / 15;
     ctx.font = `600 ${em}px "Google Sans"`; ctx.letterSpacing = style.letterSpacing; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     const m = ctx.measureText('2871'), x0 = (w - m.width) / 2, cap = m.actualBoundingBoxAscent, base = (h + cap) / 2;
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = ink().bed; ctx.fillText('2871', x0, base);
     ctx.globalCompositeOperation = 'source-atop';
     const c = Math.ceil(w / step), r = Math.ceil(h / step);
-    if (cols !== c || heat.length !== c * r) { cols = c; heat = new Float32Array(c * r); }
+    if (cols !== c || heat.length !== c * r) { cols = c; heat = new Float32Array(c * r); inside = null; }
+    // Which sheets lie on the number: read once from the empty number just painted.
+    if (!inside) { const k = canvas.width / w, all = ctx.getImageData(0, 0, canvas.width, canvas.height).data; inside = heat.map((_, n) => { const px = Math.min(canvas.width - 1, Math.round((n % c + 0.5) * step * k)), py = Math.min(canvas.height - 1, Math.round((Math.floor(n / c) + 0.5) * step * k)); return all[(py * canvas.width + px) * 4 + 3] > 99 ? 1 : 0; }); }
+    if (came < 0) { const b = canvas.getBoundingClientRect(); if (b.bottom - box.clientHeight * 0.55 < innerHeight) came = s; }
+    const flying = [];
     for (let j = 0; j < r; j++) for (let i = 0; i < c; i++) {
-      const n = j * c + i, x = (i + 0.5) * step, y = (j + 0.5) * step;
+      const n = j * c + i, x = (i + 0.5) * step, y = (j + 0.5) * step, late = i / c * 0.9 + chance(i, j) * 0.7, k = came < 0 ? 0 : Math.max(0, Math.min(1, (s - came - late) / 1.1));
+      if (k < 1) { if (k > 0 && inside[n]) flying.push([x, y, k, i, j]); continue; }
       const close = pointer ? Math.exp(-((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / (step * 2.6) ** 2) : 0;
       heat[n] += (close - heat[n]) * follow(dt, close > heat[n] ? 0.12 : 0.9);
       // One front crosses the word every 11 seconds; each sheet goes over and comes back.
@@ -193,8 +301,22 @@ document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
       ctx.fillStyle = flip > 0 ? ink().tile : tones[(i * 7 + j * 3) % 4];
       ctx.beginPath(); ctx.roundRect(x - wide / 2, y - step * 0.465, wide, step * 0.93, Math.min(wide / 2, step * 0.16)); ctx.fill();
     }
+    ctx.globalCompositeOperation = 'source-over';
+    for (const [x, y, k, i, j] of flying) {
+      const left = (1 - k) ** 3, r = chance(j, i), flip = Math.cos((1 - k) * (5 + r * 6)), big = step * 0.93 * Math.min(1, k * 5) * (1 + left * 0.8), wide = Math.max(0.06, Math.abs(flip)) * big;
+      ctx.save(); ctx.globalAlpha = Math.min(1, k * 5); ctx.translate(x + left * (Math.min(w - step, x + w * (0.2 + r * 0.6)) - x), y + left * (step + r * (h - step * 2) - y) + Math.sin(k * Math.PI) * left * step * (r - 0.5) * 4); ctx.rotate(left * (r - 0.5) * 5);
+      ctx.fillStyle = flip > 0 ? ink().tile : tones[(i * 7 + j * 3) % 4]; ctx.beginPath(); ctx.roundRect(-wide / 2, -big / 2, wide, big, Math.min(wide / 2, big * 0.17)); ctx.fill(); ctx.restore();
+    }
   });
 }, () => {});
+
+/* Pictures lean toward the pointer. */
+$$('.past, .lead').forEach(el => {
+  const page = el.querySelector('.lead-page') ?? el.querySelector('img'), to = v => Math.max(-1, Math.min(1, v)); let x = 0, y = 0, tx = 0, ty = 0, id = 0, last = 0;
+  const tick = ms => { const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016, k = follow(dt, 0.12); last = ms; x += (tx - x) * k; y += (ty - y) * k; page.style.setProperty('--ry', `${x}deg`); page.style.setProperty('--rx', `${y}deg`); id = Math.abs(tx - x) + Math.abs(ty - y) > 0.02 ? requestAnimationFrame(tick) : 0; };
+  const go = (a, b) => { tx = a; ty = b; if (!id) { last = 0; id = requestAnimationFrame(tick); } };
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = page.parentElement.getBoundingClientRect(); go(to((e.clientX - b.x) / b.width * 2 - 1) * 13, to((e.clientY - b.y) / b.height * 2 - 1) * -10); }); el.addEventListener('pointerleave', () => go(0, 0));
+});
 
 /* A project's long picture in a frame; it rolls down the page and back once. */
 const shot = name => window.SHOTS?.[name] ?? `assets/shot/${name}.webp`;
@@ -262,7 +384,7 @@ function roll(name) {
 
 /* Every product on two endless strips: they drift, follow the scroll, can be pulled and thrown, and a press opens the large picture. */
 {
-  const reel = $('.reel'), rows = [...reel.children].map((el, i) => { const n = el.children.length; [...el.children].forEach(b => el.append(b.cloneNode(true))); return { el, n, way: i ? 1 : -1, x: 0, v: 0, set: 1 }; });
+  const reel = $('.reel'), rows = [...reel.children].map((el, i) => { const n = el.children.length; [...el.children].forEach(b => el.append(b.cloneNode(true))); return { el, n, way: i ? 1 : -1, x: 0, v: 0, set: 1, at: [] }; });
   let held = null, over = false, moved = false, id = 0, last = 0, was = scrollY;
   // Names for the tooltip come from the project list, in the language of the moment.
   reel.querySelectorAll('button').forEach(b => { b.dataset.tip = b.dataset.reel; b.addEventListener('pointerenter', () => { b.dataset.tip = ($(`.row[data-shot="${b.dataset.reel}"] .row-name`) ?? $('.lead-name')).innerText; }); });
@@ -273,11 +395,12 @@ function roll(name) {
     const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016, d = scrollY - was; last = ms; was = scrollY;
     rows.forEach(r => {
       r.x += r.way * (d * 0.35 + (over || held ? 0 : 22 * dt)) + (held ? 0 : r.v * dt); r.v *= Math.exp(-dt * 2.2);
-      r.el.style.setProperty('--x', `${mod(r.x, r.set) - r.set - 80}px`);
+      const x = mod(r.x, r.set) - r.set - 80, half = innerWidth / 2, R = half / 0.8; r.el.style.setProperty('--x', `${x}px`);
+      r.at.forEach(b => { const t = (b.mid + x - half) / half; if (Math.abs(t) > 1.6) { if (b.on) { b.on = false; b.el.style.visibility = 'hidden'; } return; } if (!b.on) { b.on = true; b.el.style.visibility = ''; } const a = t * 0.8; b.el.style.transform = `translate3d(${R * Math.sin(a) - t * half}px, 0, ${R * (1 - Math.cos(a)) * 0.9}px) rotateY(${-a}rad)`; });
     });
     id = requestAnimationFrame(tick);
   };
-  new ResizeObserver(() => rows.forEach(r => { r.set = r.el.children[r.n].offsetLeft - r.el.children[0].offsetLeft; })).observe(reel);
+  new ResizeObserver(() => rows.forEach(r => { r.set = r.el.children[r.n].offsetLeft - r.el.children[0].offsetLeft; r.at = [...r.el.children].map(el => ({ el, mid: el.offsetLeft + el.offsetWidth / 2, on: true })); })).observe(reel);
   new IntersectionObserver(([e]) => { cancelAnimationFrame(id); last = 0; was = scrollY; if (e.isIntersecting) id = requestAnimationFrame(tick); }).observe(reel);
   reel.addEventListener('pointerenter', e => { over = e.pointerType === 'mouse'; }); reel.addEventListener('pointerleave', () => { over = false; });
   reel.addEventListener('pointerdown', e => { const row = rows.find(r => r.el.contains(e.target)); if (e.button || !row) return; rows.forEach(r => { r.v = 0; }); held = { row, x: e.clientX, from: e.clientX, trail: [[e.timeStamp, e.clientX]] }; moved = false; });
@@ -300,8 +423,9 @@ function roll(name) {
   const desk = $('.desk'), tidy = $('#tidy');
   const sheets = $$('.sheet').map((el, i) => ({ el, x: 0, y: 0, a: 0, vx: 0, vy: 0, va: 0, i, goal: null, z: i, big: 1 }));
   let W = 0, H = 0, sw = 0, sh = 0, frame = 0, last = 0, held = null, top = sheets.length, neat = false, dealt = still, grip = null, moved = false, room = null;
+  const tip = v => Math.max(-34, Math.min(34, v / 45)); // A sliding card leans into its way.
   // Loose paper: each card leans its own way while the page moves.
-  const draw = s => { const sway = s === held ? 0 : speed * Math.sin(s.i * 7.3 + 1); s.el.style.transform = `translate3d(${s.x}px, ${s.y - sway * 26}px, 0) rotate(${s.a + sway * 0.32}rad) scale(${s.big})`; s.el.style.zIndex = s.z; };
+  const draw = s => { const sway = s === held ? 0 : speed * Math.sin(s.i * 7.3 + 1); s.el.style.transform = `translate3d(${s.x}px, ${s.y - sway * 26}px, 0) perspective(700px) rotateX(${tip(-s.vy) + sway * 26}deg) rotateY(${tip(s.vx)}deg) rotate(${s.a + sway * 0.32}rad) scale(${s.big})`; s.el.style.zIndex = s.z; };
   const spots = () => {
     const gap = W < 640 ? 10 : 18, cols = Math.min(sheets.length, Math.max(1, Math.floor((W - gap) / (sw + gap))));
     if (neat) return sheets.map((s, i) => { const row = Math.floor(i / cols), inRow = Math.min(cols, sheets.length - row * cols), rows = Math.ceil(sheets.length / cols); return { x: (W - inRow * (sw + gap) + gap) / 2 + (i % cols) * (sw + gap), y: (H - rows * (sh + gap) + gap) / 2 + row * (sh + gap), a: 0 }; });
@@ -819,6 +943,72 @@ if ($('.album')) {
   addEventListener('keydown', e => { if ((e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !e.target.matches('input'))) { e.preventDefault(); open(); } });
 }
 
+/* Folded paper beside the headings: each one starts as a flat sheet and folds itself when its heading arrives. It can be pulled, thrown and turned;
+   a press opens it into the sheet and folds the next shape. The plane flies with the reader and circles whatever is nearest. */
+{
+  // Two small pictures instead of one over the whole window, which a small graphics card pays for in every frame: one lies on the page around the nearest shape, one flies with the plane.
+  const canvas = $('#fold'), air = press(canvas, true), wing = $('#wing'), sky = press(wing, false), order = ['crane', 'fox', 'mill', 'star', 'boat', 'plane'];
+  // How each shape stands: turned around x, z, y; how much it sways; how fast it goes round in the plane of the page.
+  const REST = { crane: [0.12, 0, -0.55, 0.5, 0], fox: [-0.12, 0, 0.2, 0.55, 0], mill: [0, 0, 0.35, 0.18, 0.7], star: [0, 0, 0.1, 0.5, 0.12], boat: [0.22, 0, 0.35, 0.3, 0], plane: [0.9, -0.15, 0.4, 0.5, 0] };
+  const spots = $$('.ori').map((el, i) => ({ el, shape: el.dataset.ori, fold: 0, fv: 0, goal: 0, seen: false, x: 0, y: 0, vx: 0, vy: 0, ry: 0, rx: 0, wy: 0, wx: 0, spin: 0, i }));
+  const p = { x: -80, y: 200, z: 0, vx: 300, vy: 0, vz: 0, yaw: 0, pitch: 0, roll: 0, round: 2.4 }; let trail = [], drop = 0, pointer = 0;
+  addEventListener('pointermove', e => { pointer = e.clientX / innerWidth * 2 - 1; }, { passive: true });
+  const place = () => spots.forEach(o => { let x = 0, y = 0; for (let e = o.el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } o.size = o.el.offsetWidth; o.px = x + o.size / 2; o.py = y + o.size / 2; });
+  new ResizeObserver(place).observe(document.body); addEventListener('resize', place); place();
+  let held = null;
+  if (air) spots.forEach(o => {
+    let trailing = [], moved = false;
+    o.el.addEventListener('pointerdown', e => { if (e.button) return; held = o; moved = false; o.vx = o.vy = 0; trailing = [[e.timeStamp, e.clientX, e.clientY]]; o.grab = { x: e.clientX - o.x, y: e.clientY - o.y, sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY }; o.el.setPointerCapture(e.pointerId); });
+    o.el.addEventListener('pointermove', e => {
+      if (held !== o) return; const g = o.grab; if (!moved && Math.hypot(e.clientX - g.sx, e.clientY - g.sy) < 6) return; moved = true;
+      o.x = e.clientX - g.x; o.y = e.clientY - g.y; o.wy = (e.clientX - g.lx) * 0.5; o.wx = (e.clientY - g.ly) * -0.5; o.ry += (e.clientX - g.lx) * 0.009; o.rx -= (e.clientY - g.ly) * 0.009; g.lx = e.clientX; g.ly = e.clientY;
+      trailing.push([e.timeStamp, e.clientX, e.clientY]); if (trailing.length > 20) trailing.shift();
+    });
+    const drop = e => {
+      if (held !== o) return; held = null; if (!moved) { if (e.type === 'pointerup') { o.goal = 0; o.next = order[(order.indexOf(o.shape) + 1) % order.length]; o.wy += 7; const b = o.el.getBoundingClientRect(); burst(b.x + o.size / 2, b.y + o.size / 2, 14); } return; }
+      const from = from90(trailing, e.timeStamp), cap = v => Math.max(-2400, Math.min(2400, v)); if (from) { const t = Math.max(0.016, (e.timeStamp - from[0]) / 1000); o.vx = cap((e.clientX - from[1]) / t); o.vy = cap((e.clientY - from[2]) / t); o.wy = o.vx * 0.012; o.wx = o.vy * -0.012; }
+    };
+    o.el.addEventListener('pointerup', drop); o.el.addEventListener('pointercancel', drop);
+  });
+  let box = 0; const show = (el, on) => { const v = on ? '' : 'hidden'; if (el.style.visibility !== v) el.style.visibility = v; };
+  if (air && sky) awake(document.body, (dt, s) => {
+    if ($('#void') || $('dialog[open]')) { show(canvas, false); show(wing, false); return; }
+    const paint = ink(), front = rgb(paint.sheets[0]), back = rgb(paint.leaf), w = innerWidth, h = innerHeight, top = scrollY, things = []; let near = null, best = h * 0.95, on = null;
+    for (const o of spots) {
+      const cy = o.py - top, off = Math.abs(cy - h / 2); if (off < best) { best = off; near = o; }
+      if (!o.size || o !== held && (cy + o.y < -o.size * 1.5 || cy + o.y > h + o.size * 1.5)) continue;
+      if (!on || o === held || on !== held && off < Math.abs(on.py - top - h / 2)) on = o;
+      if (!o.seen && cy < h * 0.86 && cy > 0) { o.seen = true; o.goal = 1; o.wy = 5; }
+      if (o.next && o.fold < 0.03) { o.shape = o.el.dataset.ori = o.next; o.next = null; o.goal = 1; }
+      // Folding is a little springy, opening is not.
+      o.fv += ((o.goal - o.fold) * (o.goal ? 46 : 90) - o.fv * (o.goal ? 9.5 : 17)) * dt; o.fold = Math.max(0, o.fold + o.fv * dt);
+      if (held !== o) { o.vx += (-26 * o.x - 3.4 * o.vx) * dt; o.vy += (-26 * o.y - 3.4 * o.vy) * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.ry += o.wy * dt; o.rx += o.wx * dt; o.wy *= Math.exp(-dt * 1.5); o.wx *= Math.exp(-dt * 1.5);
+        // Whatever way it was turned, it finds its own pose again by the shortest way.
+        const back = (a, k) => { const r = mod(a + Math.PI, Math.PI * 2) - Math.PI; return a - r * follow(dt, k); }; if (Math.abs(o.wy) < 2) o.ry = back(o.ry, 0.9); if (Math.abs(o.wx) < 2) o.rx = back(o.rx, 0.9); }
+      const put = `${Math.round(o.x)}px ${Math.round(o.y)}px`; if (put !== o.put) o.el.style.translate = o.put = put; // The hand can catch it in the air.
+      const [x, z, y, sway, round] = REST[o.shape], u = s + o.i * 1.9; o.spin += (round + (round > 0.5 ? speed * 16 : speed * 2)) * dt;
+      things.push({ shape: o.shape, x: o.px + o.x, y: cy + o.y + Math.sin(u * 0.9) * o.size * 0.035 - speed * o.size * 0.45, z: 50, scale: o.size * 0.42, fold: o.fold, flap: o.shape === 'crane' ? 0.12 + Math.sin(u * 2.6) * 0.3 : 0,
+        turn: pose(x + o.rx + Math.sin(u * 0.7) * 0.1 + speed * 0.7, z + Math.sin(u * 1.1) * (o.shape === 'boat' ? 0.12 : 0.04), y + o.ry + Math.sin(u * 0.55) * sway + pointer * 0.25, o.shape === 'mill' || o.shape === 'star' ? o.spin : 0), front, back });
+    }
+    // The plane: it steers toward a circle around the nearest shape; in the first screen the circle lies over the empty top.
+    p.round += dt * 1.15; const open = top < h * 0.6, r = near && !open ? near.size : 0, c = open ? { x: w * 0.42, y: h * 0.2 + top * 0.2, rx: w * 0.2, rz: 160 } : near ? { x: near.px + near.x * 0.5, y: near.py - top + near.y * 0.5, rx: r * 0.92, rz: r * 0.8 } : { x: w * 1.05, y: h * 0.3, rx: 60, rz: 60 };
+    const goal = { x: c.x + Math.cos(p.round) * c.rx, y: c.y - top * 0 + Math.sin(p.round * 2) * (r ? r * 0.12 : h * 0.03), z: Math.sin(p.round) * c.rz + 40 }, dx = goal.x - p.x, dy = goal.y - (p.y - top), dz = goal.z - p.z, far = Math.hypot(dx, dy, dz), most = Math.min(1, (900 + far * 1.6) / (far * 3.4 + 1)), k = follow(dt, 0.2);
+    // A long way is flown in an arc, not in a line.
+    p.vx += (dx * 3.4 * most + dy * Math.min(0.9, far / 1400) - p.vx) * k; p.vy += (dy * 3.4 * most - Math.abs(dx) * Math.min(0.7, far / 1800) - p.vy) * k; p.vz += (dz * 3.4 * most - p.vz) * k; p.x += p.vx * dt; p.y += p.vy * dt; p.z = Math.max(-500, Math.min(300, p.z + p.vz * dt));
+    const v = Math.hypot(p.vx, p.vy, p.vz) || 1, turnTo = mod(Math.atan2(-p.vz, p.vx) - p.yaw + Math.PI, Math.PI * 2) - Math.PI, step = turnTo * follow(dt, 0.12); p.yaw += step; p.pitch += (Math.asin(p.vy / v) - p.pitch) * follow(dt, 0.14); p.roll += (Math.max(-1.1, Math.min(1.1, step / dt * -0.32)) - p.roll) * follow(dt, 0.2);
+    const y = p.y - top, big = Math.max(20, Math.min(34, w * 0.024));
+    if (y > -200 && y < h + 200) things.push({ fly: true, shape: 'plane', x: p.x, y, z: p.z, scale: big, fold: 1, turn: pose(p.roll, p.pitch, p.yaw, 0, 0.55), front, back });
+    drop += dt; if (drop > 0.045) { drop = 0; trail.push({ x: p.x, y: p.y, z: p.z, a: Math.atan2(p.vy, p.vx), s }); }
+    trail = trail.filter(t => s - t.s < 1.3); trail.forEach((t, i) => { if (i % 2 || s - t.s < 0.09) return; const left = 1 - (s - t.s) / 1.3; things.push({ fly: true, shape: 'sheet', x: t.x, y: t.y - top, z: t.z, size: [1, 0.24], scale: 9 * left, turn: pose(0, 0, 0, t.a), front, back: front, quiet: true }); });
+    // The picture around the shape scrolls with the page by itself; it only moves when the shape does.
+    show(canvas, on);
+    if (on) { const size = Math.round(Math.min(w, on.size * 2.9)); if (size !== box) { box = size; canvas.style.width = canvas.style.height = `${size}px`; air.fit(); } const left = Math.round(Math.max(0, Math.min(w - size, on.px + on.x - size / 2))), high = Math.round(on.py + on.y - size / 2), put = `${left}px ${high}px`; if (canvas.style.translate !== put) canvas.style.translate = put; air.draw(things, dt, left, high - top);
+      on.box = p.x - 70 > left && p.x + 70 < left + size && y - 70 > high - top && y + 70 < high - top + size; }
+    const alone = y > -80 && y < h + 80 && p.x > -80 && p.x < w + 80 && !(on && on.box); show(wing, alone);
+    if (alone) { const half = sky.w / 2, left = Math.round(p.x - half), high = Math.round(y - half); wing.style.translate = `${left}px ${high}px`; sky.draw(things.filter(t => t.fly).map(t => t.quiet ? { ...t, scale: t.scale * Math.max(0, Math.min(1, (half - Math.hypot(t.x - p.x, t.y - y)) / 60)) } : t), dt, left, high); }
+  });
+}
+
 /* The folded corner: page number of this section; a press turns to the next one. */
 {
   const corner = $('.corner'), text = corner.firstElementChild, parts = $$('main section');
@@ -834,7 +1024,7 @@ if ($('.album')) {
 if (HTMLElement.prototype.showPopover) {
   const dot = $('#dot'), drop = dot.firstElementChild, rest = 20, m = { x: 0, y: 0 }, now = { x: 0, y: 0, w: rest, h: rest, r: rest / 2, press: 1, stretch: 0, turn: 0, wob: 0, wv: 0 };
   let on = false, over = null, as = '', frame = 0, last = 0, down = false;
-  const pictures = '.reel button, .past, .peek-page', loose = '.orb, .portrait, .card, .sheet, .desk, .album, .mark';
+  const pictures = '.reel button, .past, .peek-page', loose = '.orb, .ori, .portrait, .card, .sheet, .desk, .album, .mark';
   const kind = el => {
     if (!el || el.closest('input')) return el ? 'caret' : '';
     if (el.closest(pictures)) return 'zoom';
