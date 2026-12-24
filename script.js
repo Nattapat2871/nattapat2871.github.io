@@ -19,15 +19,31 @@ function setLang(lang) {
   redraw.forEach(f => f());
 }
 const turn = $('#turn');
-$$('[data-lang]').forEach(b => b.addEventListener('click', () => {
-  if (b.dataset.lang === root.lang || !turn.hidden) return;
-  if (still) return setLang(b.dataset.lang);
-  turn.querySelector('p').textContent = b.dataset.lang === 'th' ? 'สวัสดี' : 'Hello';
+const turnOver = (words, change) => {
+  if (!turn.hidden) return;
+  if (still) return change();
+  turn.querySelector('p').replaceChildren(words);
   turn.hidden = false;
   // 51% of the 1.5s in style.css (plus the second sheet's delay): both pages lie flat then.
-  setTimeout(() => setLang(b.dataset.lang), 860);
+  setTimeout(change, 860);
   setTimeout(() => { turn.hidden = true; }, 1620);
-}));
+};
+$$('[data-lang]').forEach(b => b.addEventListener('click', () => { if (b.dataset.lang !== root.lang) turnOver(b.dataset.lang === 'th' ? 'สวัสดี' : 'Hello', () => setLang(b.dataset.lang)); }));
+
+/* Theme: the script in <head> follows the device until this button is pressed; from then on the choice is kept. */
+const lamp = $('.lamp'), isDark = () => root.dataset.theme === 'dark';
+const lit = () => lamp.setAttribute('aria-pressed', isDark());
+new MutationObserver(lit).observe(root, { attributeFilter: ['data-theme'] }); lit();
+lamp.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  turnOver($(next === 'dark' ? '.lamp .faMoon' : '.lamp .faSun').cloneNode(true), () => { try { localStorage.setItem('theme', next); } catch { /* private mode: the choice lasts for this visit */ } setTheme(next); });
+});
+// What the canvases paint with; everything else takes its colours from style.css.
+const PAINT = {
+  light: { sheets: ['#a56eff', '#c4a5fb', '#8a63dd', '#d9c7fb', '#6f42cf', '#c4a5fb'], line: 'rgb(255 255 255 / 75%)', tile: '#121317', bed: '#e6dafc', back: '#f4effe', piece: '#fff', edge: 'rgb(111 66 207 / 30%)' },
+  dark: { sheets: ['#8f63e6', '#6c52ab', '#7a55cc', '#54418a', '#a98bf5', '#6c52ab'], line: 'rgb(255 255 255 / 55%)', tile: '#d6d3e2', bed: '#38295f', back: '#38295f', piece: '#181128', edge: 'rgb(189 159 255 / 65%)' },
+};
+const ink = () => PAINT[isDark() ? 'dark' : 'light'];
 
 /* Pictures, and links that hold one, cannot be pulled out of the page. Selected text still can. */
 addEventListener('dragstart', e => { const el = e.target; if (el.nodeType === 1 && el.closest('img, svg, a, button')) e.preventDefault(); });
@@ -59,7 +75,7 @@ const swayers = [];
     ...all('.lead', { transform: 'perspective(1400px) rotateX(24deg) scale(0.84)' }, null, ['in', 0], ['on', 0.45]),
     ...all('.lead-page img', {}, { transform: 'translateY(calc(-100% + 100cqh))' }, ['on', 0.42], ['on', 0.92], '.lead'),
     ...all('.face', { transform: 'perspective(500px) rotateY(-100deg) scale(0.7)' }, null, ['in', 0.4], ['on', 0.26]),
-    ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: '#cfd5de' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
+    ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: 'var(--word)' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
     ...steps('.path .chip, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
     // The big number is uncovered by the end of the page.
     ...all('.mark', { transform: 'translateY(-48%)' }, null, ['in', 0], ['in', 1], 'footer'),
@@ -115,8 +131,8 @@ function field(canvas, frame) {
 
 /* Hero: small sheets drift around the middle, turning over slowly; the pointer only leans them. */
 {
-  const COUNT = 130, tones = ['#a56eff', '#c4a5fb', '#8a63dd', '#d9c7fb', '#6f42cf', '#c4a5fb'];
-  const sheets = Array.from({ length: COUNT }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / COUNT), size: 0.55 + Math.random() * 0.9, lean: Math.random() * 6.28, turn: Math.random() * 6.28, pace: 0.16 + Math.random() * 0.3, tone: tones[i % tones.length] }));
+  const COUNT = 130;
+  const sheets = Array.from({ length: COUNT }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / COUNT), size: 0.55 + Math.random() * 0.9, lean: Math.random() * 6.28, turn: Math.random() * 6.28, pace: 0.16 + Math.random() * 0.3, tone: i % 6 }));
   const aim = { x: 0, y: 0 }, centre = { x: 0, y: 0 };
   // A press sends one ring of wind outward through the sheets.
   let gusts = [], clock = 0;
@@ -145,9 +161,9 @@ function field(canvas, frame) {
       ctx.beginPath(); ctx.roundRect(-size * 0.4, -size * 0.52, size * 0.8, size * 1.04, size * 0.17);
       // Front is filled, back is an outline.
       if (flat > 0) {
-        ctx.fillStyle = p.tone; ctx.fill();
-        if (size > 13) { ctx.fillStyle = 'rgb(255 255 255 / 75%)'; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-size * 0.24, size * row, size * long, size * 0.075); }
-      } else { ctx.strokeStyle = p.tone; ctx.lineWidth = 1.3; ctx.stroke(); }
+        ctx.fillStyle = ink().sheets[p.tone]; ctx.fill();
+        if (size > 13) { ctx.fillStyle = ink().line; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-size * 0.24, size * row, size * long, size * 0.075); }
+      } else { ctx.strokeStyle = ink().sheets[p.tone]; ctx.lineWidth = 1.3; ctx.stroke(); }
       ctx.restore();
     }
   });
@@ -163,7 +179,7 @@ document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
     const style = getComputedStyle(box), em = parseFloat(style.fontSize), step = em / 15;
     ctx.font = `600 ${em}px "Google Sans"`; ctx.letterSpacing = style.letterSpacing; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     const m = ctx.measureText('2871'), x0 = (w - m.width) / 2, cap = m.actualBoundingBoxAscent, base = (h + cap) / 2;
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = '#e6dafc'; ctx.fillText('2871', x0, base);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.fillStyle = ink().bed; ctx.fillText('2871', x0, base);
     ctx.globalCompositeOperation = 'source-atop';
     const c = Math.ceil(w / step), r = Math.ceil(h / step);
     if (cols !== c || heat.length !== c * r) { cols = c; heat = new Float32Array(c * r); }
@@ -174,7 +190,7 @@ document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
       // One front crosses the word every 11 seconds; each sheet goes over and comes back.
       const at = mod(s / 11 - (i + j * 0.7) / (c + r * 0.7) * 0.62 - 0.02, 1), over = at < 0.34 ? Math.sin(at / 0.34 * Math.PI) ** 2 : 0;
       const flip = Math.cos(Math.min(1, over + heat[n] * 1.1) * Math.PI), wide = Math.max(0.05, Math.abs(flip)) * step * 0.93;
-      ctx.fillStyle = flip > 0 ? '#121317' : tones[(i * 7 + j * 3) % 4];
+      ctx.fillStyle = flip > 0 ? ink().tile : tones[(i * 7 + j * 3) % 4];
       ctx.beginPath(); ctx.roundRect(x - wide / 2, y - step * 0.465, wide, step * 0.93, Math.min(wide / 2, step * 0.16)); ctx.fill();
     }
   });
@@ -398,7 +414,7 @@ function roll(name) {
   const deal = i => {
     at = mod(i, sheets.length);
     const s = sheets[at], [icon, name] = [s.el.querySelector('.i'), s.el.querySelector('span')];
-    card.style.setProperty('--c', s.el.style.getPropertyValue('--c')); box.setAttribute('aria-label', name.innerText);
+    for (const n of ['--c', '--d']) card.style.setProperty(n, s.el.style.getPropertyValue(n)); box.setAttribute('aria-label', name.innerText);
     part('.draw-front').replaceChildren(icon.cloneNode(true), Object.assign(document.createElement('span'), { innerHTML: name.innerHTML }));
     card.querySelectorAll('.pip, .draw-art').forEach(p => p.replaceChildren(icon.cloneNode(true)));
     part('.draw-text h2').innerHTML = name.innerHTML; part('.draw-about').replaceChildren(s.el.querySelector('template').content.cloneNode(true));
@@ -625,8 +641,8 @@ const { burst, storm, plane } = (() => {
       b.x += b.vx * dt; b.y += b.vy * dt; b.turn += b.spin * dt;
       const flat = Math.cos(b.turn), z = b.size;
       ctx.save(); ctx.globalAlpha = Math.min(1, (b.life - b.age) * 2); ctx.translate(b.x, b.y); ctx.rotate(b.lean + b.turn * 0.3); ctx.scale(Math.max(0.08, Math.abs(flat)), 1);
-      ctx.beginPath(); ctx.roundRect(-z * 0.4, -z * 0.52, z * 0.8, z * 1.04, z * 0.14); ctx.fillStyle = flat > 0 ? b.tone : '#f4effe'; ctx.fill();
-      if (flat > 0 && z > 16) { ctx.fillStyle = 'rgb(255 255 255 / 75%)'; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-z * 0.24, z * row, z * long, z * 0.07); }
+      ctx.beginPath(); ctx.roundRect(-z * 0.4, -z * 0.52, z * 0.8, z * 1.04, z * 0.14); ctx.fillStyle = flat > 0 ? b.tone : ink().back; ctx.fill();
+      if (flat > 0 && z > 16) { ctx.fillStyle = ink().line; for (const [row, long] of [[-0.24, 0.48], [-0.04, 0.48], [0.16, 0.28]]) ctx.fillRect(-z * 0.24, z * row, z * long, z * 0.07); }
       ctx.restore();
     }
     for (const p of planes) {
@@ -966,7 +982,7 @@ void main(){ vec2 u = (gl_FragCoord.xy - .5 * R) / R.y; vec4 o = vec4(0); float 
     for (const e of $$('.bar, .count, .corner').filter(show)) body.append(copy(e));
     const icons = new Set([...body.querySelectorAll('use')].map(u => u.getAttribute('href'))), drawn = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); drawn.style.display = 'none'; icons.forEach(i => { const e = i && document.getElementById(i.slice(1)); if (e) drawn.append(e.cloneNode(true)); }); body.append(drawn);
     style.textContent = await css(); await Promise.all(jobs); html.append(style, body);
-    const img = new Image(), url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" style="font-size:${getComputedStyle(root).fontSize}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(html)}</foreignObject></svg>`], { type: 'image/svg+xml' }));
+    const img = new Image(), url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" data-theme="${root.dataset.theme}" style="font-size:${getComputedStyle(root).fontSize}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(html)}</foreignObject></svg>`], { type: 'image/svg+xml' }));
     img.src = url; await img.decode(); return () => { const c = document.createElement('canvas'); c.width = W * k; c.height = H * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); return c; };
   };
   const PAD = 16;
@@ -977,8 +993,8 @@ void main(){ vec2 u = (gl_FragCoord.xy - .5 * R) / R.y; vec4 o = vec4(0); float 
       el.className = 'shard'; el.width = (w + PAD * 2) * k; el.height = (h + PAD * 2) * k; Object.assign(el.style, { left: `${x - PAD}px`, top: `${y - PAD}px`, width: `${w + PAD * 2}px`, height: `${h + PAD * 2}px` });
       c.scale(k, k); c.translate(PAD - x, PAD - y); c.beginPath(); q.forEach(v => c.lineTo(...v)); c.closePath();
       // The shadow is painted into the piece: a filter on each moving piece would cost every frame.
-      c.shadowColor = 'rgb(18 10 40 / 42%)'; c.shadowBlur = 11 * k; c.shadowOffsetY = 4 * k; c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent';
-      c.save(); c.clip(); if (page) c.drawImage(page, x * k, y * k, w * k, h * k, x, y, w, h); c.restore(); c.strokeStyle = 'rgb(111 66 207 / 30%)'; c.lineWidth = 1; c.stroke();
+      c.shadowColor = 'rgb(18 10 40 / 42%)'; c.shadowBlur = 11 * k; c.shadowOffsetY = 4 * k; c.fillStyle = ink().piece; c.fill(); c.shadowColor = 'transparent';
+      c.save(); c.clip(); if (page) c.drawImage(page, x * k, y * k, w * k, h * k, x, y, w, h); c.restore(); c.strokeStyle = ink().edge; c.lineWidth = 1; c.stroke();
       // How much of the piece is words and pictures: full pieces end in front, empty ones behind them.
       const full = Math.min(1, marks.reduce((n, b) => n + Math.max(0, Math.min(b.right, x + w) - Math.max(b.left, x)) * Math.max(0, Math.min(b.bottom, y + h) - Math.max(b.top, y)), 0) / (w * h) * 1.6); el.style.zIndex = Math.round(full * 9); out.push({ el, x: x + w / 2 - W / 2, y: y + h / 2 - H / 2, w, h, full });
     }
