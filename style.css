@@ -203,6 +203,8 @@ dialog[open] { animation: rise 0.5s var(--out); }
 .about { display: grid; gap: 3rem; }
 /* Above everything in the page (text, folded paper, counters); under the header, tooltips and windows. */
 .hang { --cord: 8rem; position: relative; z-index: 35; pointer-events: none; justify-self: center; width: 17rem; height: 33rem; }
+.hint { text-align: center; }
+.hang .hint { position: absolute; inset: calc(100% + 0.5rem) 0 auto; }
 .peg { position: absolute; z-index: 1; left: 50%; top: -0.35rem; width: 4.2rem; height: 0.8rem; margin-left: -2.1rem; border-radius: 99px; background: var(--ink); }
 .cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--iris); stroke-width: 7; stroke-linecap: round; pointer-events: none; }
 .cord path:first-child { stroke: var(--petal); }
@@ -455,6 +457,8 @@ a.dc-link:hover .dc-go { translate: 3px -3px; }
 .count { position: fixed; z-index: 30; left: 1rem; bottom: 1rem; display: flex; align-items: center; padding: 0.25rem; border: 1px solid var(--rule); border-radius: 99px; background: var(--sheet); box-shadow: 0 8px 26px rgb(var(--shade) / calc(10% * var(--deepen))); }
 .count > * { display: flex; align-items: center; gap: 0.55rem; min-height: 2.6rem; padding: 0 0.95rem; border-radius: 99px; }
 .count > span .i { color: var(--soft); }
+/* While reading, only the heart stays: the whole counter lay on the words. */
+.moved .count > span:first-child { display: none; }
 #like { transition: background-color 0.2s; }
 #like:hover { background: var(--haze); }
 #like:focus-visible { border-radius: 99px; }
@@ -558,7 +562,7 @@ footer { margin-top: 8rem; overflow: clip; }
 }
 @media (min-width: 900px) {
   .about { grid-template-columns: 21rem 1fr; gap: 6rem; }
-  .hang { --cord: 11rem; height: 36rem; margin-top: -4rem; }
+  .hang { --cord: 11rem; height: 36rem; margin-top: -4rem; position: sticky; top: 6rem; align-self: start; }
   .peek-in { grid-template-columns: 1.7fr 1fr; gap: 2.5rem; }
   .peek-page { height: min(70dvh, 38rem); }
   .peek-text { align-self: center; }

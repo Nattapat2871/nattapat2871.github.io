@@ -70,16 +70,17 @@ const swayers = [];
     ...all('.hero-in', {}, { scale: 0.86, opacity: 0.15 }, ['top', 0], ['top', 0.95]),
     ...all('.portrait', {}, { translate: '12vw -34vh', rotate: '38deg' }, ['top', 0], ['top', 0.9]),
     // Titles come out from under an edge. The mask leaves room for Thai vowels.
-    ...all('.big', { translate: '0 100%', clipPath: 'inset(-0.2em -1em calc(100% - 0.15em) -1em)' }, { translate: '0 0%', clipPath: 'inset(-0.2em -1em calc(0% - 0.15em) -1em)' }, ['in', 0.2], ['on', 0.32]),
+    ...all('.big', { translate: '0 100%', clipPath: 'inset(-0.2em -1em calc(100% - 0.15em) -1em)' }, { translate: '0 0%', clipPath: 'inset(-0.2em -1em calc(0% - 0.15em) -1em)' }, ['in', 0.2], ['on', 0.2]),
     // The first project lies flat, stands up, and turns its pages.
     ...all('.lead', { transform: 'perspective(1400px) rotateX(24deg) scale(0.84)' }, null, ['in', 0], ['on', 0.45]),
     ...all('.lead-page img', {}, { transform: 'translateY(calc(-100% + 100cqh))' }, ['on', 0.42], ['on', 0.92], '.lead'),
     ...all('.face', { transform: 'perspective(500px) rotateY(-100deg) scale(0.7)' }, null, ['in', 0.4], ['on', 0.26]),
     ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: 'var(--word)' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
     ...steps('.path .chip, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
-    ...all('.entry', { transform: 'perspective(1100px) rotateX(-64deg)', opacity: 0.1 }, null, ['in', 0], ['on', 0.24]),
+    ...all('.entry', { transform: 'perspective(1100px) rotateX(-28deg)', opacity: 0.5 }, null, ['in', 0], ['on', 0.14]),
     ...steps('.id-facts > div, .matrix > div', { transform: 'perspective(700px) rotateX(-80deg)', opacity: 0 }, ['in', 0], ['on', 0.12], 0.02),
-    ...all('.past', { transform: 'perspective(800px) rotateY(-62deg) scale(0.86)' }, null, ['in', 0], ['on', 0.24]),
+    // Below 1080px the projects show their pictures in the list; wider, .peek is only a round button.
+    ...all(innerWidth < 1080 ? '.past, .item .peek, .dc' : '.past, .dc', { transform: 'perspective(800px) rotateY(-62deg) scale(0.86)' }, null, ['in', 0], ['on', 0.24]),
     // The big number is uncovered by the end of the page.
     ...all('.mark', { transform: 'translateY(-48%)' }, null, ['in', 0], ['in', 1], 'footer'),
   ].map(([el, first, last, start, end, on]) => { const run = el.animate([{ ...first, offset: 0 }, ...(last ? [{ ...last, offset: 1 }] : [])], { duration: 1000, fill: 'both' }); run.pause(); return { el: on ? $(on) : el, run, start, end }; });
@@ -224,7 +225,7 @@ const awake = (el, frame) => { let id = 0, last = 0, s = 0; const tick = ms => {
 /* Hero: small blank sheets drift above the name; the pointer leans them, a press sends a ring of wind through them. */
 {
   const hero = $('.hero'), name = $('.hero h1'), air = press($('[data-field=pages]'), false);
-  const dust = Array.from({ length: 64 }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / 64), size: 0.5 + Math.random() * 0.9, a: Math.random() * 6.28, b: Math.random() * 6.28, pace: 0.2 + Math.random() * 0.4, deep: Math.random(), tone: i % 6 }));
+  const dust = Array.from({ length: 64 }, (_, i) => ({ angle: i * 2.39996, ring: Math.sqrt((i + 0.5) / 64), size: 0.5 + Math.random() * 0.9, a: Math.random() * 6.28, b: Math.random() * 6.28, pace: 0.2 + Math.random() * 0.4, deep: Math.random(), tone: [1, 3, 5][i % 3] }));
   let gusts = [], clock = 0, blow = 0, pointer = null; const lean = { x: 0, y: 0 };
   hero.addEventListener('pointerdown', e => { if (e.target.closest('a, button')) return; const b = hero.getBoundingClientRect(); gusts = [...gusts.slice(-3), { x: e.clientX - b.left, y: e.clientY - b.top, at: clock }]; });
   hero.addEventListener('pointermove', e => { pointer = { x: e.clientX / innerWidth * 2 - 1, y: e.clientY / innerHeight * 2 - 1 }; }); hero.addEventListener('pointerleave', () => { pointer = null; });
@@ -235,7 +236,7 @@ const awake = (el, frame) => { let id = 0, last = 0, s = 0; const tick = ms => {
     const pushed = t => { for (const g of gusts) { const gx = t.x - g.x, gy = t.y - g.y, far = Math.hypot(gx, gy) || 1, age = s - g.at, push = 95 * Math.exp(-(((far - age * 620) / 130) ** 2)) * Math.exp(-age * 1.1); t.x += gx / far * push; t.y += gy / far * push; t.kick = (t.kick ?? 0) + push * 0.02; } return t; };
     const paint = ink(), tones = paint.sheets.map(rgb), white = rgb(paint.back), things = [], start = 1 - Math.exp(-s * 1.5);
     // Nothing drifts behind the words: the sheets are gone before the name begins.
-    const top = name.offsetTop, quiet = y => Math.max(0, Math.min(1, (top - y) / (h * 0.1)));
+    const top = name.offsetTop, quiet = y => Math.max(0, Math.min(1, (top - y) / (h * 0.1), (y - 64) / 50)); // nor behind the menu
     const x0 = w / 2, y0 = h * 0.44, reach = Math.hypot(w, h) * 0.6 * (0.15 + 0.85 * start), unit = Math.max(12, Math.min(25, w * 0.017));
     for (const p of dust) {
       const angle = p.angle + s * 0.008 + (1 - start) * 2, radius = 60 + p.ring * reach, t = pushed({ x: x0 + Math.cos(angle) * radius - lean.x * 60 * p.deep, y: y0 + Math.sin(angle) * radius - lean.y * 40 * p.deep + Math.sin(s * 0.3 + p.a) * 14 - blow * p.size * 260 }), kick = (t.kick ?? 0) + blow * 5, scale = unit * p.size * (0.6 + p.deep) * Math.min(1, s) * quiet(t.y); if (scale < 1) continue;
@@ -830,7 +831,7 @@ $('#copy').addEventListener('click', copyMail);
   const wake = () => { if (!id && !still && seen) { last = 0; id = requestAnimationFrame(tick); } };
   new ResizeObserver(() => { w = hang.clientWidth; const l = parseFloat(getComputedStyle(hang).getPropertyValue('--cord')) * parseFloat(getComputedStyle(root).fontSize); if (l === L) return draw(); L = l; x = 0; y = L; draw(); }).observe(hang);
   let first = true;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (first && !still) { first = false; x = -L * 0.75; y = L * 0.6; } wake(); }, { threshold: 0.15 }).observe(hang);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) return; if (first && !still) { first = false; x = -L * 0.25; y = L * 0.97; } wake(); }, { threshold: 0.15 }).observe(hang);
   let was = scrollY; addEventListener('scroll', () => { const d = scrollY - was; was = scrollY; if (!held && seen) { vx += Math.max(-60, Math.min(60, d * 0.5)); wake(); } }, { passive: true });
   card.addEventListener('pointerdown', e => { if (still || e.button) return; held = { x: e.clientX - x, y: e.clientY - y, sx: e.clientX, sy: e.clientY }; moved = false; trail = [[e.timeStamp, e.clientX, e.clientY]]; card.setPointerCapture(e.pointerId); card.dataset.held = ''; wake(); });
   card.addEventListener('pointermove', e => {
