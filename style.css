@@ -125,6 +125,23 @@ h1 { font-size: min((100vw - 2.5rem) / 5.74, 14.1rem); line-height: 1; letter-sp
 .lead:hover .lead-shot i:first-child { rotate: -8deg; }
 .group { padding-top: 4.5rem; }
 .group h3 { font-size: 1.6rem; font-weight: 450; padding-bottom: 0.9rem; }
+/* The studio, the small works and the merged pull requests. */
+.studio { display: grid; gap: 2.5rem; }
+.studio .lead-shot { display: block; aspect-ratio: 36 / 13; }
+.studio .lead-shot:hover .lead-page { rotate: 0deg; }
+.studio-go { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 0.75rem; }
+.slips li { display: grid; }
+.slip { position: relative; display: grid; align-content: start; gap: 0.3rem; padding: 1rem 1.15rem; border: 1px solid var(--rule); border-radius: 0.9rem; font-size: 1rem; line-height: 1.55; overflow: clip; transition: rotate 0.45s var(--out), translate 0.45s var(--out), box-shadow 0.45s; }
+.slip strong { font-size: 1.1rem; font-weight: 500; overflow-wrap: anywhere; }
+/* The corner of the slip folds over when it is touched. */
+.slip::after { content: ''; position: absolute; right: 0; bottom: 0; width: 1.6rem; aspect-ratio: 1; border-radius: 0.5rem 0 0; background: linear-gradient(315deg, var(--sheet) 50%, var(--fold) 50%); scale: 0; transform-origin: 100% 100%; transition: scale 0.45s var(--out); }
+.slip:hover, .slip:focus-visible { rotate: -1deg; translate: 0 -0.2rem; box-shadow: 0 14px 30px rgb(var(--shade) / calc(10% * var(--deepen))); }
+.slip:hover::after, .slip:focus-visible::after { scale: 1; }
+.pull { display: grid; gap: 0.3rem 2rem; padding: 1.35rem 0; border-top: 1px solid var(--rule); }
+.pull > span:first-child { display: grid; }
+.pull strong { font-size: 1.2rem; font-weight: 500; }
+.pull:hover strong { color: var(--violet); }
 .row { position: relative; display: grid; grid-template-columns: 3rem 1fr auto; gap: 0 1.1rem; align-items: start; padding: 1.35rem 0; border-top: 1px solid var(--rule); }
 .face { width: 3rem; height: 3rem; border-radius: 0.8rem; object-fit: cover; }
 .face-i { display: grid; place-items: center; background: var(--haze); font-size: 1.25rem; }
@@ -524,6 +541,12 @@ footer { margin-top: 8rem; overflow: clip; }
   .reel { margin-top: 9rem; }
   .lead { grid-template-columns: 5fr 7fr; align-items: center; gap: 4rem; }
   .split { grid-template-columns: 1fr auto; align-items: end; }
+  .studio { grid-template-columns: 6fr 5fr; gap: 3rem 5rem; }
+  .studio-go { grid-column: 1; }
+  .studio .facts { grid-column: 1; }
+  .studio .lead-shot { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+  .pull { grid-template-columns: 5fr 5fr 3fr; }
+  .pull .when { text-align: right; }
   .desk { min-height: 48rem; }
   .matrix { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; }
   .path > li { grid-template-columns: 14rem 1fr; padding-bottom: 4.5rem; }

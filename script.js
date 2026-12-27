@@ -73,10 +73,10 @@ const swayers = [];
     ...all('.big', { translate: '0 100%', clipPath: 'inset(-0.2em -1em calc(100% - 0.15em) -1em)' }, { translate: '0 0%', clipPath: 'inset(-0.2em -1em calc(0% - 0.15em) -1em)' }, ['in', 0.2], ['on', 0.2]),
     // The first project lies flat, stands up, and turns its pages.
     ...all('.lead', { transform: 'perspective(1400px) rotateX(24deg) scale(0.84)' }, null, ['in', 0], ['on', 0.45]),
-    ...all('.lead-page img', {}, { transform: 'translateY(calc(-100% + 100cqh))' }, ['on', 0.42], ['on', 0.92], '.lead'),
+    ...all('.lead .lead-page img', {}, { transform: 'translateY(calc(-100% + 100cqh))' }, ['on', 0.42], ['on', 0.92], '.lead'),
     ...all('.face', { transform: 'perspective(500px) rotateY(-100deg) scale(0.7)' }, null, ['in', 0.4], ['on', 0.26]),
     ...$$('.w').map(el => { const w = +el.style.getPropertyValue('--w') * 0.3; return [el, { color: 'var(--word)' }, null, ['on', 0.18 + w], ['on', 0.26 + w], '.quote']; }),
-    ...steps('.path .chip, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
+    ...steps('.path .chip, .slips li, .steps li, .social li, .games li', { translate: '0 1.75rem', rotate: '4deg' }, ['in', 0], ['on', 0.18], 0.05),
     ...all('.entry', { transform: 'perspective(1100px) rotateX(-28deg)', opacity: 0.5 }, null, ['in', 0], ['on', 0.14]),
     ...steps('.id-facts > div, .matrix > div', { transform: 'perspective(700px) rotateX(-80deg)', opacity: 0 }, ['in', 0], ['on', 0.12], 0.02),
     // Below 1080px the projects show their pictures in the list; wider, .peek is only a round button.
@@ -312,7 +312,7 @@ document.fonts.load('600 100px "Google Sans"', '2871').then(found => {
 }, () => {});
 
 /* Pictures lean toward the pointer. */
-$$('.past, .lead').forEach(el => {
+$$('.past, .lead, .studio > .lead-shot').forEach(el => {
   const page = el.querySelector('.lead-page') ?? el.querySelector('img'), to = v => Math.max(-1, Math.min(1, v)); let x = 0, y = 0, tx = 0, ty = 0, id = 0, last = 0;
   const tick = ms => { const dt = last ? Math.min(0.05, (ms - last) / 1000) : 0.016, k = follow(dt, 0.12); last = ms; x += (tx - x) * k; y += (ty - y) * k; page.style.setProperty('--ry', `${x}deg`); page.style.setProperty('--rx', `${y}deg`); id = Math.abs(tx - x) + Math.abs(ty - y) > 0.02 ? requestAnimationFrame(tick) : 0; };
   const go = (a, b) => { tx = a; ty = b; if (!id) { last = 0; id = requestAnimationFrame(tick); } };
@@ -925,6 +925,8 @@ if ($('.album')) {
   $$('.bar nav a').forEach(a => add(a.innerHTML, span('หน้า', 'Page'), null, a.getAttribute('href')));
   add('NamPayments', span('โปรเจกต์', 'Project'), () => peek('nampayments'));
   $$('.row').forEach(r => add(r.querySelector('.row-name').innerHTML, r.querySelector('.row-cat').innerHTML, r.dataset.shot ? () => peek(r.dataset.shot) : () => r.scrollIntoView({ block: 'center' })));
+  add('Zuinami Studio', span('สตูดิโอ', 'Studio'), null, '#studio');
+  $$('.slip').forEach(a => add(a.querySelector('strong').innerHTML, a.querySelector('.row-cat').firstElementChild.outerHTML + a.querySelector('.row-cat').children[1].outerHTML, null, a.href));
   $$('.social a').forEach(a => add(a.lastElementChild?.matches('[lang]') ? a.innerHTML.replace(/<svg.*?<\/svg>/, '') : a.textContent, span('ช่องทางติดต่อ', 'Contact'), null, a.href));
   $$('.games a').forEach(a => add(a.dataset.tip, span('โปรไฟล์เกม', 'Game profile'), null, a.href));
   add(span('คัดลอกอีเมล', 'Copy email'), span('คำสั่ง', 'Action'), () => { $('#copy').scrollIntoView({ block: 'center', behavior: 'instant' }); copyMail(); });
