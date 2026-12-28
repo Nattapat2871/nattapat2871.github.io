@@ -494,6 +494,11 @@ a.dc-link:hover .dc-go { translate: 3px -3px; }
 .gear li { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--rule); }
 
 /* Contact */
+.hire-title { margin-top: 1.25rem; }
+.hire { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.75rem 3rem; max-width: 56rem; margin-top: 1.5rem; }
+.hire .soft { margin-top: 0.4rem; }
+.hire .pill { margin-top: 1.1rem; }
+.hire-note { margin-top: 1.75rem; }
 .mail { display: inline-block; margin-top: 1rem; padding-block: 0.3rem; font-size: clamp(1.45rem, 4.4vw, 3.6rem); font-weight: 450; line-height: 1.4; letter-spacing: -0.03em; color: var(--violet); text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.18em; }
 .mail:hover { color: var(--ink); }
 .social { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
